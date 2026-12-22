@@ -22,6 +22,12 @@
 - `doc/11-api-reference.md` ← bilingual user implementation guide
 - `doc/12-faq-troubleshooting.md` ← bilingual FAQ and troubleshooting guide
 - `doc/13-hijri-integration-guide.md` ← bilingual Hijri integration guide
+- `doc/16-prayer-engine-accuracy-plan.md` ← prayer engine accuracy plan (Phases 1–5)
+- `doc/17-f1-migration.md` ← F1 prayer engine migration notes
+- `doc/18-f2-time-contract.md` ← F2 time & fallback contract
+- `doc/19-f3-validation.md` ← F3 validation, fixtures & gates
+- `doc/20-f4-experiments.md` ← F4 solver, topocentric model & migration
+- `doc/21-f5-investigation.md` ← F5 LFNU investigation & VSOP87D candidate validation
 - `doc/backend/README.md` ← backend API spec (anchor-first Hijri service)
 
 Urutan baca yang direkomendasikan:

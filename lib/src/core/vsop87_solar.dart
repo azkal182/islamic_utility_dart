@@ -58,8 +58,9 @@ double _sumTerms(List<(double, double, double)> terms, double tau) {
   return total;
 }
 
-/// Complete piecewise Espenak & Meeus (2006) polynomial for Delta T = TT - UT1
-/// in seconds (continuous across 1800..2150+).
+/// Piecewise Espenak & Meeus (2006) polynomial approximation for
+/// Delta T = TT - UT1 in seconds (1800..2150+; small step differences remain
+/// at segment boundaries).
 /// UTC is approximated as UT1 (|UT1 - UTC| <= 0.9s is not tabulated).
 double espenakMeeusDeltaT(double jdUt) {
   final y = 2000.0 + (jdUt - 2451545.0) / 365.25;

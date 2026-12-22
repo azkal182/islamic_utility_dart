@@ -109,11 +109,12 @@ Perbaikan validator v2:
 - **Aberasi:** `-20.4898″ / R` (bergantung jarak Bumi–Matahari).
 - **Skala waktu (`UTC`, `UT1`, `TT`, `ΔT`):**
   - `UTC` didekati sebagai `UT1` (`|UT1 − UTC| ≤ 0.9s` tidak ditabulasi).
-  - `TT = UT1 + ΔT` memakai polinomial piecewise lengkap Espenak & Meeus (2006)
-    yang **kontinu** pada `1800–2150+` (verifikasi batas: `1859.99→1860.00`:
+  - `TT = UT1 + ΔT` memakai polinomial piecewise Espenak & Meeus (2006) untuk
+    `1800–2150+` (tetap berupa aproksimasi piecewise dengan selisih langkah
+    kecil `~0.01–0.07s` di batas segmen yang diperiksa: `1859.99→1860.00`:
     `7.566s→7.620s`; `1985.99→1986.00`: `54.863s→54.878s`; `2004.99→2005.00`:
     `64.718s→64.671s`; `2049.99→2050.00`: `92.992s→93.000s`;
-    `2149.99→2150.00`: `328.453s→328.480s`).
+    `2149.99→2150.00`: `328.453s→328.480s`, bukan kontinuitas analitik penuh).
 - **Koreksi pengamat:** paralaks topocentric dan elipsoid WGS84 bergaya NREL.
 - **Batas klaim:** kandidat ini **bukan** implementasi NREL SPA penuh dan hasil
   pada fixture di bawah **tidak** membuktikan akurasi subdetik global untuk
@@ -258,5 +259,10 @@ astronomi** vs **kesesuaian menit terhadap jadwal publikasi NU**.
      Jepara 337→339 / 109→109). F5 **tidak** dipresentasikan sebagai solusi yang
      sudah meminimalkan selisih NU; investigasi kecocokan NU tetap dilanjutkan
      terpisah.
-  3. **Kompatibilitas:** `SolarObserverModel.geocentricLegacy` tetap 100%
-     mempertahankan model Meeus lama sehingga reproduksi historis tidak rusak.
+  3. **Kompatibilitas & migrasi:** perubahan model astronomi pada mode default
+     `SolarObserverModel.topocentric` dapat menggeser jadwal efektif dan
+     tampilan menit (termasuk contoh Maghrib Ramadan Bangsri `0→1/30`), sehingga
+     tidak ada jaminan kesamaan perilaku 100% terhadap F4 di seluruh cakupan.
+     `SolarObserverModel.geocentricLegacy` mempertahankan perilaku geosentris
+     lama, **bukan** cara untuk mereproduksi hasil F4 yang memakai topocentric
+     (baseline F4 topocentric tersimpan di commit `1a8615f`).

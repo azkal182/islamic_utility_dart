@@ -12,6 +12,7 @@
     "test/data/reference/astronomy/f4-near-grazing-oracle.json": "637d60b37b9464ab225caeb3718c2801df17e9fc3493c13d068071e721c95316",
     "test/data/reference/astronomy/f4-polar-oracle.json": "810a161a14c6197d0daef5439e030dcebccc4494eae393273ae7b45723986323",
     "test/data/reference/astronomy/f4-topocentric-holdout.json": "9def0ce890678477676ebaef9846d5b60d89652a7c1592c60c72e594498b3078",
+    "test/data/reference/astronomy/f5-unseen-jpl-holdout.json": "f9ca2e1584931f3c65fa658634faeadb49c1f49a83a5bdae44b654e3475c0a42",
     "test/data/reference/astronomy/jpl-de421-2026.json": "d6ce37ed1f47d6ba35b80a5168b59a1980d81f5addca05d6e2ea0defd368f3e0",
     "test/data/reference/astronomy/jpl-de421-current-baseline.json": "e3bf49b26b41b374c1c79967008a1f05c1cd1e36ea3a4e840d9a259ee84c65bd",
     "test/data/reference/astronomy/jpl-de421-current-baseline.md": "7060cb2b75d8968aa63d4b13e35b0ebb1809d6bc13083200ed18932a1ed1468c",
