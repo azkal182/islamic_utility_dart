@@ -1,8 +1,7 @@
 # Release note 3.0.0
 
-**Belum diterbitkan.** Commit rilis belum ditetapkan; catatan ini harus
-diperbarui setelah pemeriksaan pra-rilis selesai. Lihat
-[audit pra-rilis](doc/25-pre-release-audit.md) untuk status validasi.
+**Telah diterbitkan di pub.dev.** Sumber rilis adalah commit `f329d8a`.
+Lihat [audit pra-rilis](doc/25-pre-release-audit.md) untuk status validasi.
 
 ## Yang berubah
 

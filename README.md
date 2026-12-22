@@ -4,7 +4,7 @@
 
 ID: `islamic_utility` adalah package Dart untuk kalkulasi waktu sholat, sunnah times, dan arah kiblat.
 
-**Status proyek:** versi 3.0.0 sedang disiapkan dan belum diterbitkan. Perilaku
+**Status proyek:** versi 3.0.0 telah diterbitkan di pub.dev. Perilaku
 LFNU, Imsak dan kalender Ramadan versi ini dapat berbeda dari versi
 2.0.0 yang sudah terbit. Validasi lanjutan dan optimasi masih terbuka; lihat
 [CHANGELOG](CHANGELOG.md) dan [dokumentasi](doc/README.md).
@@ -82,7 +82,7 @@ menandainya sebagai `highLatitudeFallback`; pilih
 
 ## Installation
 
-Setelah versi 3.0.0 diterbitkan di pub.dev, tambahkan dependensi berikut:
+Tambahkan dependensi berikut:
 
 ```yaml
 dependencies:
@@ -93,8 +93,7 @@ dependencies:
 dart pub get
 ```
 
-Sebelum publikasi, gunakan checkout lokal melalui `path:` dependency. Untuk
-migrasi dari 2.0.0, lihat [catatan rilis 3.0.0](RELEASE_NOTES_v3.0.0.md).
+Untuk migrasi dari 2.0.0, lihat [catatan rilis 3.0.0](RELEASE_NOTES_v3.0.0.md).
 
 ## Quick Start
 

@@ -6,9 +6,8 @@ and is not a running MCP server.
 
 ## Release status and scope
 
-- The current workspace is preparing stable version 3.0.0; these changes are
-  not yet published. `pubspec.yaml` identifies version 3.0.0; the currently
-  published 2.0.0 does not include these workspace changes.
+- Stable version 3.0.0 has been published to pub.dev. The published 2.0.0
+  release does not include the changes introduced in 3.0.0.
 - The package provides prayer schedules, Hijri and Javanese calendars, Sunnah
   times and Qibla direction. The client supplies its own UI, location and
   timezone database; this package does not determine an IANA timezone from GPS.
@@ -287,6 +286,6 @@ If a range throws `StateError`:
 - `doc/13-hijri-integration-guide.md`: cache and client integration.
 - `doc/04-calculation-parameters.md`: LFNU configuration and limitations.
 - `doc/23-rc-preparation.md`: release status and outstanding verification.
-- `CHANGELOG.md`: unreleased behavior changes and migration notes.
+- `CHANGELOG.md`: behavior changes and migration notes.
 - `doc/backend/19-anchor-api-contract.md`: API response contract.
 - `RELEASE_NOTES_v1.5.0.md`: client migration notes.

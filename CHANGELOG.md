@@ -1,8 +1,8 @@
 # Changelog
 
-## 3.0.0 — belum diterbitkan
+## 3.0.0
 
-Perubahan berikut disiapkan untuk rilis stabil 3.0.0 dan belum diterbitkan;
+Versi stabil 3.0.0 telah diterbitkan;
 validasi global, CI jarak jauh, integrasi aplikasi dan optimasi lanjutan masih
 terbuka. Angka perbandingan jadwal bukan jaminan kecocokan di seluruh dunia.
 
@@ -74,7 +74,7 @@ terbuka. Angka perbandingan jadwal bukan jaminan kecocokan di seluruh dunia.
 ## 2.0.0
 
 Catatan historis di bawah merekam versi 2.0.0; beberapa perilakunya telah
-digantikan oleh bagian Unreleased di atas.
+digantikan oleh bagian 3.0.0 di atas.
 
 This release includes the changes accumulated since the `v1.6.0` tag. It has
 source compatibility changes; see `RELEASE_NOTES_v2.0.0.md` before upgrading.

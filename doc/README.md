@@ -1,6 +1,6 @@
 # Documentation Index
 
-Versi 3.0.0 sedang disiapkan dan belum diterbitkan. Untuk perilaku API terkini, prioritaskan
+Versi 3.0.0 telah diterbitkan. Untuk perilaku API terkini, prioritaskan
 `00`, `01`, `04`, `05`, `06`, `11`, dan `18`. Dokumen fase `16`–`22` dan
 subdokumen rumus historis menyimpan hasil pada saat pengujian; angka dan
 pernyataan statusnya tidak otomatis menggambarkan kandidat terbaru.

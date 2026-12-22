@@ -1,8 +1,8 @@
 # Audit pra-rilis kandidat
 
-Status: **belum dinyatakan siap rilis**. Dokumen ini mencatat pemeriksaan
-pada working tree, bukan pada commit rilis yang dibekukan. Tidak ada
-publikasi atau tag yang dibuat.
+Dokumen ini mencatat pemeriksaan historis sebelum rilis pada working tree,
+bukan sertifikasi atas semua platform. Versi 3.0.0 kemudian diterbitkan dari
+commit `f329d8a`; validasi yang tercatat terbuka tetap perlu ditindaklanjuti.
 
 ## Hasil pemeriksaan
 
@@ -28,9 +28,7 @@ publikasi atau tag yang dibuat.
 
 ## Hal yang masih terbuka sebelum publikasi
 
-1. `pubspec.yaml` telah disiapkan untuk versi stabil `3.0.0`; versi `2.0.0`
-   sudah dipublikasikan. Perubahan belum diterbitkan dan commit rilis belum
-   dibekukan.
+1. Versi stabil `3.0.0` telah diterbitkan dari commit `f329d8a`.
 2. Bekukan commit, lalu jalankan kembali dry-run dan CI. Workflow menggunakan
    lockfile audit dan Dart 3.14.2; pastikan resolusi dan pemeriksaannya lulus
    pada commit tersebut. CI jarak jauh sengaja dijalankan terakhir oleh pengguna.

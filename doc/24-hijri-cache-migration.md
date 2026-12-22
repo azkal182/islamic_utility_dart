@@ -1,6 +1,6 @@
 # Cache Hijriah: penggunaan dan migrasi 3.0.0
 
-Perubahan ini masih **belum dirilis**. Kalender lokal tetap bekerja offline
+Perubahan ini disertakan dalam versi 3.0.0. Kalender lokal tetap bekerja offline
 tanpa cache atau backend. Backend Hijriah hanya digunakan saat aplikasi
 mengonfigurasinya; implementasi anchor untuk klien bawaan adalah cache-first.
 
