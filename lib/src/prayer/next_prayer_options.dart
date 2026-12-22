@@ -33,8 +33,8 @@ class NextPrayerOptions {
   /// Required when [imsakPolicy] is [ImsakPolicy.ramadanOnly].
   ///
   /// The date is normalized to UTC midnight, but its year, month, and day are
-  /// the target location's civil date. The callback is checked for both today
-  /// and tomorrow when building the next-event candidates.
+  /// the target location's civil date. The callback can be checked for several
+  /// owner dates around today, including dates before and after it.
   final bool Function(DateTime locationDate)? isRamadanOn;
 
   bool includesImsak(DateTime locationDate) {

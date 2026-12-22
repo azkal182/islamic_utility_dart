@@ -1,0 +1,33 @@
+00:00 +0: loading test/audit_f1_test.dart
+00:00 +0: test/audit_f1_test.dart: AUD-001 solar transits do not jump or repeat near Date Line
+00:00 +1: test/next_prayer_details_test.dart: nextPrayerDetails marks Fajr after Isha as next local day
+00:00 +2: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +3: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +4: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +5: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +6: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +7: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +8: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +9: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +10: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +11: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +12: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +13: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +14: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +15: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +16: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +17: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +18: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +19: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +20: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +21: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +22: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +23: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +24: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+AUD-001: 72 transits; maximum absolute delta 1695ms
+00:00 +25: test/f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +26: test/audit_f1_test.dart: AUD-007 next event is the earliest eligible owner-day event
+00:00 +27: test/audit_f1_test.dart: AUD-008 invalid coordinates fail at runtime
+00:00 +28: test/audit_f1_test.dart: AUD-008 nullable calculation options can be cleared explicitly
+00:00 +29: test/audit_f1_test.dart: AUD-008 rejects extreme offsets before timeline construction
+00:00 +30: All tests passed!

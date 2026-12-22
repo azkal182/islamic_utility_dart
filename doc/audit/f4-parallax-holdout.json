@@ -1,0 +1,2959 @@
+{
+  "fixture_sha256": "ecf620af55ef965ddd8e3dfc09a39363a44f3150e8274d623861f94e58e21f27",
+  "experiment": "8.794 arcseconds mean parallax at 1 AU projected onto altitude; no production change",
+  "limitations": "Approximation does not model variable Earth-Sun distance, observer ellipsoid, timescales or complete topocentric geometry.",
+  "metrics": {
+    "sunrise": {
+      "baseline": {
+        "samples": 32,
+        "mae_seconds": 0.45402696875,
+        "p95_seconds": 1.236773,
+        "max_seconds": 1.278989
+      },
+      "mean_parallax": {
+        "samples": 32,
+        "mae_seconds": 0.8429494999999999,
+        "p95_seconds": 2.033713,
+        "max_seconds": 2.051095
+      }
+    },
+    "sunset": {
+      "baseline": {
+        "samples": 32,
+        "mae_seconds": 1.7513745312500002,
+        "p95_seconds": 2.870063,
+        "max_seconds": 3.192222
+      },
+      "mean_parallax": {
+        "samples": 32,
+        "mae_seconds": 1.06474575,
+        "p95_seconds": 2.155273,
+        "max_seconds": 2.359304
+      }
+    },
+    "fajr_18": {
+      "baseline": {
+        "samples": 32,
+        "mae_seconds": 0.44995084374999994,
+        "p95_seconds": 1.360731,
+        "max_seconds": 1.397036
+      },
+      "mean_parallax": {
+        "samples": 32,
+        "mae_seconds": 0.919227,
+        "p95_seconds": 2.069458,
+        "max_seconds": 2.087421
+      }
+    },
+    "isha_17": {
+      "baseline": {
+        "samples": 32,
+        "mae_seconds": 1.6747522187500001,
+        "p95_seconds": 2.937191,
+        "max_seconds": 3.465589
+      },
+      "mean_parallax": {
+        "samples": 32,
+        "mae_seconds": 0.9986114687500001,
+        "p95_seconds": 2.181061,
+        "max_seconds": 2.480468
+      }
+    },
+    "dhuha_4_5": {
+      "baseline": {
+        "samples": 32,
+        "mae_seconds": 0.4553544375,
+        "p95_seconds": 1.357167,
+        "max_seconds": 1.39646
+      },
+      "mean_parallax": {
+        "samples": 32,
+        "mae_seconds": 0.9412889062500002,
+        "p95_seconds": 2.18205,
+        "max_seconds": 2.192356
+      }
+    }
+  },
+  "rows": [
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T23:54:23.900826Z",
+      "oracle_utc": "2025-02-14T23:54:23.618291Z",
+      "delta_seconds": 0.282535
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T23:54:24.504355Z",
+      "oracle_utc": "2025-02-14T23:54:23.618291Z",
+      "delta_seconds": 0.886064
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T11:51:17.761086Z",
+      "oracle_utc": "2025-02-15T11:51:15.978923Z",
+      "delta_seconds": 1.782163
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T11:51:17.157850Z",
+      "oracle_utc": "2025-02-15T11:51:15.978923Z",
+      "delta_seconds": 1.178927
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T22:43:52.173474Z",
+      "oracle_utc": "2025-02-14T22:43:51.750451Z",
+      "delta_seconds": 0.423023
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T22:43:52.745232Z",
+      "oracle_utc": "2025-02-14T22:43:51.750451Z",
+      "delta_seconds": 0.994781
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T12:57:41.059655Z",
+      "oracle_utc": "2025-02-15T12:57:39.402481Z",
+      "delta_seconds": 1.657174
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T12:57:40.485071Z",
+      "oracle_utc": "2025-02-15T12:57:39.402481Z",
+      "delta_seconds": 1.08259
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T00:16:23.147716Z",
+      "oracle_utc": "2025-02-15T00:16:22.791013Z",
+      "delta_seconds": 0.356703
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T00:16:23.750802Z",
+      "oracle_utc": "2025-02-15T00:16:22.791013Z",
+      "delta_seconds": 0.959789
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:23:55.521635Z",
+      "oracle_utc": "2025-05-14T23:23:54.554144Z",
+      "delta_seconds": 0.967491
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:23:56.144690Z",
+      "oracle_utc": "2025-05-14T23:23:54.554144Z",
+      "delta_seconds": 1.590546
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T11:46:17.961906Z",
+      "oracle_utc": "2025-05-15T11:46:15.441578Z",
+      "delta_seconds": 2.520328
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T11:46:17.338298Z",
+      "oracle_utc": "2025-05-15T11:46:15.441578Z",
+      "delta_seconds": 1.89672
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T22:10:21.941548Z",
+      "oracle_utc": "2025-05-14T22:10:20.927709Z",
+      "delta_seconds": 1.013839
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T22:10:22.545246Z",
+      "oracle_utc": "2025-05-14T22:10:20.927709Z",
+      "delta_seconds": 1.617537
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T12:55:36.493081Z",
+      "oracle_utc": "2025-05-15T12:55:34.007807Z",
+      "delta_seconds": 2.485274
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T12:55:35.886189Z",
+      "oracle_utc": "2025-05-15T12:55:34.007807Z",
+      "delta_seconds": 1.878382
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:46:33.914624Z",
+      "oracle_utc": "2025-05-14T23:46:32.842705Z",
+      "delta_seconds": 1.071919
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:46:34.534046Z",
+      "oracle_utc": "2025-05-14T23:46:32.842705Z",
+      "delta_seconds": 1.691341
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T23:34:17.109972Z",
+      "oracle_utc": "2027-08-14T23:34:17.429123Z",
+      "delta_seconds": -0.319151
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T23:34:17.717855Z",
+      "oracle_utc": "2027-08-14T23:34:17.429123Z",
+      "delta_seconds": 0.288732
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T11:52:17.404977Z",
+      "oracle_utc": "2027-08-15T11:52:16.338820Z",
+      "delta_seconds": 1.066157
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T11:52:16.797641Z",
+      "oracle_utc": "2027-08-15T11:52:16.338820Z",
+      "delta_seconds": 0.458821
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T22:22:41.374525Z",
+      "oracle_utc": "2027-08-14T22:22:41.579772Z",
+      "delta_seconds": -0.205247
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T22:22:41.960042Z",
+      "oracle_utc": "2027-08-14T22:22:41.579772Z",
+      "delta_seconds": 0.38027
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T12:59:36.737430Z",
+      "oracle_utc": "2027-08-15T12:59:35.772184Z",
+      "delta_seconds": 0.965246
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T12:59:36.150108Z",
+      "oracle_utc": "2027-08-15T12:59:35.772184Z",
+      "delta_seconds": 0.377924
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T23:56:22.919554Z",
+      "oracle_utc": "2027-08-14T23:56:23.155256Z",
+      "delta_seconds": -0.235702
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T23:56:23.524297Z",
+      "oracle_utc": "2027-08-14T23:56:23.155256Z",
+      "delta_seconds": 0.369041
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T23:27:02.591652Z",
+      "oracle_utc": "2027-11-14T23:27:02.654301Z",
+      "delta_seconds": -0.062649
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T23:27:03.212340Z",
+      "oracle_utc": "2027-11-14T23:27:02.654301Z",
+      "delta_seconds": 0.558039
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T11:19:20.843476Z",
+      "oracle_utc": "2027-11-15T11:19:19.473717Z",
+      "delta_seconds": 1.369759
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T11:19:20.222415Z",
+      "oracle_utc": "2027-11-15T11:19:19.473717Z",
+      "delta_seconds": 0.748698
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T22:14:34.366298Z",
+      "oracle_utc": "2027-11-14T22:14:34.329062Z",
+      "delta_seconds": 0.037236
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T22:14:34.953793Z",
+      "oracle_utc": "2027-11-14T22:14:34.329062Z",
+      "delta_seconds": 0.624731
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T12:27:39.156468Z",
+      "oracle_utc": "2027-11-15T12:27:37.871647Z",
+      "delta_seconds": 1.284821
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T12:27:38.565202Z",
+      "oracle_utc": "2027-11-15T12:27:37.871647Z",
+      "delta_seconds": 0.693555
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T23:49:40.211972Z",
+      "oracle_utc": "2027-11-14T23:49:40.184324Z",
+      "delta_seconds": 0.027648
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T23:49:40.833055Z",
+      "oracle_utc": "2027-11-14T23:49:40.184324Z",
+      "delta_seconds": 0.648731
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T23:28:26.112239Z",
+      "oracle_utc": "2025-02-14T23:28:25.785787Z",
+      "delta_seconds": 0.326452
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T23:28:26.713195Z",
+      "oracle_utc": "2025-02-14T23:28:25.785787Z",
+      "delta_seconds": 0.927408
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T11:36:56.305294Z",
+      "oracle_utc": "2025-02-15T11:36:54.572004Z",
+      "delta_seconds": 1.73329
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T11:36:55.704773Z",
+      "oracle_utc": "2025-02-15T11:36:54.572004Z",
+      "delta_seconds": 1.132769
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T22:17:55.752529Z",
+      "oracle_utc": "2025-02-14T22:17:55.288896Z",
+      "delta_seconds": 0.463633
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T22:17:56.326475Z",
+      "oracle_utc": "2025-02-14T22:17:55.288896Z",
+      "delta_seconds": 1.037579
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T12:43:16.143311Z",
+      "oracle_utc": "2025-02-15T12:43:14.532438Z",
+      "delta_seconds": 1.610873
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T12:43:15.567052Z",
+      "oracle_utc": "2025-02-15T12:43:14.532438Z",
+      "delta_seconds": 1.034614
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T23:50:18.112389Z",
+      "oracle_utc": "2025-02-14T23:50:17.710277Z",
+      "delta_seconds": 0.402112
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T23:50:18.711408Z",
+      "oracle_utc": "2025-02-14T23:50:17.710277Z",
+      "delta_seconds": 1.001131
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:12:44.227524Z",
+      "oracle_utc": "2025-05-14T23:12:43.193931Z",
+      "delta_seconds": 1.033593
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:12:44.847083Z",
+      "oracle_utc": "2025-05-14T23:12:43.193931Z",
+      "delta_seconds": 1.653152
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T11:17:11.146016Z",
+      "oracle_utc": "2025-05-15T11:17:08.694301Z",
+      "delta_seconds": 2.451715
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T11:17:10.526028Z",
+      "oracle_utc": "2025-05-15T11:17:08.694301Z",
+      "delta_seconds": 1.831727
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T22:00:05.092514Z",
+      "oracle_utc": "2025-05-14T22:00:03.999208Z",
+      "delta_seconds": 1.093306
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T22:00:05.684220Z",
+      "oracle_utc": "2025-05-14T22:00:03.999208Z",
+      "delta_seconds": 1.685012
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T12:25:39.146153Z",
+      "oracle_utc": "2025-05-15T12:25:36.741958Z",
+      "delta_seconds": 2.404195
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T12:25:38.550906Z",
+      "oracle_utc": "2025-05-15T12:25:36.741958Z",
+      "delta_seconds": 1.808948
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:35:17.587662Z",
+      "oracle_utc": "2025-05-14T23:35:16.452450Z",
+      "delta_seconds": 1.135212
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:35:18.205967Z",
+      "oracle_utc": "2025-05-14T23:35:16.452450Z",
+      "delta_seconds": 1.753517
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T23:20:46.548423Z",
+      "oracle_utc": "2027-08-14T23:20:46.873216Z",
+      "delta_seconds": -0.324793
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T23:20:47.153045Z",
+      "oracle_utc": "2027-08-14T23:20:46.873216Z",
+      "delta_seconds": 0.279829
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T11:25:38.518263Z",
+      "oracle_utc": "2027-08-15T11:25:37.446269Z",
+      "delta_seconds": 1.071994
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T11:25:37.914044Z",
+      "oracle_utc": "2027-08-15T11:25:37.446269Z",
+      "delta_seconds": 0.467775
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T22:09:54.824858Z",
+      "oracle_utc": "2027-08-14T22:09:55.030779Z",
+      "delta_seconds": -0.205921
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T22:09:55.401165Z",
+      "oracle_utc": "2027-08-14T22:09:55.030779Z",
+      "delta_seconds": 0.370386
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T12:32:18.968832Z",
+      "oracle_utc": "2027-08-15T12:32:18.001752Z",
+      "delta_seconds": 0.96708
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T12:32:18.390091Z",
+      "oracle_utc": "2027-08-15T12:32:18.001752Z",
+      "delta_seconds": 0.388339
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T23:42:47.065251Z",
+      "oracle_utc": "2027-08-14T23:42:47.308743Z",
+      "delta_seconds": -0.243492
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T23:42:47.668407Z",
+      "oracle_utc": "2027-08-14T23:42:47.308743Z",
+      "delta_seconds": 0.359664
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T22:58:17.060947Z",
+      "oracle_utc": "2027-11-14T22:58:17.146391Z",
+      "delta_seconds": -0.085444
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T22:58:17.678782Z",
+      "oracle_utc": "2027-11-14T22:58:17.146391Z",
+      "delta_seconds": 0.532391
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T11:07:55.566861Z",
+      "oracle_utc": "2027-11-15T11:07:54.175990Z",
+      "delta_seconds": 1.390871
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T11:07:54.948535Z",
+      "oracle_utc": "2027-11-15T11:07:54.175990Z",
+      "delta_seconds": 0.772545
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T21:45:42.504222Z",
+      "oracle_utc": "2027-11-14T21:45:42.498953Z",
+      "delta_seconds": 0.005269
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T21:45:43.096368Z",
+      "oracle_utc": "2027-11-14T21:45:42.498953Z",
+      "delta_seconds": 0.597415
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T12:16:19.353443Z",
+      "oracle_utc": "2027-11-15T12:16:18.038665Z",
+      "delta_seconds": 1.314778
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T12:16:18.757791Z",
+      "oracle_utc": "2027-11-15T12:16:18.038665Z",
+      "delta_seconds": 0.719126
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T23:20:45.908462Z",
+      "oracle_utc": "2027-11-14T23:20:45.901894Z",
+      "delta_seconds": 0.006568
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T23:20:46.524356Z",
+      "oracle_utc": "2027-11-14T23:20:45.901894Z",
+      "delta_seconds": 0.622462
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T22:08:21.287069Z",
+      "oracle_utc": "2025-02-14T22:08:20.941266Z",
+      "delta_seconds": 0.345803
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T22:08:21.890728Z",
+      "oracle_utc": "2025-02-14T22:08:20.941266Z",
+      "delta_seconds": 0.949462
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T10:24:24.584769Z",
+      "oracle_utc": "2025-02-15T10:24:22.881308Z",
+      "delta_seconds": 1.703461
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T10:24:23.981647Z",
+      "oracle_utc": "2025-02-15T10:24:22.881308Z",
+      "delta_seconds": 1.100339
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T20:57:19.710192Z",
+      "oracle_utc": "2025-02-14T20:57:19.228634Z",
+      "delta_seconds": 0.481558
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T20:57:20.290271Z",
+      "oracle_utc": "2025-02-14T20:57:19.228634Z",
+      "delta_seconds": 1.061637
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T11:31:12.174938Z",
+      "oracle_utc": "2025-02-15T11:31:10.592961Z",
+      "delta_seconds": 1.581977
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T11:31:11.592939Z",
+      "oracle_utc": "2025-02-15T11:31:10.592961Z",
+      "delta_seconds": 0.999978
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T22:30:18.152097Z",
+      "oracle_utc": "2025-02-14T22:30:17.729215Z",
+      "delta_seconds": 0.422882
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T22:30:18.752870Z",
+      "oracle_utc": "2025-02-14T22:30:17.729215Z",
+      "delta_seconds": 1.023655
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T22:02:11.151886Z",
+      "oracle_utc": "2025-05-14T22:02:10.084235Z",
+      "delta_seconds": 1.067651
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T22:02:11.773895Z",
+      "oracle_utc": "2025-05-14T22:02:10.084235Z",
+      "delta_seconds": 1.68966
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T09:55:08.254809Z",
+      "oracle_utc": "2025-05-15T09:55:05.845024Z",
+      "delta_seconds": 2.409785
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T09:55:07.632440Z",
+      "oracle_utc": "2025-05-15T09:55:05.845024Z",
+      "delta_seconds": 1.787416
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T20:49:32.229858Z",
+      "oracle_utc": "2025-05-14T20:49:31.095153Z",
+      "delta_seconds": 1.134705
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T20:49:32.819055Z",
+      "oracle_utc": "2025-05-14T20:49:31.095153Z",
+      "delta_seconds": 1.723902
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T11:03:36.446370Z",
+      "oracle_utc": "2025-05-15T11:03:34.090964Z",
+      "delta_seconds": 2.355406
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T11:03:35.853445Z",
+      "oracle_utc": "2025-05-15T11:03:34.090964Z",
+      "delta_seconds": 1.762481
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T22:24:51.566036Z",
+      "oracle_utc": "2025-05-14T22:24:50.397586Z",
+      "delta_seconds": 1.16845
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T22:24:52.188358Z",
+      "oracle_utc": "2025-05-14T22:24:50.397586Z",
+      "delta_seconds": 1.790772
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T22:08:44.975078Z",
+      "oracle_utc": "2027-08-14T22:08:45.311398Z",
+      "delta_seconds": -0.33632
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T22:08:45.582040Z",
+      "oracle_utc": "2027-08-14T22:08:45.311398Z",
+      "delta_seconds": 0.270642
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T10:05:10.617355Z",
+      "oracle_utc": "2027-08-15T10:05:09.540061Z",
+      "delta_seconds": 1.077294
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T10:05:10.010711Z",
+      "oracle_utc": "2027-08-15T10:05:09.540061Z",
+      "delta_seconds": 0.47065
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T20:57:48.964114Z",
+      "oracle_utc": "2027-08-14T20:57:49.178052Z",
+      "delta_seconds": -0.213938
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T20:57:49.539293Z",
+      "oracle_utc": "2027-08-14T20:57:49.178052Z",
+      "delta_seconds": 0.361241
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T11:11:56.510237Z",
+      "oracle_utc": "2027-08-15T11:11:55.540785Z",
+      "delta_seconds": 0.969452
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T11:11:55.932283Z",
+      "oracle_utc": "2027-08-15T11:11:55.540785Z",
+      "delta_seconds": 0.391498
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T22:30:51.807092Z",
+      "oracle_utc": "2027-08-14T22:30:52.062917Z",
+      "delta_seconds": -0.255825
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T22:30:52.413694Z",
+      "oracle_utc": "2027-08-14T22:30:52.062917Z",
+      "delta_seconds": 0.350777
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T21:36:24.359972Z",
+      "oracle_utc": "2027-11-14T21:36:24.469628Z",
+      "delta_seconds": -0.109656
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T21:36:24.980626Z",
+      "oracle_utc": "2027-11-14T21:36:24.469628Z",
+      "delta_seconds": 0.510998
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T09:57:16.235466Z",
+      "oracle_utc": "2027-11-15T09:57:14.829918Z",
+      "delta_seconds": 1.405548
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T09:57:15.614232Z",
+      "oracle_utc": "2027-11-15T09:57:14.829918Z",
+      "delta_seconds": 0.784314
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T20:23:11.156573Z",
+      "oracle_utc": "2027-11-14T20:23:11.181778Z",
+      "delta_seconds": -0.025205
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T20:23:11.756889Z",
+      "oracle_utc": "2027-11-14T20:23:11.181778Z",
+      "delta_seconds": 0.575111
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T11:06:16.027735Z",
+      "oracle_utc": "2027-11-15T11:06:14.692259Z",
+      "delta_seconds": 1.335476
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T11:06:15.424117Z",
+      "oracle_utc": "2027-11-15T11:06:14.692259Z",
+      "delta_seconds": 0.731858
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T21:58:57.748285Z",
+      "oracle_utc": "2027-11-14T21:58:57.764086Z",
+      "delta_seconds": -0.015801
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T21:58:58.365521Z",
+      "oracle_utc": "2027-11-14T21:58:57.764086Z",
+      "delta_seconds": 0.601435
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T20:45:31.627767Z",
+      "oracle_utc": "2025-02-14T20:45:31.301704Z",
+      "delta_seconds": 0.326063
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T20:45:32.229417Z",
+      "oracle_utc": "2025-02-14T20:45:31.301704Z",
+      "delta_seconds": 0.927713
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T08:56:52.642996Z",
+      "oracle_utc": "2025-02-15T08:56:50.928509Z",
+      "delta_seconds": 1.714487
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T08:56:52.041819Z",
+      "oracle_utc": "2025-02-15T08:56:50.928509Z",
+      "delta_seconds": 1.11331
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T19:34:51.915060Z",
+      "oracle_utc": "2025-02-14T19:34:51.452676Z",
+      "delta_seconds": 0.462384
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T19:34:52.490958Z",
+      "oracle_utc": "2025-02-14T19:34:51.452676Z",
+      "delta_seconds": 1.038282
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T10:03:20.686597Z",
+      "oracle_utc": "2025-02-15T10:03:19.093833Z",
+      "delta_seconds": 1.592764
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T10:03:20.108530Z",
+      "oracle_utc": "2025-02-15T10:03:19.093833Z",
+      "delta_seconds": 1.014697
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T21:07:24.754484Z",
+      "oracle_utc": "2025-02-14T21:07:24.352184Z",
+      "delta_seconds": 0.4023
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T21:07:25.353841Z",
+      "oracle_utc": "2025-02-14T21:07:24.352184Z",
+      "delta_seconds": 1.001657
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T20:33:24.642707Z",
+      "oracle_utc": "2025-05-14T20:33:23.602524Z",
+      "delta_seconds": 1.040183
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T20:33:25.262672Z",
+      "oracle_utc": "2025-05-14T20:33:23.602524Z",
+      "delta_seconds": 1.660148
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T08:33:32.090066Z",
+      "oracle_utc": "2025-05-15T08:33:29.661119Z",
+      "delta_seconds": 2.428947
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T08:33:31.469699Z",
+      "oracle_utc": "2025-05-15T08:33:29.661119Z",
+      "delta_seconds": 1.80858
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T19:20:49.337432Z",
+      "oracle_utc": "2025-05-14T19:20:48.234562Z",
+      "delta_seconds": 1.10287
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T19:20:49.927645Z",
+      "oracle_utc": "2025-05-14T19:20:48.234562Z",
+      "delta_seconds": 1.693083
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T09:41:56.640560Z",
+      "oracle_utc": "2025-05-15T09:41:54.261875Z",
+      "delta_seconds": 2.378685
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T09:41:56.046732Z",
+      "oracle_utc": "2025-05-15T09:41:54.261875Z",
+      "delta_seconds": 1.784857
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T20:55:59.520861Z",
+      "oracle_utc": "2025-05-14T20:55:58.379496Z",
+      "delta_seconds": 1.141365
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T20:56:00.140152Z",
+      "oracle_utc": "2025-05-14T20:55:58.379496Z",
+      "delta_seconds": 1.760656
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T20:40:55.191078Z",
+      "oracle_utc": "2027-08-14T20:40:55.526205Z",
+      "delta_seconds": -0.335127
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T20:40:55.796252Z",
+      "oracle_utc": "2027-08-14T20:40:55.526205Z",
+      "delta_seconds": 0.270047
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T08:42:35.980279Z",
+      "oracle_utc": "2027-08-15T08:42:34.913451Z",
+      "delta_seconds": 1.066828
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T08:42:35.375476Z",
+      "oracle_utc": "2027-08-15T08:42:34.913451Z",
+      "delta_seconds": 0.462025
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T19:30:04.247659Z",
+      "oracle_utc": "2027-08-14T19:30:04.462815Z",
+      "delta_seconds": -0.215156
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T19:30:04.823192Z",
+      "oracle_utc": "2027-08-14T19:30:04.462815Z",
+      "delta_seconds": 0.360377
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T09:49:16.237952Z",
+      "oracle_utc": "2027-08-15T09:49:15.276881Z",
+      "delta_seconds": 0.961071
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T09:49:15.659853Z",
+      "oracle_utc": "2027-08-15T09:49:15.276881Z",
+      "delta_seconds": 0.382972
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T21:02:57.364451Z",
+      "oracle_utc": "2027-08-14T21:02:57.618562Z",
+      "delta_seconds": -0.254111
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T21:02:57.968572Z",
+      "oracle_utc": "2027-08-14T21:02:57.618562Z",
+      "delta_seconds": 0.35001
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T20:14:41.415222Z",
+      "oracle_utc": "2027-11-14T20:14:41.518097Z",
+      "delta_seconds": -0.102875
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T20:14:42.033599Z",
+      "oracle_utc": "2027-11-14T20:14:41.518097Z",
+      "delta_seconds": 0.515502
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T08:28:32.401983Z",
+      "oracle_utc": "2027-11-15T08:28:31.015107Z",
+      "delta_seconds": 1.386876
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T08:28:31.783083Z",
+      "oracle_utc": "2027-11-15T08:28:31.015107Z",
+      "delta_seconds": 0.767976
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T19:01:56.229440Z",
+      "oracle_utc": "2027-11-14T19:01:56.243719Z",
+      "delta_seconds": -0.014279
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T19:01:56.824066Z",
+      "oracle_utc": "2027-11-14T19:01:56.243719Z",
+      "delta_seconds": 0.580347
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T09:37:06.066555Z",
+      "oracle_utc": "2027-11-15T09:37:04.753715Z",
+      "delta_seconds": 1.31284
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T09:37:05.468494Z",
+      "oracle_utc": "2027-11-15T09:37:04.753715Z",
+      "delta_seconds": 0.714779
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T20:37:10.842259Z",
+      "oracle_utc": "2027-11-14T20:37:10.852567Z",
+      "delta_seconds": -0.010308
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T20:37:11.458142Z",
+      "oracle_utc": "2027-11-14T20:37:10.852567Z",
+      "delta_seconds": 0.605575
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T00:56:02.158825Z",
+      "oracle_utc": "2025-02-15T00:56:02.123892Z",
+      "delta_seconds": 0.034933
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T00:56:02.840552Z",
+      "oracle_utc": "2025-02-15T00:56:02.123892Z",
+      "delta_seconds": 0.71666
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T12:09:56.584879Z",
+      "oracle_utc": "2025-02-15T12:09:54.541101Z",
+      "delta_seconds": 2.043778
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T12:09:55.902971Z",
+      "oracle_utc": "2025-02-15T12:09:54.541101Z",
+      "delta_seconds": 1.36187
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T23:37:21.566742Z",
+      "oracle_utc": "2025-02-14T23:37:21.362506Z",
+      "delta_seconds": 0.204236
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T23:37:22.198844Z",
+      "oracle_utc": "2025-02-14T23:37:21.362506Z",
+      "delta_seconds": 0.836338
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T13:24:06.711781Z",
+      "oracle_utc": "2025-02-15T13:24:04.819242Z",
+      "delta_seconds": 1.892539
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T13:24:06.075325Z",
+      "oracle_utc": "2025-02-15T13:24:04.819242Z",
+      "delta_seconds": 1.256083
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T01:21:00.804720Z",
+      "oracle_utc": "2025-02-15T01:21:00.697579Z",
+      "delta_seconds": 0.107141
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T01:21:01.494066Z",
+      "oracle_utc": "2025-02-15T01:21:00.697579Z",
+      "delta_seconds": 0.796487
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:29:38.265092Z",
+      "oracle_utc": "2025-05-14T23:29:37.640588Z",
+      "delta_seconds": 0.624504
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:29:38.978551Z",
+      "oracle_utc": "2025-05-14T23:29:37.640588Z",
+      "delta_seconds": 1.337963
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T13:00:51.145750Z",
+      "oracle_utc": "2025-05-15T13:00:48.275687Z",
+      "delta_seconds": 2.870063
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T13:00:50.430960Z",
+      "oracle_utc": "2025-05-15T13:00:48.275687Z",
+      "delta_seconds": 2.155273
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T22:02:03.737406Z",
+      "oracle_utc": "2025-05-14T22:02:03.177739Z",
+      "delta_seconds": 0.559667
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T22:02:04.493954Z",
+      "oracle_utc": "2025-05-14T22:02:03.177739Z",
+      "delta_seconds": 1.316215
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T14:23:14.206407Z",
+      "oracle_utc": "2025-05-15T14:23:11.269216Z",
+      "delta_seconds": 2.937191
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T14:23:13.450277Z",
+      "oracle_utc": "2025-05-15T14:23:11.269216Z",
+      "delta_seconds": 2.181061
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T23:55:20.853905Z",
+      "oracle_utc": "2025-05-14T23:55:20.093980Z",
+      "delta_seconds": 0.759925
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T23:55:21.551851Z",
+      "oracle_utc": "2025-05-14T23:55:20.093980Z",
+      "delta_seconds": 1.457871
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T23:48:55.154002Z",
+      "oracle_utc": "2027-08-14T23:48:55.532199Z",
+      "delta_seconds": -0.378197
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T23:48:55.844992Z",
+      "oracle_utc": "2027-08-14T23:48:55.532199Z",
+      "delta_seconds": 0.312793
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T12:57:19.522487Z",
+      "oracle_utc": "2027-08-15T12:57:18.402709Z",
+      "delta_seconds": 1.119778
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T12:57:18.832870Z",
+      "oracle_utc": "2027-08-15T12:57:18.402709Z",
+      "delta_seconds": 0.430161
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T22:25:12.648822Z",
+      "oracle_utc": "2027-08-14T22:25:12.938240Z",
+      "delta_seconds": -0.289418
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T22:25:13.359440Z",
+      "oracle_utc": "2027-08-14T22:25:12.938240Z",
+      "delta_seconds": 0.4212
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T14:15:44.602054Z",
+      "oracle_utc": "2027-08-15T14:15:43.565271Z",
+      "delta_seconds": 1.036783
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T14:15:43.894851Z",
+      "oracle_utc": "2027-08-15T14:15:43.565271Z",
+      "delta_seconds": 0.32958
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T00:13:53.376821Z",
+      "oracle_utc": "2027-08-15T00:13:53.652471Z",
+      "delta_seconds": -0.27565
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T00:13:54.056503Z",
+      "oracle_utc": "2027-08-15T00:13:53.652471Z",
+      "delta_seconds": 0.404032
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T00:39:21.995133Z",
+      "oracle_utc": "2027-11-15T00:39:22.058739Z",
+      "delta_seconds": -0.063606
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T00:39:22.701991Z",
+      "oracle_utc": "2027-11-15T00:39:22.058739Z",
+      "delta_seconds": 0.643252
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T11:26:48.921783Z",
+      "oracle_utc": "2027-11-15T11:26:47.549006Z",
+      "delta_seconds": 1.372777
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T11:26:48.214905Z",
+      "oracle_utc": "2027-11-15T11:26:47.549006Z",
+      "delta_seconds": 0.665899
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T23:18:34.028179Z",
+      "oracle_utc": "2027-11-14T23:18:33.953040Z",
+      "delta_seconds": 0.075139
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T23:18:34.671771Z",
+      "oracle_utc": "2027-11-14T23:18:33.953040Z",
+      "delta_seconds": 0.718731
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T12:42:59.607859Z",
+      "oracle_utc": "2027-11-15T12:42:58.358112Z",
+      "delta_seconds": 1.249747
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T12:42:58.959616Z",
+      "oracle_utc": "2027-11-15T12:42:58.358112Z",
+      "delta_seconds": 0.601504
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T01:05:21.708939Z",
+      "oracle_utc": "2027-11-15T01:05:21.679535Z",
+      "delta_seconds": 0.029404
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T01:05:22.429243Z",
+      "oracle_utc": "2027-11-15T01:05:21.679535Z",
+      "delta_seconds": 0.749708
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T07:27:21.531544Z",
+      "oracle_utc": "2025-02-15T07:27:21.701028Z",
+      "delta_seconds": -0.169484
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T07:27:22.310540Z",
+      "oracle_utc": "2025-02-15T07:27:21.701028Z",
+      "delta_seconds": 0.609512
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T18:14:26.617949Z",
+      "oracle_utc": "2025-02-15T18:14:24.321317Z",
+      "delta_seconds": 2.296632
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T18:14:25.838443Z",
+      "oracle_utc": "2025-02-15T18:14:24.321317Z",
+      "delta_seconds": 1.517126
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T05:58:11.553369Z",
+      "oracle_utc": "2025-02-15T05:58:11.519734Z",
+      "delta_seconds": 0.033635
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T05:58:12.267849Z",
+      "oracle_utc": "2025-02-15T05:58:11.519734Z",
+      "delta_seconds": 0.748115
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T19:38:33.651148Z",
+      "oracle_utc": "2025-02-15T19:38:31.537676Z",
+      "delta_seconds": 2.113472
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T19:38:32.931412Z",
+      "oracle_utc": "2025-02-15T19:38:31.537676Z",
+      "delta_seconds": 1.393736
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T07:56:03.001738Z",
+      "oracle_utc": "2025-02-15T07:56:03.103196Z",
+      "delta_seconds": -0.101458
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T07:56:03.798348Z",
+      "oracle_utc": "2025-02-15T07:56:03.103196Z",
+      "delta_seconds": 0.695152
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T05:24:22.265668Z",
+      "oracle_utc": "2025-05-15T05:24:21.923459Z",
+      "delta_seconds": 0.342209
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T05:24:23.096281Z",
+      "oracle_utc": "2025-05-15T05:24:21.923459Z",
+      "delta_seconds": 1.172822
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T19:42:00.744179Z",
+      "oracle_utc": "2025-05-15T19:41:57.551957Z",
+      "delta_seconds": 3.192222
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T19:41:59.911261Z",
+      "oracle_utc": "2025-05-15T19:41:57.551957Z",
+      "delta_seconds": 2.359304
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T03:37:19.980849Z",
+      "oracle_utc": "2025-05-15T03:37:19.932294Z",
+      "delta_seconds": 0.048555
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T03:37:20.976942Z",
+      "oracle_utc": "2025-05-15T03:37:19.932294Z",
+      "delta_seconds": 1.044648
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T21:22:25.156582Z",
+      "oracle_utc": "2025-05-15T21:22:21.690993Z",
+      "delta_seconds": 3.465589
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T21:22:24.171461Z",
+      "oracle_utc": "2025-05-15T21:22:21.690993Z",
+      "delta_seconds": 2.480468
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T05:54:04.070219Z",
+      "oracle_utc": "2025-05-15T05:54:03.549779Z",
+      "delta_seconds": 0.52044
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T05:54:04.870771Z",
+      "oracle_utc": "2025-05-15T05:54:03.549779Z",
+      "delta_seconds": 1.320992
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T05:50:09.738922Z",
+      "oracle_utc": "2027-08-15T05:50:10.185990Z",
+      "delta_seconds": -0.447068
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T05:50:10.533615Z",
+      "oracle_utc": "2027-08-15T05:50:10.185990Z",
+      "delta_seconds": 0.347625
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T19:31:25.318965Z",
+      "oracle_utc": "2027-08-15T19:31:24.101387Z",
+      "delta_seconds": 1.217578
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T19:31:24.526587Z",
+      "oracle_utc": "2027-08-15T19:31:24.101387Z",
+      "delta_seconds": 0.4252
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T04:10:45.303796Z",
+      "oracle_utc": "2027-08-15T04:10:45.706680Z",
+      "delta_seconds": -0.402884
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T04:10:46.189246Z",
+      "oracle_utc": "2027-08-15T04:10:45.706680Z",
+      "delta_seconds": 0.482566
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T21:04:07.668438Z",
+      "oracle_utc": "2027-08-15T21:04:06.503070Z",
+      "delta_seconds": 1.165368
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T21:04:06.796901Z",
+      "oracle_utc": "2027-08-15T21:04:06.503070Z",
+      "delta_seconds": 0.293831
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T06:18:43.888920Z",
+      "oracle_utc": "2027-08-15T06:18:44.211233Z",
+      "delta_seconds": -0.322313
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T06:18:44.663061Z",
+      "oracle_utc": "2027-08-15T06:18:44.211233Z",
+      "delta_seconds": 0.451828
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T07:18:26.653323Z",
+      "oracle_utc": "2027-11-15T07:18:26.750878Z",
+      "delta_seconds": -0.097555
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T07:18:27.471367Z",
+      "oracle_utc": "2027-11-15T07:18:26.750878Z",
+      "delta_seconds": 0.720489
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T17:23:22.978774Z",
+      "oracle_utc": "2027-11-15T17:23:21.523920Z",
+      "delta_seconds": 1.454854
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T17:23:22.160915Z",
+      "oracle_utc": "2027-11-15T17:23:21.523920Z",
+      "delta_seconds": 0.636995
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T05:46:28.373670Z",
+      "oracle_utc": "2027-11-15T05:46:28.296183Z",
+      "delta_seconds": 0.077487
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T05:46:29.098781Z",
+      "oracle_utc": "2027-11-15T05:46:28.296183Z",
+      "delta_seconds": 0.802598
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T18:50:06.976300Z",
+      "oracle_utc": "2027-11-15T18:50:05.680391Z",
+      "delta_seconds": 1.295909
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T18:50:06.245866Z",
+      "oracle_utc": "2027-11-15T18:50:05.680391Z",
+      "delta_seconds": 0.565475
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T07:48:47.676077Z",
+      "oracle_utc": "2027-11-15T07:48:47.676401Z",
+      "delta_seconds": -0.000324
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T07:48:48.525443Z",
+      "oracle_utc": "2027-11-15T07:48:47.676401Z",
+      "delta_seconds": 0.849042
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T09:28:07.742703Z",
+      "oracle_utc": "2025-02-15T09:28:07.273427Z",
+      "delta_seconds": 0.469276
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T09:28:08.483609Z",
+      "oracle_utc": "2025-02-15T09:28:07.273427Z",
+      "delta_seconds": 1.210182
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T22:46:29.138367Z",
+      "oracle_utc": "2025-02-15T22:46:27.497785Z",
+      "delta_seconds": 1.640582
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T22:46:28.399376Z",
+      "oracle_utc": "2025-02-15T22:46:27.497785Z",
+      "delta_seconds": 0.901591
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T07:57:22.211946Z",
+      "oracle_utc": "2025-02-15T07:57:21.603108Z",
+      "delta_seconds": 0.608838
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T07:57:22.995697Z",
+      "oracle_utc": "2025-02-15T07:57:21.603108Z",
+      "delta_seconds": 1.392589
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-16T00:11:20.539997Z",
+      "oracle_utc": "2025-02-16T00:11:19.034102Z",
+      "delta_seconds": 1.505895
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-16T00:11:19.763414Z",
+      "oracle_utc": "2025-02-16T00:11:19.034102Z",
+      "delta_seconds": 0.729312
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T09:54:51.635283Z",
+      "oracle_utc": "2025-02-15T09:54:51.063782Z",
+      "delta_seconds": 0.571501
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T09:54:52.361966Z",
+      "oracle_utc": "2025-02-15T09:54:51.063782Z",
+      "delta_seconds": 1.298184
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T10:40:23.828976Z",
+      "oracle_utc": "2025-05-15T10:40:22.549987Z",
+      "delta_seconds": 1.278989
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T10:40:24.601082Z",
+      "oracle_utc": "2025-05-15T10:40:22.549987Z",
+      "delta_seconds": 2.051095
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T20:59:04.324170Z",
+      "oracle_utc": "2025-05-15T20:59:02.058931Z",
+      "delta_seconds": 2.265239
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T20:59:03.552143Z",
+      "oracle_utc": "2025-05-15T20:59:02.058931Z",
+      "delta_seconds": 1.493212
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T09:13:05.421147Z",
+      "oracle_utc": "2025-05-15T09:13:04.024111Z",
+      "delta_seconds": 1.397036
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T09:13:06.111532Z",
+      "oracle_utc": "2025-05-15T09:13:04.024111Z",
+      "delta_seconds": 2.087421
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T22:21:24.374815Z",
+      "oracle_utc": "2025-05-15T22:21:22.212932Z",
+      "delta_seconds": 2.161883
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T22:21:23.679247Z",
+      "oracle_utc": "2025-05-15T22:21:22.212932Z",
+      "delta_seconds": 1.466315
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T11:08:56.806754Z",
+      "oracle_utc": "2025-05-15T11:08:55.410294Z",
+      "delta_seconds": 1.39646
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T11:08:57.602650Z",
+      "oracle_utc": "2025-05-15T11:08:55.410294Z",
+      "delta_seconds": 2.192356
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T10:33:36.095464Z",
+      "oracle_utc": "2027-08-15T10:33:36.603393Z",
+      "delta_seconds": -0.507929
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T10:33:36.837823Z",
+      "oracle_utc": "2027-08-15T10:33:36.603393Z",
+      "delta_seconds": 0.23443
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T21:22:53.406346Z",
+      "oracle_utc": "2027-08-15T21:22:52.074270Z",
+      "delta_seconds": 1.332076
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T21:22:52.663702Z",
+      "oracle_utc": "2027-08-15T21:22:52.074270Z",
+      "delta_seconds": 0.589432
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T09:08:37.135556Z",
+      "oracle_utc": "2027-08-15T09:08:37.469372Z",
+      "delta_seconds": -0.333816
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T09:08:37.814991Z",
+      "oracle_utc": "2027-08-15T09:08:37.469372Z",
+      "delta_seconds": 0.345619
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T22:43:02.405808Z",
+      "oracle_utc": "2027-08-15T22:43:01.229447Z",
+      "delta_seconds": 1.176361
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T22:43:01.721370Z",
+      "oracle_utc": "2027-08-15T22:43:01.229447Z",
+      "delta_seconds": 0.491923
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T11:00:54.878897Z",
+      "oracle_utc": "2027-08-15T11:00:55.305639Z",
+      "delta_seconds": -0.426742
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T11:00:55.636236Z",
+      "oracle_utc": "2027-08-15T11:00:55.305639Z",
+      "delta_seconds": 0.330597
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T08:40:23.867301Z",
+      "oracle_utc": "2027-11-15T08:40:24.244824Z",
+      "delta_seconds": -0.377523
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T08:40:24.642037Z",
+      "oracle_utc": "2027-11-15T08:40:24.244824Z",
+      "delta_seconds": 0.397213
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T22:36:15.502800Z",
+      "oracle_utc": "2027-11-15T22:36:13.725945Z",
+      "delta_seconds": 1.776855
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T22:36:14.726104Z",
+      "oracle_utc": "2027-11-15T22:36:13.725945Z",
+      "delta_seconds": 1.000159
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T07:03:04.853622Z",
+      "oracle_utc": "2027-11-15T07:03:05.289527Z",
+      "delta_seconds": -0.435905
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T07:03:05.723604Z",
+      "oracle_utc": "2027-11-15T07:03:05.289527Z",
+      "delta_seconds": 0.434077
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-16T00:07:43.128027Z",
+      "oracle_utc": "2027-11-16T00:07:41.287200Z",
+      "delta_seconds": 1.840827
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-16T00:07:42.262145Z",
+      "oracle_utc": "2027-11-16T00:07:41.287200Z",
+      "delta_seconds": 0.974945
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T09:08:12.420474Z",
+      "oracle_utc": "2027-11-15T09:08:12.658568Z",
+      "delta_seconds": -0.238094
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T09:08:13.172793Z",
+      "oracle_utc": "2027-11-15T09:08:12.658568Z",
+      "delta_seconds": 0.514225
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T17:51:40.465391Z",
+      "oracle_utc": "2025-02-14T17:51:40.075615Z",
+      "delta_seconds": 0.389776
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T17:51:41.230635Z",
+      "oracle_utc": "2025-02-14T17:51:40.075615Z",
+      "delta_seconds": 1.15502
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T07:17:50.032134Z",
+      "oracle_utc": "2025-02-15T07:17:48.416277Z",
+      "delta_seconds": 1.615857
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T07:17:49.269038Z",
+      "oracle_utc": "2025-02-15T07:17:48.416277Z",
+      "delta_seconds": 0.852761
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T16:17:13.296639Z",
+      "oracle_utc": "2025-02-14T16:17:12.775560Z",
+      "delta_seconds": 0.521079
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T16:17:14.121601Z",
+      "oracle_utc": "2025-02-14T16:17:12.775560Z",
+      "delta_seconds": 1.346041
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-02-15T08:46:02.950770Z",
+      "oracle_utc": "2025-02-15T08:46:01.462951Z",
+      "delta_seconds": 1.487819
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-15T08:46:02.135497Z",
+      "oracle_utc": "2025-02-15T08:46:01.462951Z",
+      "delta_seconds": 0.672546
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-02-14T18:19:15.010263Z",
+      "oracle_utc": "2025-02-14T18:19:14.512895Z",
+      "delta_seconds": 0.497368
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-02-14T18:19:15.759095Z",
+      "oracle_utc": "2025-02-14T18:19:14.512895Z",
+      "delta_seconds": 1.2462
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T19:12:00.668594Z",
+      "oracle_utc": "2025-05-14T19:11:59.431821Z",
+      "delta_seconds": 1.236773
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T19:12:01.465534Z",
+      "oracle_utc": "2025-05-14T19:11:59.431821Z",
+      "delta_seconds": 2.033713
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T05:22:17.463639Z",
+      "oracle_utc": "2025-05-15T05:22:15.247451Z",
+      "delta_seconds": 2.216188
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T05:22:16.666825Z",
+      "oracle_utc": "2025-05-15T05:22:15.247451Z",
+      "delta_seconds": 1.419374
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T17:42:12.414009Z",
+      "oracle_utc": "2025-05-14T17:42:11.053278Z",
+      "delta_seconds": 1.360731
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T17:42:13.122736Z",
+      "oracle_utc": "2025-05-14T17:42:11.053278Z",
+      "delta_seconds": 2.069458
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2025-05-15T06:46:59.036623Z",
+      "oracle_utc": "2025-05-15T06:46:56.929550Z",
+      "delta_seconds": 2.107073
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-15T06:46:58.322586Z",
+      "oracle_utc": "2025-05-15T06:46:56.929550Z",
+      "delta_seconds": 1.393036
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2025-05-14T19:41:32.153417Z",
+      "oracle_utc": "2025-05-14T19:41:30.796250Z",
+      "delta_seconds": 1.357167
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2025-05-14T19:41:32.978300Z",
+      "oracle_utc": "2025-05-14T19:41:30.796250Z",
+      "delta_seconds": 2.18205
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T19:05:09.151706Z",
+      "oracle_utc": "2027-08-14T19:05:09.721496Z",
+      "delta_seconds": -0.56979
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T19:05:09.918171Z",
+      "oracle_utc": "2027-08-14T19:05:09.721496Z",
+      "delta_seconds": 0.196675
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T05:46:30.091107Z",
+      "oracle_utc": "2027-08-15T05:46:28.791628Z",
+      "delta_seconds": 1.299479
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T05:46:29.324306Z",
+      "oracle_utc": "2027-08-15T05:46:28.791628Z",
+      "delta_seconds": 0.532678
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T17:37:39.420545Z",
+      "oracle_utc": "2027-08-14T17:37:39.809258Z",
+      "delta_seconds": -0.388713
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T17:37:40.119065Z",
+      "oracle_utc": "2027-08-14T17:37:39.809258Z",
+      "delta_seconds": 0.309807
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-08-15T07:09:02.108307Z",
+      "oracle_utc": "2027-08-15T07:09:00.971205Z",
+      "delta_seconds": 1.137102
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-15T07:09:01.404546Z",
+      "oracle_utc": "2027-08-15T07:09:00.971205Z",
+      "delta_seconds": 0.433341
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-08-14T19:33:23.852783Z",
+      "oracle_utc": "2027-08-14T19:33:24.340572Z",
+      "delta_seconds": -0.487789
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-08-14T19:33:24.637382Z",
+      "oracle_utc": "2027-08-14T19:33:24.340572Z",
+      "delta_seconds": 0.29681
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T17:03:28.137613Z",
+      "oracle_utc": "2027-11-14T17:03:28.613078Z",
+      "delta_seconds": -0.475465
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T17:03:28.937685Z",
+      "oracle_utc": "2027-11-14T17:03:28.613078Z",
+      "delta_seconds": 0.324607
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T07:07:54.513308Z",
+      "oracle_utc": "2027-11-15T07:07:52.762784Z",
+      "delta_seconds": 1.750524
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T07:07:53.711021Z",
+      "oracle_utc": "2027-11-15T07:07:52.762784Z",
+      "delta_seconds": 0.948237
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T15:21:57.219484Z",
+      "oracle_utc": "2027-11-14T15:21:57.783203Z",
+      "delta_seconds": -0.563719
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T15:21:58.141353Z",
+      "oracle_utc": "2027-11-14T15:21:57.783203Z",
+      "delta_seconds": 0.35815
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "baseline",
+      "engine_utc": "2027-11-15T08:43:15.918432Z",
+      "oracle_utc": "2027-11-15T08:43:14.077031Z",
+      "delta_seconds": 1.841401
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-15T08:43:15.002844Z",
+      "oracle_utc": "2027-11-15T08:43:14.077031Z",
+      "delta_seconds": 0.925813
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "baseline",
+      "engine_utc": "2027-11-14T17:32:08.591470Z",
+      "oracle_utc": "2027-11-14T17:32:08.920638Z",
+      "delta_seconds": -0.329168
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "variant": "mean_parallax",
+      "engine_utc": "2027-11-14T17:32:09.366136Z",
+      "oracle_utc": "2027-11-14T17:32:08.920638Z",
+      "delta_seconds": 0.445498
+    }
+  ]
+}

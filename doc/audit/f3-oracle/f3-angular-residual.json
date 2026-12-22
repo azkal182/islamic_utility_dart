@@ -1,0 +1,1782 @@
+{
+  "source_report_sha256": "663ea8bdb17318fd9ea5a9af18b6406379b35b3b5b5247da9ed2249d993385a8",
+  "fixture_sha256": "ecf620af55ef965ddd8e3dfc09a39363a44f3150e8274d623861f94e58e21f27",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "skyfield_version": "1.55",
+  "definition": "Topocentric apparent altitude at engine raw event, minus oracle target. Asr target uses geocentric declination at oracle transit. No refraction beyond fixed target.",
+  "threshold_status": "Diagnostic only; angular threshold depends on event conditioning and has not been approved.",
+  "metrics": {
+    "asr_shafii": {
+      "samples": 32,
+      "mean_signed_arcseconds": -18.728161492008958,
+      "p95_abs_arcseconds": 31.65424101233043,
+      "max_abs_arcseconds": 33.197489393819524,
+      "max_case": "Banda Aceh 2025-05-15"
+    },
+    "dhuha_4_5": {
+      "samples": 32,
+      "mean_signed_arcseconds": 3.3455395412131383,
+      "p95_abs_arcseconds": 16.1577553005948,
+      "max_abs_arcseconds": 16.460614175517563,
+      "max_case": "Makassar 2025-05-15"
+    },
+    "fajr_18": {
+      "samples": 32,
+      "mean_signed_arcseconds": 3.3366891351168437,
+      "p95_abs_arcseconds": 16.107006099842636,
+      "max_abs_arcseconds": 16.924030630944742,
+      "max_case": "Buenos Aires 2025-05-15"
+    },
+    "isha_17": {
+      "samples": 32,
+      "mean_signed_arcseconds": -20.976815236245635,
+      "p95_abs_arcseconds": 33.966902826165324,
+      "max_abs_arcseconds": 34.438601381593514,
+      "max_case": "Banda Aceh 2025-05-15"
+    },
+    "sunrise": {
+      "samples": 32,
+      "mean_signed_arcseconds": 2.0974303570850554,
+      "p95_abs_arcseconds": 14.753244257124054,
+      "max_abs_arcseconds": 15.093044426692082,
+      "max_case": "Makassar 2025-05-15"
+    },
+    "sunset": {
+      "samples": 32,
+      "mean_signed_arcseconds": -22.53549045184315,
+      "p95_abs_arcseconds": 35.30654614598272,
+      "max_abs_arcseconds": 35.53785616465017,
+      "max_case": "Banda Aceh 2025-05-15"
+    }
+  },
+  "samples": [
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-14T23:54:23.900826Z",
+      "oracle_altitude_degrees": -0.8318565759684292,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 4.1163265136547
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T11:51:17.761086Z",
+      "oracle_altitude_degrees": -0.8402159962560798,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -25.977586521887375
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T09:13:22.405795Z",
+      "oracle_altitude_degrees": 36.985455341243565,
+      "target_degrees": 36.991276060328225,
+      "residual_arcseconds": -20.95458870477671
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T22:43:52.173474Z",
+      "oracle_altitude_degrees": -17.99828117203341,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.187780679729826
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T12:57:41.059655Z",
+      "oracle_altitude_degrees": -17.00673733422286,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -24.254403202290575
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-15T00:16:23.147716Z",
+      "oracle_altitude_degrees": 4.501440350759253,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 5.185262733311902
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T23:23:55.521635Z",
+      "oracle_altitude_degrees": -0.8292071602194292,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 13.654223210054761
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T11:46:17.961906Z",
+      "oracle_altitude_degrees": -0.8428716267124028,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -35.53785616465017
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T08:57:38.603579Z",
+      "oracle_altitude_degrees": 38.92334976966213,
+      "target_degrees": 38.93257129449375,
+      "residual_arcseconds": -33.197489393819524
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T22:10:21.941548Z",
+      "oracle_altitude_degrees": -17.99609840238427,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 14.045751416628605
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T12:55:36.493081Z",
+      "oracle_altitude_degrees": -17.009566278161554,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -34.438601381593514
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T23:46:33.914624Z",
+      "oracle_altitude_degrees": 4.50421430240607,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 15.17148866185245
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T23:34:17.109972Z",
+      "oracle_altitude_degrees": -0.8342823738722897,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.616545940242878
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T11:52:17.404977Z",
+      "oracle_altitude_degrees": -0.8372877534017543,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.435912246315686
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T08:59:34.488965Z",
+      "oracle_altitude_degrees": 40.99388514705816,
+      "target_degrees": 40.99707595149929,
+      "residual_arcseconds": -11.48689598807664
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T22:22:41.374525Z",
+      "oracle_altitude_degrees": -18.0008143715052,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -2.931737418720104
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T12:59:36.737430Z",
+      "oracle_altitude_degrees": -17.00383915655578,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -13.820963600811353
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-14T23:56:22.919554Z",
+      "oracle_altitude_degrees": 4.4990508449767725,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.4169580836188373
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-14T23:27:02.591652Z",
+      "oracle_altitude_degrees": -0.8332465372162343,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -0.8875339784436775
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T11:19:20.843476Z",
+      "oracle_altitude_degrees": -0.8383870532268851,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.39339161678655
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T08:45:28.793836Z",
+      "oracle_altitude_degrees": 34.68705636145755,
+      "target_degrees": 34.69152756075556,
+      "residual_arcseconds": -16.096317472835153
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T22:14:34.366298Z",
+      "oracle_altitude_degrees": -17.999852755184023,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.5300813375185953
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T12:27:39.156468Z",
+      "oracle_altitude_degrees": -17.005076187031307,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -18.27427331270428
+    },
+    {
+      "location": "Banda Aceh",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-14T23:49:40.211972Z",
+      "oracle_altitude_degrees": 4.5001084043689605,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 0.39025572825792665
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-14T23:28:26.112239Z",
+      "oracle_altitude_degrees": -0.8316731805006515,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 4.77655019765435
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T11:36:56.305294Z",
+      "oracle_altitude_degrees": -0.8400498368470698,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -25.379412649451403
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T08:50:25.397675Z",
+      "oracle_altitude_degrees": 39.66093411954289,
+      "target_degrees": 39.666566013662376,
+      "residual_arcseconds": -20.274818830159802
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T22:17:55.752529Z",
+      "oracle_altitude_degrees": -17.998123345224315,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.7559571924675765
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T12:43:16.143311Z",
+      "oracle_altitude_degrees": -17.006530045962897,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -23.508165466429887
+    },
+    {
+      "location": "Padang",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-14T23:50:18.112389Z",
+      "oracle_altitude_degrees": 4.5016347368174126,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 5.885052542685187
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T23:12:44.227524Z",
+      "oracle_altitude_degrees": -0.8289251699500442,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 14.669388179840848
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T11:17:11.146016Z",
+      "oracle_altitude_degrees": -0.8426589701121145,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -34.772292403612504
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T08:38:15.947560Z",
+      "oracle_altitude_degrees": 36.28700502789178,
+      "target_degrees": 36.29579787261743,
+      "residual_arcseconds": -31.65424101233043
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T22:00:05.092514Z",
+      "oracle_altitude_degrees": -17.9957072279994,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 15.453979202159474
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T12:25:39.146153Z",
+      "oracle_altitude_degrees": -17.009435250785046,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -33.966902826165324
+    },
+    {
+      "location": "Padang",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T23:35:17.587662Z",
+      "oracle_altitude_degrees": 4.504471192494921,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 16.09629298171562
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T23:20:46.548423Z",
+      "oracle_altitude_degrees": -0.8343120824840602,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.723496942616823
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T11:25:38.518263Z",
+      "oracle_altitude_degrees": -0.8373334738630429,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.60050590695461
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T08:43:19.590144Z",
+      "oracle_altitude_degrees": 38.23303578846299,
+      "target_degrees": 38.23632669343672,
+      "residual_arcseconds": -11.847257905432684
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T22:09:54.824858Z",
+      "oracle_altitude_degrees": -18.00083009973434,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -2.9883590436256213
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T12:32:18.968832Z",
+      "oracle_altitude_degrees": -17.00390348306671,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -14.052539040160639
+    },
+    {
+      "location": "Padang",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-14T23:42:47.065251Z",
+      "oracle_altitude_degrees": 4.499016896820989,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.5391714444390487
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-14T22:58:17.060947Z",
+      "oracle_altitude_degrees": -0.8333377930882032,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -1.2160551175317114
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T11:07:55.566861Z",
+      "oracle_altitude_degrees": -0.8384942721514337,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.779379745161396
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T08:26:06.050976Z",
+      "oracle_altitude_degrees": 37.253306934768155,
+      "target_degrees": 37.25791624128022,
+      "residual_arcseconds": -16.59350344343693
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T21:45:42.504222Z",
+      "oracle_altitude_degrees": -17.99997932912195,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.07441516098367629
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T12:16:19.353443Z",
+      "oracle_altitude_degrees": -17.005156284218412,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -18.56262318628268
+    },
+    {
+      "location": "Padang",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-14T23:20:45.908462Z",
+      "oracle_altitude_degrees": 4.500025966287175,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 0.09347863382878074
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-14T22:08:21.287069Z",
+      "oracle_altitude_degrees": -0.8316008264647,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 5.0370247270798085
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T10:24:24.584769Z",
+      "oracle_altitude_degrees": -0.8398986233010549,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -24.835043883797823
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T07:30:48.390312Z",
+      "oracle_altitude_degrees": 41.47609436606847,
+      "target_degrees": 41.481533740498286,
+      "residual_arcseconds": -19.581747947324857
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T20:57:19.710192Z",
+      "oracle_altitude_degrees": -17.998071395111058,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.942977600191114
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T11:31:12.174938Z",
+      "oracle_altitude_degrees": -17.00634964678559,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -22.858728428126085
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-14T22:30:18.152097Z",
+      "oracle_altitude_degrees": 4.501714156604822,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 6.170963777359972
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T22:02:11.151886Z",
+      "oracle_altitude_degrees": -0.8288074876592522,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 15.093044426692082
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T09:55:08.254809Z",
+      "oracle_altitude_degrees": -0.8424574842909225,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -34.046943447321084
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T07:21:07.738484Z",
+      "oracle_altitude_degrees": 34.650905604749425,
+      "target_degrees": 34.65937033546217,
+      "residual_arcseconds": -30.47303056588362
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T20:49:32.229858Z",
+      "oracle_altitude_degrees": -17.995525831638933,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 16.107006099842636
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T11:03:36.446370Z",
+      "oracle_altitude_degrees": -17.009279992627924,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -33.40797346052682
+    },
+    {
+      "location": "Makassar",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T22:24:51.566036Z",
+      "oracle_altitude_degrees": 4.504572392826533,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 16.460614175517563
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T22:08:44.975078Z",
+      "oracle_altitude_degrees": -0.8343534053926182,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.872259413425484
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T10:05:10.617355Z",
+      "oracle_altitude_degrees": -0.8373374943006678,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.614979482404356
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T07:28:05.031427Z",
+      "oracle_altitude_degrees": 36.53395469285181,
+      "target_degrees": 36.53727732546149,
+      "residual_arcseconds": -11.961477394851272
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T20:57:48.964114Z",
+      "oracle_altitude_degrees": -18.000864109490497,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -3.1107941657879223
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T11:11:56.510237Z",
+      "oracle_altitude_degrees": -17.003918394484995,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -14.10622014598033
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-14T22:30:51.807092Z",
+      "oracle_altitude_degrees": 4.498972967950293,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.697315378946797
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-14T21:36:24.359972Z",
+      "oracle_altitude_degrees": -0.8334315422952168,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -1.5535522627804887
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T09:57:16.235466Z",
+      "oracle_altitude_degrees": -0.8385262600333745,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.89453612014831
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T07:08:55.088080Z",
+      "oracle_altitude_degrees": 38.97624386643228,
+      "target_degrees": 38.98090720742475,
+      "residual_arcseconds": -16.788027572900432
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T20:23:11.156573Z",
+      "oracle_altitude_degrees": -18.000097542934242,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -0.3511545632704838
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T11:06:16.027735Z",
+      "oracle_altitude_degrees": -17.005168341002012,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -18.60602760724248
+    },
+    {
+      "location": "Makassar",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-14T21:58:57.748285Z",
+      "oracle_altitude_degrees": 4.4999376559738025,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -0.22443849431112994
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-14T20:45:31.627767Z",
+      "oracle_altitude_degrees": -0.8316762933533397,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 4.765343927976939
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T08:56:52.642996Z",
+      "oracle_altitude_degrees": -0.8399657433869384,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -25.076676192978418
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T06:07:52.905285Z",
+      "oracle_altitude_degrees": 40.3212848022321,
+      "target_degrees": 40.32682532195966,
+      "residual_arcseconds": -19.94587101921752
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T19:34:51.915060Z",
+      "oracle_altitude_degrees": -17.998134743727324,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.714922581635108
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T10:03:20.686597Z",
+      "oracle_altitude_degrees": -17.006436430895178,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -23.17115122264113
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-14T21:07:24.754484Z",
+      "oracle_altitude_degrees": 4.501634578471655,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 5.8844824979569665
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T20:33:24.642707Z",
+      "oracle_altitude_degrees": -0.8289018765952433,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 14.753244257124054
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T08:33:32.090066Z",
+      "oracle_altitude_degrees": -0.8425634322529666,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -34.42835611067987
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T05:56:34.091334Z",
+      "oracle_altitude_degrees": 35.67440020690854,
+      "target_degrees": 35.68304998240877,
+      "residual_arcseconds": -31.139191800832577
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T19:20:49.337432Z",
+      "oracle_altitude_degrees": -17.99565884404701,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 15.628161430761622
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T09:41:56.640560Z",
+      "oracle_altitude_degrees": -17.009357446305952,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -33.68680670142652
+    },
+    {
+      "location": "Jayapura",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T20:55:59.520861Z",
+      "oracle_altitude_degrees": 4.504488265361276,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 16.1577553005948
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T20:40:55.191078Z",
+      "oracle_altitude_degrees": -0.8343525899802505,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.869323928902025
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T08:42:35.980279Z",
+      "oracle_altitude_degrees": -0.8373084242667175,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.510327360183052
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T06:02:24.100864Z",
+      "oracle_altitude_degrees": 37.57421975963819,
+      "target_degrees": 37.5775020423836,
+      "residual_arcseconds": -11.816217883475133
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T19:30:04.247659Z",
+      "oracle_altitude_degrees": -18.000868497835995,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -3.126592209582668
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T09:49:16.237952Z",
+      "oracle_altitude_degrees": -17.00388354460991,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -13.980760595673303
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-14T21:02:57.364451Z",
+      "oracle_altitude_degrees": 4.498975660424669,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.687622471190366
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-14T20:14:41.415222Z",
+      "oracle_altitude_degrees": -0.8334063490220337,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -1.4628564793214505
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T08:28:32.401983Z",
+      "oracle_altitude_degrees": -0.8384734052171718,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.704258781818762
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T05:44:22.700411Z",
+      "oracle_altitude_degrees": 37.905429678883905,
+      "target_degrees": 37.91002737324253,
+      "residual_arcseconds": -16.55169969104122
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T19:01:56.229440Z",
+      "oracle_altitude_degrees": -18.000055789385303,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -0.20084178709254275
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T09:37:06.066555Z",
+      "oracle_altitude_degrees": -17.00512795359593,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -18.460632945351563
+    },
+    {
+      "location": "Jayapura",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-14T20:37:10.842259Z",
+      "oracle_altitude_degrees": 4.499959240661808,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -0.1467336174901135
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-15T00:56:02.158825Z",
+      "oracle_altitude_degrees": -0.832874842817039,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 0.4505658586592798
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T12:09:56.584879Z",
+      "oracle_altitude_degrees": -0.8403205768502808,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -26.354076661011128
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T09:45:18.455943Z",
+      "oracle_altitude_degrees": 28.415409942219576,
+      "target_degrees": 28.42116476502737,
+      "residual_arcseconds": -20.717362108061366
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T23:37:21.566742Z",
+      "oracle_altitude_degrees": -17.99924936954077,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 2.702269653227063
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T13:24:06.711781Z",
+      "oracle_altitude_degrees": -17.0069462657102,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -25.006556556725457
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-15T01:21:00.804720Z",
+      "oracle_altitude_degrees": 4.5003784908271935,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 1.362566977896762
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T23:29:38.265092Z",
+      "oracle_altitude_degrees": -0.8308619639901874,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 7.696929635325178
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T13:00:51.145750Z",
+      "oracle_altitude_degrees": -0.8428073739294396,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -35.30654614598272
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T09:47:11.528917Z",
+      "oracle_altitude_degrees": 40.89012590779677,
+      "target_degrees": 40.89819497208459,
+      "residual_arcseconds": -29.048631436140226
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T22:02:03.737406Z",
+      "oracle_altitude_degrees": -17.998281300296664,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.187318932008168
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T14:23:14.206407Z",
+      "oracle_altitude_degrees": -17.009074250764822,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -32.66730275336016
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T23:55:20.853905Z",
+      "oracle_altitude_degrees": 4.502651566201056,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 9.545638323801597
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T23:48:55.154002Z",
+      "oracle_altitude_degrees": -0.8343368574518005,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.812686826482038
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T12:57:19.522487Z",
+      "oracle_altitude_degrees": -0.8369660771557704,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -14.277877760773672
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T09:56:11.428639Z",
+      "oracle_altitude_degrees": 38.82924136353952,
+      "target_degrees": 38.83249029549851,
+      "residual_arcseconds": -11.696155052348445
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T22:25:12.648822Z",
+      "oracle_altitude_degrees": -18.000946181991793,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -3.406255170455097
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T14:15:44.602054Z",
+      "oracle_altitude_degrees": -17.003424645158024,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -12.328722568885553
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-15T00:13:53.376821Z",
+      "oracle_altitude_degrees": 4.499012363810326,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.5554902828252466
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-15T00:39:21.995133Z",
+      "oracle_altitude_degrees": -0.8332197910660217,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -0.791247837678366
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T11:26:48.921783Z",
+      "oracle_altitude_degrees": -0.8377434876865564,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -17.07655567160309
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T09:05:43.214484Z",
+      "oracle_altitude_degrees": 26.099774247488646,
+      "target_degrees": 26.103567793446974,
+      "residual_arcseconds": -13.656765449978536
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T23:18:34.028179Z",
+      "oracle_altitude_degrees": -17.9997287711065,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.9764240165978322
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T12:42:59.607859Z",
+      "oracle_altitude_degrees": -17.004503626858693,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -16.21305669129356
+    },
+    {
+      "location": "Kathmandu",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-15T01:05:21.708939Z",
+      "oracle_altitude_degrees": 4.500099410630562,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 0.3578782700234484
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-15T07:27:21.531544Z",
+      "oracle_altitude_degrees": -0.8335314038640391,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -1.9130539105409738
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T18:14:26.617949Z",
+      "oracle_altitude_degrees": -0.8401963077265687,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -25.906707815647543
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T15:49:19.747845Z",
+      "oracle_altitude_degrees": 24.015504840619972,
+      "target_degrees": 24.020946934482154,
+      "residual_arcseconds": -19.591537903856704
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-15T05:58:11.553369Z",
+      "oracle_altitude_degrees": -17.999890634998398,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.3937140057686861
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T19:38:33.651148Z",
+      "oracle_altitude_degrees": -17.006859597267656,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -24.694550163562212
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-15T07:56:03.001738Z",
+      "oracle_altitude_degrees": 4.499689844254023,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -1.1165606855165322
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-15T05:24:22.265668Z",
+      "oracle_altitude_degrees": -0.8319936560989487,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 3.6228380437845153
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T19:42:00.744179Z",
+      "oracle_altitude_degrees": -0.8423611445213652,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -33.70012027691498
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T16:25:40.742274Z",
+      "oracle_altitude_degrees": 36.34941335236501,
+      "target_degrees": 36.35742358968408,
+      "residual_arcseconds": -28.836854348651286
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-15T03:37:19.980849Z",
+      "oracle_altitude_degrees": -17.999886745661023,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.40771562031807207
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T21:22:25.156582Z",
+      "oracle_altitude_degrees": -17.008217871937582,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -29.5843389752946
+    },
+    {
+      "location": "Lisbon",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-15T05:54:04.070219Z",
+      "oracle_altitude_degrees": 4.501583204565041,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 5.699536434146069
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-15T05:50:09.738922Z",
+      "oracle_altitude_degrees": -0.8343740848164508,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.946705339223056
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T19:31:25.318965Z",
+      "oracle_altitude_degrees": -0.8367531884994068,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -13.511478597864723
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T16:28:26.892796Z",
+      "oracle_altitude_degrees": 34.40533120046446,
+      "target_degrees": 34.40849204945221,
+      "residual_arcseconds": -11.379056355889361
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-15T04:10:45.303796Z",
+      "oracle_altitude_degrees": -18.001057067131256,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -3.805441672523102
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T21:04:07.668438Z",
+      "oracle_altitude_degrees": -17.003123531555257,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -11.24471359892567
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-15T06:18:43.888920Z",
+      "oracle_altitude_degrees": 4.498986082519383,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.650102930221877
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-15T07:18:26.653323Z",
+      "oracle_altitude_degrees": -0.8332912814026437,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -1.0486130495176216
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T17:23:22.978774Z",
+      "oracle_altitude_degrees": -0.8373449526712204,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.641829616393732
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T15:02:40.196640Z",
+      "oracle_altitude_degrees": 21.38934211029438,
+      "target_degrees": 21.39277405632635,
+      "residual_arcseconds": -12.355005715092204
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-15T05:46:28.373670Z",
+      "oracle_altitude_degrees": -17.999751741752053,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 0.893729692607792
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T18:50:06.976300Z",
+      "oracle_altitude_degrees": -17.004144498583,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -14.920194898796524
+    },
+    {
+      "location": "Lisbon",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-15T07:48:47.676077Z",
+      "oracle_altitude_degrees": 4.499999068468623,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -0.0033535129585260393
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-15T09:28:07.742703Z",
+      "oracle_altitude_degrees": -0.8314529585550062,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 5.569349201977447
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T22:46:29.138367Z",
+      "oracle_altitude_degrees": -0.8384223914633392,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.520609268021218
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T19:48:51.836893Z",
+      "oracle_altitude_degrees": 35.38980767825162,
+      "target_degrees": 35.395140732050635,
+      "residual_arcseconds": -19.198993676448595
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-15T07:57:22.211946Z",
+      "oracle_altitude_degrees": -17.998195293304292,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 6.496944104549129
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-16T00:11:20.539997Z",
+      "oracle_altitude_degrees": -17.00452967831738,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -16.306841942564176
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-15T09:54:51.635283Z",
+      "oracle_altitude_degrees": 4.501915204823718,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 6.89473736538595
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-15T10:40:23.828976Z",
+      "oracle_altitude_degrees": -0.8289539898164544,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 14.565636660764003
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T20:59:04.324170Z",
+      "oracle_altitude_degrees": -0.8401669253270871,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -25.800931177513853
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T18:38:54.525311Z",
+      "oracle_altitude_degrees": 22.976782316158495,
+      "target_degrees": 22.98244430599585,
+      "residual_arcseconds": -20.383163414471994
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-15T09:13:05.421147Z",
+      "oracle_altitude_degrees": -17.995298880380293,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 16.924030630944742
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T22:21:24.374815Z",
+      "oracle_altitude_degrees": -17.007260641679977,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -26.138310047917912
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-15T11:08:56.806754Z",
+      "oracle_altitude_degrees": 4.504272838741934,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 15.382219470962255
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-15T10:33:36.095464Z",
+      "oracle_altitude_degrees": -0.8346711837318572,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -6.016261434686143
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T21:22:53.406346Z",
+      "oracle_altitude_degrees": -0.8373811370690782,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -15.772093448681801
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T18:59:31.052589Z",
+      "oracle_altitude_degrees": 25.112049440062883,
+      "target_degrees": 25.115430900931692,
+      "residual_arcseconds": -12.1732591277123
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-15T09:08:37.135556Z",
+      "oracle_altitude_degrees": -18.001141415807698,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -4.1090969077131945
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T22:43:02.405808Z",
+      "oracle_altitude_degrees": -17.004014975214854,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -14.453910773475798
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-15T11:00:54.878897Z",
+      "oracle_altitude_degrees": 4.498627800723431,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -4.939917395649829
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-15T08:40:23.867301Z",
+      "oracle_altitude_degrees": -0.8341902373365739,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -4.284854411666306
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T22:36:15.502800Z",
+      "oracle_altitude_degrees": -0.8385877906059238,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -20.116046181325853
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T19:23:30.341695Z",
+      "oracle_altitude_degrees": 37.82010145061265,
+      "target_degrees": 37.82452181181733,
+      "residual_arcseconds": -15.913300336848124
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-15T07:03:04.853622Z",
+      "oracle_altitude_degrees": -18.001164069206077,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -4.190649141875724
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-16T00:07:43.128027Z",
+      "oracle_altitude_degrees": -17.004966253472865,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -17.878512502315402
+    },
+    {
+      "location": "Buenos Aires",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-15T09:08:12.420474Z",
+      "oracle_altitude_degrees": 4.499229280912751,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -2.774588714094861
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunrise",
+      "engine_utc": "2025-02-14T17:51:40.465391Z",
+      "oracle_altitude_degrees": -0.8317559108274395,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 4.478721021217691
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "sunset",
+      "engine_utc": "2025-02-15T07:17:50.032134Z",
+      "oracle_altitude_degrees": -0.8381719700510715,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -18.619092183857422
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-02-15T04:18:55.366727Z",
+      "oracle_altitude_degrees": 34.600996174000485,
+      "target_degrees": 34.60603262544745,
+      "residual_arcseconds": -18.131225209063473
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-02-14T16:17:13.296639Z",
+      "oracle_altitude_degrees": -17.99853258334232,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 5.282699967644078
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "isha_17",
+      "engine_utc": "2025-02-15T08:46:02.950770Z",
+      "oracle_altitude_degrees": -17.00426292036514,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -15.34651331450192
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-02-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-02-14T18:19:15.010263Z",
+      "oracle_altitude_degrees": 4.501617473218399,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 5.822903586236805
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunrise",
+      "engine_utc": "2025-05-14T19:12:00.668594Z",
+      "oracle_altitude_degrees": -0.8292094558603643,
+      "target_degrees": -0.833,
+      "residual_arcseconds": 13.645958902688315
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "sunset",
+      "engine_utc": "2025-05-15T05:22:17.463639Z",
+      "oracle_altitude_degrees": -0.8397936229060962,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -24.45704246194631
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "asr_shafii",
+      "engine_utc": "2025-05-15T03:01:58.758981Z",
+      "oracle_altitude_degrees": 22.05570563448566,
+      "target_degrees": 22.061036070156078,
+      "residual_arcseconds": -19.18956841351047
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "fajr_18",
+      "engine_utc": "2025-05-14T17:42:12.414009Z",
+      "oracle_altitude_degrees": -17.99553955763933,
+      "target_degrees": -18.0,
+      "residual_arcseconds": 16.057592498414408
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "isha_17",
+      "engine_utc": "2025-05-15T06:46:59.036623Z",
+      "oracle_altitude_degrees": -17.006893519939528,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -24.816671782299693
+    },
+    {
+      "location": "Auckland",
+      "date": "2025-05-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2025-05-14T19:41:32.153417Z",
+      "oracle_altitude_degrees": 4.504006680780794,
+      "target_degrees": 4.5,
+      "residual_arcseconds": 14.424050810858091
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunrise",
+      "engine_utc": "2027-08-14T19:05:09.151706Z",
+      "oracle_altitude_degrees": -0.8348157606544792,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -6.536738356125094
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "sunset",
+      "engine_utc": "2027-08-15T05:46:30.091107Z",
+      "oracle_altitude_degrees": -0.8371392816720192,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -14.901414019269366
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-08-15T03:23:02.556451Z",
+      "oracle_altitude_degrees": 24.09160917444919,
+      "target_degrees": 24.094816795631015,
+      "residual_arcseconds": -11.547436254572574
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-08-14T17:37:39.420545Z",
+      "oracle_altitude_degrees": -18.001292810250167,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -4.654116900600513
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "isha_17",
+      "engine_utc": "2027-08-15T07:09:02.108307Z",
+      "oracle_altitude_degrees": -17.003774421923485,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -13.58791892454434
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-08-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-08-14T19:33:23.852783Z",
+      "oracle_altitude_degrees": 4.498485996051709,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -5.450414213846955
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunrise",
+      "engine_utc": "2027-11-14T17:03:28.137613Z",
+      "oracle_altitude_degrees": -0.8344515522523855,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -5.225588108588086
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "sunset",
+      "engine_utc": "2027-11-15T07:07:54.513308Z",
+      "oracle_altitude_degrees": -0.8383293929272283,
+      "target_degrees": -0.833,
+      "residual_arcseconds": -19.185814538022015
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "asr_shafii",
+      "engine_utc": "2027-11-15T03:54:35.426811Z",
+      "oracle_altitude_degrees": 36.84573993584323,
+      "target_degrees": 36.84994006815302,
+      "residual_arcseconds": -15.120476315246378
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "fajr_18",
+      "engine_utc": "2027-11-14T15:21:57.219484Z",
+      "oracle_altitude_degrees": -18.00142066125528,
+      "target_degrees": -18.0,
+      "residual_arcseconds": -5.114380519012229
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "isha_17",
+      "engine_utc": "2027-11-15T08:43:15.918432Z",
+      "oracle_altitude_degrees": -17.00469811081722,
+      "target_degrees": -17.0,
+      "residual_arcseconds": -16.91319894199097
+    },
+    {
+      "location": "Auckland",
+      "date": "2027-11-15",
+      "event": "dhuha_4_5",
+      "engine_utc": "2027-11-14T17:32:08.591470Z",
+      "oracle_altitude_degrees": 4.498965209519872,
+      "target_degrees": 4.5,
+      "residual_arcseconds": -3.7252457284616014
+    }
+  ]
+}

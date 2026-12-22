@@ -130,6 +130,8 @@ void main() {
     test('adjacent-day Fajr and Isha equal their owner-day values', () {
       for (final method in CalculationMethod.values) {
         final parameters = method.parameters.copyWith(
+          fajrAngle: method == CalculationMethod.other ? 18 : null,
+          ishaAngle: method == CalculationMethod.other ? 17 : null,
           adjustments: {
             Prayer.fajr: 3,
             Prayer.fajrAfter: -11,

@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 
 
-ROOT = Path("test/data/reference/lfnu")
+DEFAULT_DIR = Path("build/reference/lfnu")
 EVENTS = ("imsak", "fajr", "sunrise", "dhuha", "dhuhr", "asr", "maghrib", "isha")
 LABELS = {
     "imsak": "Imsak",
@@ -28,11 +29,6 @@ def seconds(value: str) -> int:
     return hour * 3600 + minute * 60 + (second[0] if second else 0)
 
 
-def clock(value: int) -> str:
-    value %= 86400
-    return f"{value // 3600:02d}:{value % 3600 // 60:02d}"
-
-
 def signed_delta(engine: int, published: int) -> int:
     delta = engine - published
     if delta > 43200:
@@ -42,15 +38,6 @@ def signed_delta(engine: int, published: int) -> int:
     return delta
 
 
-def round_up(value: int) -> int:
-    return ((value + 59) // 60) * 60
-
-
-def round_nearest(value: int) -> int:
-    remainder = value % 60
-    return value - remainder + (60 if remainder >= 30 else 0)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -58,6 +45,8 @@ def main() -> None:
         action="store_true",
         help="round Terbit to the nearest minute; round all other events up",
     )
+    parser.add_argument("--input-csv", type=Path, default=DEFAULT_DIR / "bangsri-2026-engine-comparison.csv")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_DIR)
     args = parser.parse_args()
 
     suffix = "mixed-rounding" if args.sunrise_nearest else "round-up"
@@ -66,25 +55,33 @@ def main() -> None:
         if args.sunrise_nearest
         else "round up every event to the next whole minute"
     )
-    source_path = ROOT / "bangsri-2026-engine-comparison.csv"
+    source_path = args.input_csv
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     with source_path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
 
-    def rounded(event: str, raw: int) -> int:
-        if args.sunrise_nearest and event == "sunrise":
-            return round_nearest(raw)
-        return round_up(raw)
+    def compare(row, event):
+        key = f"engine_{event}_local_datetime"
+        if key not in row or not row[key]:
+            raise ValueError(f"Missing {key}; regenerate the date-aware engine export first")
+        raw = datetime.fromisoformat(row[key].replace("Z", "+00:00")).replace(tzinfo=None)
+        minute = raw.replace(second=0, microsecond=0)
+        remainder = raw - minute
+        add = remainder >= timedelta(seconds=30) if args.sunrise_nearest and event == "sunrise" else remainder > timedelta(0)
+        engine = minute + (timedelta(minutes=1) if add else timedelta(0))
+        published = datetime.fromisoformat(f"{row['date']}T{row[f'source_{event}']}:00")
+        delta = int((engine - published).total_seconds())
+        clock_delta = signed_delta(seconds(engine.strftime("%H:%M")), seconds(row[f"source_{event}"]))
+        return delta, clock_delta, engine, published
 
     summaries = {}
     output = []
     for event in EVENTS:
         differences = []
         for row in rows:
-            engine = rounded(event, seconds(row[f"engine_{event}"]))
-            published = seconds(row[f"source_{event}"])
-            delta = signed_delta(engine, published)
+            delta, clock_delta, engine, published = compare(row, event)
             differences.append(
-                (delta, row["date"], clock(engine), row[f"source_{event}"])
+                (delta, row["date"], engine.strftime("%Y-%m-%d %H:%M"), row[f"source_{event}"], engine.date() != published.date(), clock_delta)
             )
 
         minimum = min(differences, key=lambda item: abs(item[0]))
@@ -103,19 +100,23 @@ def main() -> None:
             "signed_max_seconds": max(item[0] for item in differences),
             "exact_matches": sum(item[0] == 0 for item in differences),
             "mismatches": sum(item[0] != 0 for item in differences),
+            "date_mismatches_assuming_same_day": sum(item[4] for item in differences),
+            "clock_only_exact_matches": sum(item[5] == 0 for item in differences),
+            "source_date_assumptions": len(differences),
         }
 
     for row in rows:
         detail = {"date": row["date"], "is_ramadan": row["is_ramadan"]}
         for event in EVENTS:
-            engine = rounded(event, seconds(row[f"engine_{event}"]))
-            published = seconds(row[f"source_{event}"])
+            delta, clock_delta, engine, published = compare(row, event)
             detail[f"source_{event}"] = row[f"source_{event}"]
-            detail[f"engine_{suffix}_{event}"] = clock(engine)
-            detail[f"delta_{event}_seconds"] = signed_delta(engine, published)
+            detail[f"engine_{suffix}_{event}"] = engine.strftime("%Y-%m-%d %H:%M")
+            detail[f"delta_{event}_seconds"] = delta
+            detail[f"clock_only_delta_{event}_seconds"] = clock_delta
+            detail[f"date_mismatch_{event}"] = engine.date() != published.date()
         output.append(detail)
 
-    csv_path = ROOT / f"bangsri-2026-{suffix}-comparison.csv"
+    csv_path = args.output_dir / f"bangsri-2026-{suffix}-comparison.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=output[0].keys())
         writer.writeheader()
@@ -125,10 +126,11 @@ def main() -> None:
         "dataset": "bangsri-2026",
         "rounding": rounding_label,
         "delta_sign": "rounded engine minus NU Online PDF, seconds",
+        "date_assumption": "Source schedule date is treated as local event occurrence date; rollover is not specified by the PDF.",
         "days": len(rows),
         "metrics": summaries,
     }
-    json_path = ROOT / f"bangsri-2026-{suffix}-comparison.json"
+    json_path = args.output_dir / f"bangsri-2026-{suffix}-comparison.json"
     json_path.write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
@@ -141,6 +143,7 @@ def main() -> None:
         "- Delta: rounded engine minus NU Online PDF, in seconds; positive means later.",
         "- The engine used the LFNU preset, including its configured Ramadan Maghrib +1 minute.",
         "- PDF values are minute-only; this is a schedule parity check, not a second-precision source validation.",
+        "- Source schedule date is assumed to be the event occurrence date; midnight rollover is not independently specified.",
         "",
         "| Jadwal | Hari tidak cocok | Selisih absolut terbesar | Tanggal | Engine | PDF | Cocok persis |",
         "|---|---:|---:|---|---|---|---:|",
@@ -170,7 +173,7 @@ def main() -> None:
             f"| {LABELS[event]} | {metric['signed_min_seconds']} dtk "
             f"| +{metric['signed_max_seconds']} dtk |"
         )
-    markdown_path = ROOT / f"bangsri-2026-{suffix}-comparison.md"
+    markdown_path = args.output_dir / f"bangsri-2026-{suffix}-comparison.md"
     markdown_path.write_text("\n".join(markdown) + "\n", encoding="utf-8")
     print("\n".join(markdown))
 

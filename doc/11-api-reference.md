@@ -87,6 +87,10 @@ PrayerTimes({
   required CalculationParameters calculationParameters,
   bool precision = false,
   bool Function(DateTime date)? isRamadanOn,
+  CivilDayWindowProvider? civilDayWindow,
+  PrayerTimeRoundingPolicy? displayRounding,
+  PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
+  SolarObserverModel observerModel = SolarObserverModel.topocentric,
 })
 ```
 
@@ -97,17 +101,21 @@ Dhuha +4.5°, Shafi Asr, Dhuhr +1 minute, Imsak 10 minutes before Fajr, and
 one-minute Maghrib ihtiyath only when the supplied `isRamadanOn` callback
 returns true for that UTC calendar date.
 
-`precision: true` retains second-level event times. `precision: false` rounds
-to the nearest minute (seconds 00–29 down; 30–59 up). It does not mean that
-every event is always rounded up. The application may apply another display
-policy to precision results when a specific schedule source requires it.
+`precision: true` displays the computed time with fractional seconds;
+`precision: false` displays the nearest minute. `displayRounding` can override
+this per event with exact, nearest-minute or round-up. Raw astronomical,
+effective method-adjusted, and display times are distinct. Current/next and
+Sunnah calculations use effective times, regardless of display rounding.
+Fractional resolution is not a claim of astronomical accuracy.
 
 For a client comparing against the supplied LFNU Bangsri 2026 PDFs, the
-validated display policy is nearest-minute for Terbit and round-up for other
+diagnostic display policy is nearest-minute for Terbit and round-up for other
 events. Keep `precision: true`, apply that policy in the client presentation
 layer, and retain the unrounded event for calculations and boundaries. This
-policy reduced the fixture comparison to 35 mismatches in 2,920 event values;
-it is specific to that PDF reference. NU Online's FAQ describes round-up for
+policy produces 74 mismatches in 2,920 event values for F4 when rounding the
+current fractional-second results directly; the F3 baseline was 64 and the
+historical whole-second export reported 35.
+This applies only to that PDF reference. NU Online's FAQ describes round-up for
 all events, so clients targeting that app should use its stated policy instead.
 
 Outputs (UTC):
@@ -124,6 +132,7 @@ NextPrayerDetails nextPrayerDetails({
   NextPrayerOptions options,
 })
 DateTime timeForPrayer(Prayer prayer)
+DateTime effectiveTimeForPrayer(Prayer prayer)
 PrayerEventResult eventForPrayer(Prayer prayer)
 ```
 
@@ -134,27 +143,32 @@ it only when `isRamadanOn(localDate)` returns true, and `ImsakPolicy.never`
 omits it.
 
 `eventForPrayer` reports the event time and its `PrayerEventSource`:
-`astronomical`, `calculationInterval`, `highLatitudeFallback`, or
-`unavailable`. In ordinary schedule calculation, missing horizon crossings
-are supplied with marked high-latitude estimates so all prayer-time fields
-remain populated: sunrise/sunset use six hours around transit, and unavailable
+`astronomical`, `calculationInterval`, `derivedOffset`,
+`highLatitudeFallback`, or `unavailable`. The result also exposes raw,
+effective and display times, fallback reason and event/solar dependencies.
+In the legacy fallback policy, missing horizon crossings
+normally use marked high-latitude estimates: sunrise/sunset use six hours
+around transit, and unavailable
 Asr uses the midpoint between transit and sunset. These estimates are labeled
 `highLatitudeFallback` and are included by `nextPrayerDetails`. Fajr and Isha
 whose twilight angles cannot be reached use the configured high-latitude rule
-and are labeled `highLatitudeFallback`. `unavailable` remains available for
-future providers that cannot supply a usable fallback.
+and are labeled `highLatitudeFallback`. The `unavailable` fallback policy
+suppresses fallback-dependent events; an incoherent polar fallback may also
+be unavailable under the legacy policy. A raw crossing can still exist when
+a strict policy suppresses its effective time.
 `fajrAfter` uses the next day's Fajr calculation and Fajr adjustments;
 `ishaBefore` uses the previous day's Isha calculation and Isha adjustments.
 Imsak and Dhuha apply their own adjustment entries after their base event and
 offset.
 
 The `isRamadanOn` callback is required for `ramadanOnly`. It receives the
-target location's calendar date at UTC midnight. It is called for today and
-tomorrow, since the next event may cross midnight. The application should
+target location's calendar date at UTC midnight. It can be called for several
+owner dates around the target date. The application should
 resolve Ramadan using its selected Hijri method.
 
 `nextPrayerDetails` returns the next event's `prayer`, UTC `time`, and
-`isNextDay`. Pass `locationDate` with the target location's calendar date for
+`isNextDay`, and `ownerDate`. Its time is effective, not display-rounded.
+Pass `locationDate` with the target location's calendar date for
 the instant in `at` (for example, a date from the app's timezone package). Use
 this API when the actual next occurrence time matters; `nextPrayer` returns
 only the prayer enum. Pairing that enum with `timeForPrayer` cannot distinguish
@@ -172,6 +186,12 @@ SunnahTimes(PrayerTimes prayerTimes, {bool precision = true})
 Outputs:
 - `middleOfTheNight`
 - `lastThirdOfTheNight`
+- `usesFallback`
+- `maghribDependency`, `fajrAfterDependency` (event provenance)
+
+The night interval uses effective Maghrib and the following effective Fajr.
+Unavailable or nonpositive dependencies cause `StateError`. This is a software
+convention pending expert review, not a universal fiqh determination.
 
 ### Qibla
 

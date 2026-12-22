@@ -1,0 +1,26 @@
+{
+  "sunrise": {
+    "samples": 16,
+    "availability_mismatches": 0,
+    "available_both": 6,
+    "unavailable_both": 10
+  },
+  "sunset": {
+    "samples": 16,
+    "availability_mismatches": 0,
+    "available_both": 6,
+    "unavailable_both": 10
+  },
+  "fajr_18": {
+    "samples": 16,
+    "availability_mismatches": 0,
+    "available_both": 8,
+    "unavailable_both": 8
+  },
+  "isha_17": {
+    "samples": 16,
+    "availability_mismatches": 0,
+    "available_both": 8,
+    "unavailable_both": 8
+  }
+}

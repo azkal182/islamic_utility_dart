@@ -9,3 +9,7 @@ pubspec.lock
 # Generated build and local cache artifacts must not be committed or published.
 build/
 .hive_cache/
+__pycache__/
+
+# Local audit proposal.
+/ISLAMIC_UTILITY_PRAYER_ENGINE_AUDIT_PROPOSAL.md

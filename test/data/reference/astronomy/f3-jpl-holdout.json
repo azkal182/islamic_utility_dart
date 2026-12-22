@@ -1,0 +1,963 @@
+{
+  "source": "NASA/JPL DE421 planetary ephemeris, evaluated with Skyfield",
+  "source_url": "https://ssd.jpl.nasa.gov/planets/eph_export.html",
+  "skyfield_source": "https://rhodesmill.org/skyfield/",
+  "skyfield_version": "1.55",
+  "generated_at_utc": "2026-12-21T22:45:40Z",
+  "method": "Topocentric apparent solar altitude from Skyfield/JPL DE421; crossings refined by bisection; upper meridian transit from Skyfield almanac.",
+  "coordinate_source": "Approximate representative city coordinates; not surveyed observer locations.",
+  "assumptions": {
+    "sunrise_sunset_center_altitude_degrees": -0.833,
+    "fajr_solar_center_altitude_degrees": -18,
+    "isha_solar_center_altitude_degrees": -17,
+    "asr_shadow_factor": 1,
+    "elevation_meters": 0,
+    "atmospheric_refraction": "Standard combined sunrise/sunset threshold only; zero-pressure topocentric apparent altitude otherwise.",
+    "rounding": "UTC oracle timestamps preserved to microsecond representation; no event-minute rounding.",
+    "dhuha_solar_center_altitude_degrees": 4.5
+  },
+  "calculation_profiles": [
+    {
+      "id": "mwl_18_17_shafii",
+      "label": "Muslim World League",
+      "fajr_angle_degrees": 18.0,
+      "isha_angle_degrees": 17.0,
+      "asr_shadow_factor": 1.0
+    }
+  ],
+  "records": [
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T09:13:20.909390Z",
+          "fajr": "2025-02-14T22:43:51.750451Z",
+          "isha": "2025-02-15T12:57:39.402481Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:54:23.618291Z",
+        "sunset": "2025-02-15T11:51:15.978923Z",
+        "asr_shafii": "2025-02-15T09:13:20.909390Z",
+        "fajr_18": "2025-02-14T22:43:51.750451Z",
+        "isha_17": "2025-02-15T12:57:39.402481Z",
+        "dhuha_4_5": "2025-02-15T00:16:22.791013Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00Z",
+        "start": "2025-02-14T17:00:00Z",
+        "end": "2025-02-15T17:00:00Z",
+        "next_end": "2025-02-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T08:57:36.238304Z",
+          "fajr": "2025-05-14T22:10:20.927709Z",
+          "isha": "2025-05-15T12:55:34.007807Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T05:35:03.347098Z",
+        "sunrise": "2025-05-14T23:23:54.554144Z",
+        "sunset": "2025-05-15T11:46:15.441578Z",
+        "asr_shafii": "2025-05-15T08:57:36.238304Z",
+        "fajr_18": "2025-05-14T22:10:20.927709Z",
+        "isha_17": "2025-05-15T12:55:34.007807Z",
+        "dhuha_4_5": "2025-05-14T23:46:32.842705Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T17:00:00Z",
+        "start": "2025-05-14T17:00:00Z",
+        "end": "2025-05-15T17:00:00Z",
+        "next_end": "2025-05-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T08:59:33.696659Z",
+          "fajr": "2027-08-14T22:22:41.579772Z",
+          "isha": "2027-08-15T12:59:35.772184Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974545Z",
+        "sunrise": "2027-08-14T23:34:17.429123Z",
+        "sunset": "2027-08-15T11:52:16.338820Z",
+        "asr_shafii": "2027-08-15T08:59:33.696659Z",
+        "fajr_18": "2027-08-14T22:22:41.579772Z",
+        "isha_17": "2027-08-15T12:59:35.772184Z",
+        "dhuha_4_5": "2027-08-14T23:56:23.155256Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00Z",
+        "start": "2027-08-14T17:00:00Z",
+        "end": "2027-08-15T17:00:00Z",
+        "next_end": "2027-08-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T08:45:27.583948Z",
+          "fajr": "2027-11-14T22:14:34.329062Z",
+          "isha": "2027-11-15T12:27:37.871647Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T05:23:12.625586Z",
+        "sunrise": "2027-11-14T23:27:02.654301Z",
+        "sunset": "2027-11-15T11:19:19.473717Z",
+        "asr_shafii": "2027-11-15T08:45:27.583948Z",
+        "fajr_18": "2027-11-14T22:14:34.329062Z",
+        "isha_17": "2027-11-15T12:27:37.871647Z",
+        "dhuha_4_5": "2027-11-14T23:49:40.184324Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T17:00:00Z",
+        "start": "2027-11-14T17:00:00Z",
+        "end": "2027-11-15T17:00:00Z",
+        "next_end": "2027-11-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Padang",
+      "latitude": -0.95,
+      "longitude": 100.35,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T08:50:23.994237Z",
+          "fajr": "2025-02-14T22:17:55.288896Z",
+          "isha": "2025-02-15T12:43:14.532438Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:32:40.657106Z",
+        "sunrise": "2025-02-14T23:28:25.785787Z",
+        "sunset": "2025-02-15T11:36:54.572004Z",
+        "asr_shafii": "2025-02-15T08:50:23.994237Z",
+        "fajr_18": "2025-02-14T22:17:55.288896Z",
+        "isha_17": "2025-02-15T12:43:14.532438Z",
+        "dhuha_4_5": "2025-02-14T23:50:17.710277Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00Z",
+        "start": "2025-02-14T17:00:00Z",
+        "end": "2025-02-15T17:00:00Z",
+        "next_end": "2025-02-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Padang",
+      "latitude": -0.95,
+      "longitude": 100.35,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T08:38:13.627878Z",
+          "fajr": "2025-05-14T22:00:03.999208Z",
+          "isha": "2025-05-15T12:25:36.741958Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T05:14:56.136949Z",
+        "sunrise": "2025-05-14T23:12:43.193931Z",
+        "sunset": "2025-05-15T11:17:08.694301Z",
+        "asr_shafii": "2025-05-15T08:38:13.627878Z",
+        "fajr_18": "2025-05-14T22:00:03.999208Z",
+        "isha_17": "2025-05-15T12:25:36.741958Z",
+        "dhuha_4_5": "2025-05-14T23:35:16.452450Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T17:00:00Z",
+        "start": "2025-05-14T17:00:00Z",
+        "end": "2025-05-15T17:00:00Z",
+        "next_end": "2025-05-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Padang",
+      "latitude": -0.95,
+      "longitude": 100.35,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T08:43:18.755569Z",
+          "fajr": "2027-08-14T22:09:55.030779Z",
+          "isha": "2027-08-15T12:32:18.001752Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:23:11.938605Z",
+        "sunrise": "2027-08-14T23:20:46.873216Z",
+        "sunset": "2027-08-15T11:25:37.446269Z",
+        "asr_shafii": "2027-08-15T08:43:18.755569Z",
+        "fajr_18": "2027-08-14T22:09:55.030779Z",
+        "isha_17": "2027-08-15T12:32:18.001752Z",
+        "dhuha_4_5": "2027-08-14T23:42:47.308743Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00Z",
+        "start": "2027-08-14T17:00:00Z",
+        "end": "2027-08-15T17:00:00Z",
+        "next_end": "2027-08-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Padang",
+      "latitude": -0.95,
+      "longitude": 100.35,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T08:26:04.852209Z",
+          "fajr": "2027-11-14T21:45:42.498953Z",
+          "isha": "2027-11-15T12:16:18.038665Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T05:03:05.290352Z",
+        "sunrise": "2027-11-14T22:58:17.146391Z",
+        "sunset": "2027-11-15T11:07:54.175990Z",
+        "asr_shafii": "2027-11-15T08:26:04.852209Z",
+        "fajr_18": "2027-11-14T21:45:42.498953Z",
+        "isha_17": "2027-11-15T12:16:18.038665Z",
+        "dhuha_4_5": "2027-11-14T23:20:45.901894Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T17:00:00Z",
+        "start": "2027-11-14T17:00:00Z",
+        "end": "2027-11-15T17:00:00Z",
+        "next_end": "2027-11-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T07:30:47.049133Z",
+          "fajr": "2025-02-14T20:57:19.228634Z",
+          "isha": "2025-02-15T11:31:10.592961Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021459Z",
+        "sunrise": "2025-02-14T22:08:20.941266Z",
+        "sunset": "2025-02-15T10:24:22.881308Z",
+        "asr_shafii": "2025-02-15T07:30:47.049133Z",
+        "fajr_18": "2025-02-14T20:57:19.228634Z",
+        "isha_17": "2025-02-15T11:31:10.592961Z",
+        "dhuha_4_5": "2025-02-14T22:30:17.729215Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00Z",
+        "start": "2025-02-14T16:00:00Z",
+        "end": "2025-02-15T16:00:00Z",
+        "next_end": "2025-02-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T07:21:05.443876Z",
+          "fajr": "2025-05-14T20:49:31.095153Z",
+          "isha": "2025-05-15T11:03:34.090964Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T03:58:39.299453Z",
+        "sunrise": "2025-05-14T22:02:10.084235Z",
+        "sunset": "2025-05-15T09:55:05.845024Z",
+        "asr_shafii": "2025-05-15T07:21:05.443876Z",
+        "fajr_18": "2025-05-14T20:49:31.095153Z",
+        "isha_17": "2025-05-15T11:03:34.090964Z",
+        "dhuha_4_5": "2025-05-14T22:24:50.397586Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T16:00:00Z",
+        "start": "2025-05-14T16:00:00Z",
+        "end": "2025-05-15T16:00:00Z",
+        "next_end": "2025-05-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T07:28:04.169226Z",
+          "fajr": "2027-08-14T20:57:49.178052Z",
+          "isha": "2027-08-15T11:11:55.540785Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:08:45.311398Z",
+        "sunset": "2027-08-15T10:05:09.540061Z",
+        "asr_shafii": "2027-08-15T07:28:04.169226Z",
+        "fajr_18": "2027-08-14T20:57:49.178052Z",
+        "isha_17": "2027-08-15T11:11:55.540785Z",
+        "dhuha_4_5": "2027-08-14T22:30:52.062917Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00Z",
+        "start": "2027-08-14T16:00:00Z",
+        "end": "2027-08-15T16:00:00Z",
+        "next_end": "2027-08-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T07:08:53.895132Z",
+          "fajr": "2027-11-14T20:23:11.181778Z",
+          "isha": "2027-11-15T11:06:14.692259Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T03:46:47.978910Z",
+        "sunrise": "2027-11-14T21:36:24.469628Z",
+        "sunset": "2027-11-15T09:57:14.829918Z",
+        "asr_shafii": "2027-11-15T07:08:53.895132Z",
+        "fajr_18": "2027-11-14T20:23:11.181778Z",
+        "isha_17": "2027-11-15T11:06:14.692259Z",
+        "dhuha_4_5": "2027-11-14T21:58:57.764086Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T16:00:00Z",
+        "start": "2027-11-14T16:00:00Z",
+        "end": "2027-11-15T16:00:00Z",
+        "next_end": "2027-11-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Jayapura",
+      "latitude": -2.53,
+      "longitude": 140.72,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T06:07:51.531100Z",
+          "fajr": "2025-02-14T19:34:51.452676Z",
+          "isha": "2025-02-15T10:03:19.093833Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T02:51:12.202797Z",
+        "sunrise": "2025-02-14T20:45:31.301704Z",
+        "sunset": "2025-02-15T08:56:50.928509Z",
+        "asr_shafii": "2025-02-15T06:07:51.531100Z",
+        "fajr_18": "2025-02-14T19:34:51.452676Z",
+        "isha_17": "2025-02-15T10:03:19.093833Z",
+        "dhuha_4_5": "2025-02-14T21:07:24.352184Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T15:00:00Z",
+        "start": "2025-02-14T15:00:00Z",
+        "end": "2025-02-15T15:00:00Z",
+        "next_end": "2025-02-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Jayapura",
+      "latitude": -2.53,
+      "longitude": 140.72,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T05:56:31.788328Z",
+          "fajr": "2025-05-14T19:20:48.234562Z",
+          "isha": "2025-05-15T09:41:54.261875Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T02:33:27.259669Z",
+        "sunrise": "2025-05-14T20:33:23.602524Z",
+        "sunset": "2025-05-15T08:33:29.661119Z",
+        "asr_shafii": "2025-05-15T05:56:31.788328Z",
+        "fajr_18": "2025-05-14T19:20:48.234562Z",
+        "isha_17": "2025-05-15T09:41:54.261875Z",
+        "dhuha_4_5": "2025-05-14T20:55:58.379496Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T15:00:00Z",
+        "start": "2025-05-14T15:00:00Z",
+        "end": "2025-05-15T15:00:00Z",
+        "next_end": "2025-05-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Jayapura",
+      "latitude": -2.53,
+      "longitude": 140.72,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T06:02:23.261765Z",
+          "fajr": "2027-08-14T19:30:04.462815Z",
+          "isha": "2027-08-15T09:49:15.276881Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T02:41:44.451782Z",
+        "sunrise": "2027-08-14T20:40:55.526205Z",
+        "sunset": "2027-08-15T08:42:34.913451Z",
+        "asr_shafii": "2027-08-15T06:02:23.261765Z",
+        "fajr_18": "2027-08-14T19:30:04.462815Z",
+        "isha_17": "2027-08-15T09:49:15.276881Z",
+        "dhuha_4_5": "2027-08-14T21:02:57.618562Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T15:00:00Z",
+        "start": "2027-08-14T15:00:00Z",
+        "end": "2027-08-15T15:00:00Z",
+        "next_end": "2027-08-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Jayapura",
+      "latitude": -2.53,
+      "longitude": 140.72,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T05:44:21.513321Z",
+          "fajr": "2027-11-14T19:01:56.243719Z",
+          "isha": "2027-11-15T09:37:04.753715Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T02:21:35.410623Z",
+        "sunrise": "2027-11-14T20:14:41.518097Z",
+        "sunset": "2027-11-15T08:28:31.015107Z",
+        "asr_shafii": "2027-11-15T05:44:21.513321Z",
+        "fajr_18": "2027-11-14T19:01:56.243719Z",
+        "isha_17": "2027-11-15T09:37:04.753715Z",
+        "dhuha_4_5": "2027-11-14T20:37:10.852567Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T15:00:00Z",
+        "start": "2027-11-14T15:00:00Z",
+        "end": "2027-11-15T15:00:00Z",
+        "next_end": "2027-11-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Kathmandu",
+      "latitude": 27.72,
+      "longitude": 85.32,
+      "civil_timezone": "Asia/Kathmandu",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T09:45:16.566672Z",
+          "fajr": "2025-02-14T23:37:21.362506Z",
+          "isha": "2025-02-15T13:24:04.819242Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T06:32:47.723600Z",
+        "sunrise": "2025-02-15T00:56:02.123892Z",
+        "sunset": "2025-02-15T12:09:54.541101Z",
+        "asr_shafii": "2025-02-15T09:45:16.566672Z",
+        "fajr_18": "2025-02-14T23:37:21.362506Z",
+        "isha_17": "2025-02-15T13:24:04.819242Z",
+        "dhuha_4_5": "2025-02-15T01:21:00.697579Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T18:15:00Z",
+        "start": "2025-02-14T18:15:00Z",
+        "end": "2025-02-15T18:15:00Z",
+        "next_end": "2025-02-16T18:15:00Z"
+      }
+    },
+    {
+      "location": "Kathmandu",
+      "latitude": 27.72,
+      "longitude": 85.32,
+      "civil_timezone": "Asia/Kathmandu",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T09:47:09.339708Z",
+          "fajr": "2025-05-14T22:02:03.177739Z",
+          "isha": "2025-05-15T14:23:11.269216Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T06:15:03.365060Z",
+        "sunrise": "2025-05-14T23:29:37.640588Z",
+        "sunset": "2025-05-15T13:00:48.275687Z",
+        "asr_shafii": "2025-05-15T09:47:09.339708Z",
+        "fajr_18": "2025-05-14T22:02:03.177739Z",
+        "isha_17": "2025-05-15T14:23:11.269216Z",
+        "dhuha_4_5": "2025-05-14T23:55:20.093980Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T18:15:00Z",
+        "start": "2025-05-14T18:15:00Z",
+        "end": "2025-05-15T18:15:00Z",
+        "next_end": "2025-05-16T18:15:00Z"
+      }
+    },
+    {
+      "location": "Kathmandu",
+      "latitude": 27.72,
+      "longitude": 85.32,
+      "civil_timezone": "Asia/Kathmandu",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T09:56:10.546088Z",
+          "fajr": "2027-08-14T22:25:12.938240Z",
+          "isha": "2027-08-15T14:15:43.565271Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T06:23:18.645455Z",
+        "sunrise": "2027-08-14T23:48:55.532199Z",
+        "sunset": "2027-08-15T12:57:18.402709Z",
+        "asr_shafii": "2027-08-15T09:56:10.546088Z",
+        "fajr_18": "2027-08-14T22:25:12.938240Z",
+        "isha_17": "2027-08-15T14:15:43.565271Z",
+        "dhuha_4_5": "2027-08-15T00:13:53.652471Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T18:15:00Z",
+        "start": "2027-08-14T18:15:00Z",
+        "end": "2027-08-15T18:15:00Z",
+        "next_end": "2027-08-16T18:15:00Z"
+      }
+    },
+    {
+      "location": "Kathmandu",
+      "latitude": 27.72,
+      "longitude": 85.32,
+      "civil_timezone": "Asia/Kathmandu",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T09:05:41.853001Z",
+          "fajr": "2027-11-14T23:18:33.953040Z",
+          "isha": "2027-11-15T12:42:58.358112Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T06:03:12.892470Z",
+        "sunrise": "2027-11-15T00:39:22.058739Z",
+        "sunset": "2027-11-15T11:26:47.549006Z",
+        "asr_shafii": "2027-11-15T09:05:41.853001Z",
+        "fajr_18": "2027-11-14T23:18:33.953040Z",
+        "isha_17": "2027-11-15T12:42:58.358112Z",
+        "dhuha_4_5": "2027-11-15T01:05:21.679535Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T18:15:00Z",
+        "start": "2027-11-14T18:15:00Z",
+        "end": "2027-11-15T18:15:00Z",
+        "next_end": "2027-11-16T18:15:00Z"
+      }
+    },
+    {
+      "location": "Lisbon",
+      "latitude": 38.72,
+      "longitude": -9.14,
+      "civil_timezone": "Europe/Lisbon",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T15:49:17.517949Z",
+          "fajr": "2025-02-15T05:58:11.519734Z",
+          "isha": "2025-02-15T19:38:31.537676Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T12:50:37.269559Z",
+        "sunrise": "2025-02-15T07:27:21.701028Z",
+        "sunset": "2025-02-15T18:14:24.321317Z",
+        "asr_shafii": "2025-02-15T15:49:17.517949Z",
+        "fajr_18": "2025-02-15T05:58:11.519734Z",
+        "isha_17": "2025-02-15T19:38:31.537676Z",
+        "dhuha_4_5": "2025-02-15T07:56:03.103196Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-14T00:00:00Z",
+        "start": "2025-02-15T00:00:00Z",
+        "end": "2025-02-16T00:00:00Z",
+        "next_end": "2025-02-17T00:00:00Z"
+      }
+    },
+    {
+      "location": "Lisbon",
+      "latitude": 38.72,
+      "longitude": -9.14,
+      "civil_timezone": "Europe/Lisbon",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T16:25:38.270887Z",
+          "fajr": "2025-05-15T03:37:19.932294Z",
+          "isha": "2025-05-15T21:22:21.690993Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T12:32:53.978243Z",
+        "sunrise": "2025-05-15T05:24:21.923459Z",
+        "sunset": "2025-05-15T19:41:57.551957Z",
+        "asr_shafii": "2025-05-15T16:25:38.270887Z",
+        "fajr_18": "2025-05-15T03:37:19.932294Z",
+        "isha_17": "2025-05-15T21:22:21.690993Z",
+        "dhuha_4_5": "2025-05-15T05:54:03.549779Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T23:00:00Z",
+        "start": "2025-05-14T23:00:00Z",
+        "end": "2025-05-15T23:00:00Z",
+        "next_end": "2025-05-16T23:00:00Z"
+      }
+    },
+    {
+      "location": "Lisbon",
+      "latitude": 38.72,
+      "longitude": -9.14,
+      "civil_timezone": "Europe/Lisbon",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T16:28:25.906248Z",
+          "fajr": "2027-08-15T04:10:45.706680Z",
+          "isha": "2027-08-15T21:04:06.503070Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T12:41:05.938037Z",
+        "sunrise": "2027-08-15T05:50:10.185990Z",
+        "sunset": "2027-08-15T19:31:24.101387Z",
+        "asr_shafii": "2027-08-15T16:28:25.906248Z",
+        "fajr_18": "2027-08-15T04:10:45.706680Z",
+        "isha_17": "2027-08-15T21:04:06.503070Z",
+        "dhuha_4_5": "2027-08-15T06:18:44.211233Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T23:00:00Z",
+        "start": "2027-08-14T23:00:00Z",
+        "end": "2027-08-15T23:00:00Z",
+        "next_end": "2027-08-16T23:00:00Z"
+      }
+    },
+    {
+      "location": "Lisbon",
+      "latitude": 38.72,
+      "longitude": -9.14,
+      "civil_timezone": "Europe/Lisbon",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T15:02:38.598329Z",
+          "fajr": "2027-11-15T05:46:28.296183Z",
+          "isha": "2027-11-15T18:50:05.680391Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T12:21:05.867580Z",
+        "sunrise": "2027-11-15T07:18:26.750878Z",
+        "sunset": "2027-11-15T17:23:21.523920Z",
+        "asr_shafii": "2027-11-15T15:02:38.598329Z",
+        "fajr_18": "2027-11-15T05:46:28.296183Z",
+        "isha_17": "2027-11-15T18:50:05.680391Z",
+        "dhuha_4_5": "2027-11-15T07:48:47.676401Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-14T00:00:00Z",
+        "start": "2027-11-15T00:00:00Z",
+        "end": "2027-11-16T00:00:00Z",
+        "next_end": "2027-11-17T00:00:00Z"
+      }
+    },
+    {
+      "location": "Buenos Aires",
+      "latitude": -34.6,
+      "longitude": -58.38,
+      "civil_timezone": "America/Argentina/Buenos_Aires",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T19:48:50.259958Z",
+          "fajr": "2025-02-15T07:57:21.603108Z",
+          "isha": "2025-02-16T00:11:19.034102Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T16:07:34.407232Z",
+        "sunrise": "2025-02-15T09:28:07.273427Z",
+        "sunset": "2025-02-15T22:46:27.497785Z",
+        "asr_shafii": "2025-02-15T19:48:50.259958Z",
+        "fajr_18": "2025-02-15T07:57:21.603108Z",
+        "isha_17": "2025-02-16T00:11:19.034102Z",
+        "dhuha_4_5": "2025-02-15T09:54:51.063782Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-14T03:00:00Z",
+        "start": "2025-02-15T03:00:00Z",
+        "end": "2025-02-16T03:00:00Z",
+        "next_end": "2025-02-17T03:00:00Z"
+      }
+    },
+    {
+      "location": "Buenos Aires",
+      "latitude": -34.6,
+      "longitude": -58.38,
+      "civil_timezone": "America/Argentina/Buenos_Aires",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T18:38:52.136296Z",
+          "fajr": "2025-05-15T09:13:04.024111Z",
+          "isha": "2025-05-15T22:21:22.212932Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T15:49:51.707183Z",
+        "sunrise": "2025-05-15T10:40:22.549987Z",
+        "sunset": "2025-05-15T20:59:02.058931Z",
+        "asr_shafii": "2025-05-15T18:38:52.136296Z",
+        "fajr_18": "2025-05-15T09:13:04.024111Z",
+        "isha_17": "2025-05-15T22:21:22.212932Z",
+        "dhuha_4_5": "2025-05-15T11:08:55.410294Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-14T03:00:00Z",
+        "start": "2025-05-15T03:00:00Z",
+        "end": "2025-05-16T03:00:00Z",
+        "next_end": "2025-05-17T03:00:00Z"
+      }
+    },
+    {
+      "location": "Buenos Aires",
+      "latitude": -34.6,
+      "longitude": -58.38,
+      "civil_timezone": "America/Argentina/Buenos_Aires",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T18:59:29.759097Z",
+          "fajr": "2027-08-15T09:08:37.469372Z",
+          "isha": "2027-08-15T22:43:01.229447Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T15:58:01.905731Z",
+        "sunrise": "2027-08-15T10:33:36.603393Z",
+        "sunset": "2027-08-15T21:22:52.074270Z",
+        "asr_shafii": "2027-08-15T18:59:29.759097Z",
+        "fajr_18": "2027-08-15T09:08:37.469372Z",
+        "isha_17": "2027-08-15T22:43:01.229447Z",
+        "dhuha_4_5": "2027-08-15T11:00:55.305639Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-14T03:00:00Z",
+        "start": "2027-08-15T03:00:00Z",
+        "end": "2027-08-16T03:00:00Z",
+        "next_end": "2027-08-17T03:00:00Z"
+      }
+    },
+    {
+      "location": "Buenos Aires",
+      "latitude": -34.6,
+      "longitude": -58.38,
+      "civil_timezone": "America/Argentina/Buenos_Aires",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T19:23:29.050842Z",
+          "fajr": "2027-11-15T07:03:05.289527Z",
+          "isha": "2027-11-16T00:07:41.287200Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T15:38:04.835217Z",
+        "sunrise": "2027-11-15T08:40:24.244824Z",
+        "sunset": "2027-11-15T22:36:13.725945Z",
+        "asr_shafii": "2027-11-15T19:23:29.050842Z",
+        "fajr_18": "2027-11-15T07:03:05.289527Z",
+        "isha_17": "2027-11-16T00:07:41.287200Z",
+        "dhuha_4_5": "2027-11-15T09:08:12.658568Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-14T03:00:00Z",
+        "start": "2027-11-15T03:00:00Z",
+        "end": "2027-11-16T03:00:00Z",
+        "next_end": "2027-11-17T03:00:00Z"
+      }
+    },
+    {
+      "location": "Auckland",
+      "latitude": -36.85,
+      "longitude": 174.76,
+      "civil_timezone": "Pacific/Auckland",
+      "date": "2025-02-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-02-15T04:18:53.830614Z",
+          "fajr": "2025-02-14T16:17:12.775560Z",
+          "isha": "2025-02-15T08:46:01.462951Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-02-15T00:35:02.883116Z",
+        "sunrise": "2025-02-14T17:51:40.075615Z",
+        "sunset": "2025-02-15T07:17:48.416277Z",
+        "asr_shafii": "2025-02-15T04:18:53.830614Z",
+        "fajr_18": "2025-02-14T16:17:12.775560Z",
+        "isha_17": "2025-02-15T08:46:01.462951Z",
+        "dhuha_4_5": "2025-02-14T18:19:14.512895Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T11:00:00Z",
+        "start": "2025-02-14T11:00:00Z",
+        "end": "2025-02-15T11:00:00Z",
+        "next_end": "2025-02-16T11:00:00Z"
+      }
+    },
+    {
+      "location": "Auckland",
+      "latitude": -36.85,
+      "longitude": 174.76,
+      "civil_timezone": "Pacific/Auckland",
+      "date": "2025-05-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-05-15T03:01:56.382095Z",
+          "fajr": "2025-05-14T17:42:11.053278Z",
+          "isha": "2025-05-15T06:46:56.929550Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-05-15T00:17:17.595473Z",
+        "sunrise": "2025-05-14T19:11:59.431821Z",
+        "sunset": "2025-05-15T05:22:15.247451Z",
+        "asr_shafii": "2025-05-15T03:01:56.382095Z",
+        "fajr_18": "2025-05-14T17:42:11.053278Z",
+        "isha_17": "2025-05-15T06:46:56.929550Z",
+        "dhuha_4_5": "2025-05-14T19:41:30.796250Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-05-13T12:00:00Z",
+        "start": "2025-05-14T12:00:00Z",
+        "end": "2025-05-15T12:00:00Z",
+        "next_end": "2025-05-16T12:00:00Z"
+      }
+    },
+    {
+      "location": "Auckland",
+      "latitude": -36.85,
+      "longitude": 174.76,
+      "civil_timezone": "Pacific/Auckland",
+      "date": "2027-08-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-08-15T03:23:01.259935Z",
+          "fajr": "2027-08-14T17:37:39.809258Z",
+          "isha": "2027-08-15T07:09:00.971205Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-08-15T00:25:35.949438Z",
+        "sunrise": "2027-08-14T19:05:09.721496Z",
+        "sunset": "2027-08-15T05:46:28.791628Z",
+        "asr_shafii": "2027-08-15T03:23:01.259935Z",
+        "fajr_18": "2027-08-14T17:37:39.809258Z",
+        "isha_17": "2027-08-15T07:09:00.971205Z",
+        "dhuha_4_5": "2027-08-14T19:33:24.340572Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T12:00:00Z",
+        "start": "2027-08-14T12:00:00Z",
+        "end": "2027-08-15T12:00:00Z",
+        "next_end": "2027-08-16T12:00:00Z"
+      }
+    },
+    {
+      "location": "Auckland",
+      "latitude": -36.85,
+      "longitude": 174.76,
+      "civil_timezone": "Pacific/Auckland",
+      "date": "2027-11-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2027-11-15T03:54:34.163409Z",
+          "fajr": "2027-11-14T15:21:57.783203Z",
+          "isha": "2027-11-15T08:43:14.077031Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2027-11-15T00:05:24.904025Z",
+        "sunrise": "2027-11-14T17:03:28.613078Z",
+        "sunset": "2027-11-15T07:07:52.762784Z",
+        "asr_shafii": "2027-11-15T03:54:34.163409Z",
+        "fajr_18": "2027-11-14T15:21:57.783203Z",
+        "isha_17": "2027-11-15T08:43:14.077031Z",
+        "dhuha_4_5": "2027-11-14T17:32:08.920638Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2027-11-13T11:00:00Z",
+        "start": "2027-11-14T11:00:00Z",
+        "end": "2027-11-15T11:00:00Z",
+        "next_end": "2027-11-16T11:00:00Z"
+      }
+    }
+  ],
+  "fixture_role": "F3 holdout: locations/dates frozen before model tuning",
+  "tzdata_version": "2025.3",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generator_sha256": "87ed4c6c6303c05f7d9cbe4863ad71174425b8cca28f23a5d570672947b14b4d",
+  "source_generator_sha256": "52fa471e6bfedb404a1c2782fc05d9a36a5e05cd9a9c71d0f8ed0c3f3343bb05"
+}

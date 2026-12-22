@@ -1,0 +1,1863 @@
+{
+  "reference": "test/data/reference/astronomy/jpl-de421-2026.json",
+  "source": "NASA/JPL DE421 planetary ephemeris, evaluated with Skyfield",
+  "engine": "current worktree",
+  "parameters": {
+    "fajr_angle_degrees": 18,
+    "isha_angle_degrees": 17,
+    "asr_shadow_factor": 1,
+    "elevation_meters": 0,
+    "precision": true
+  },
+  "delta_sign": "engine minus reference, minutes",
+  "metrics": {
+    "transit": {
+      "samples": 32,
+      "mae_minutes": 0.015883291145833332,
+      "p95_abs_minutes": 0.02840465,
+      "max_abs_minutes": 0.028445916666666668,
+      "availability_mismatch_count": 0
+    },
+    "sunrise": {
+      "samples": 31,
+      "mae_minutes": 0.03023060107526882,
+      "p95_abs_minutes": 0.07336773333333334,
+      "max_abs_minutes": 0.39327531666666665,
+      "availability_mismatch_count": 0
+    },
+    "sunset": {
+      "samples": 31,
+      "mae_minutes": 0.044837786021505385,
+      "p95_abs_minutes": 0.09604363333333334,
+      "max_abs_minutes": 0.4159670666666667,
+      "availability_mismatch_count": 0
+    },
+    "asr_shafii": {
+      "samples": 32,
+      "mae_minutes": 0.0654197015625,
+      "p95_abs_minutes": 0.15803808333333333,
+      "max_abs_minutes": 1.0560662833333334,
+      "availability_mismatch_count": 0
+    },
+    "fajr_18": {
+      "samples": 28,
+      "mae_minutes": 0.02066878630952381,
+      "p95_abs_minutes": 0.07434748333333333,
+      "max_abs_minutes": 0.10962168333333334,
+      "availability_mismatch_count": 0
+    },
+    "isha_17": {
+      "samples": 28,
+      "mae_minutes": 0.03217127738095238,
+      "p95_abs_minutes": 0.07715333333333334,
+      "max_abs_minutes": 0.11412881666666667,
+      "availability_mismatch_count": 0
+    }
+  },
+  "records": [
+    {
+      "location": "Jakarta",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T05:01:54.000Z",
+          "engine_utc": "2026-01-15T05:01:55.475044Z",
+          "delta_seconds": 1.475044
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T22:48:34.000Z",
+          "engine_utc": "2026-01-14T22:48:34.467470Z",
+          "delta_seconds": 0.46747
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T11:15:12.000Z",
+          "engine_utc": "2026-01-15T11:15:13.434657Z",
+          "delta_seconds": 1.434657
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T08:26:52.000Z",
+          "engine_utc": "2026-01-15T08:26:53.296386Z",
+          "delta_seconds": 1.296386
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T21:33:35.000Z",
+          "engine_utc": "2026-01-14T21:33:35.520485Z",
+          "delta_seconds": 0.520485
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T12:25:41.000Z",
+          "engine_utc": "2026-01-15T12:25:42.684784Z",
+          "delta_seconds": 1.684784
+        }
+      }
+    },
+    {
+      "location": "Jakarta",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T05:00:08.000Z",
+          "engine_utc": "2026-03-20T05:00:09.663454Z",
+          "delta_seconds": 1.663454
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T22:56:45.000Z",
+          "engine_utc": "2026-03-19T22:56:46.196664Z",
+          "delta_seconds": 1.196664
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T11:03:26.000Z",
+          "engine_utc": "2026-03-20T11:03:27.912809Z",
+          "delta_seconds": 1.912809
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T08:10:27.000Z",
+          "engine_utc": "2026-03-20T08:10:29.008146Z",
+          "delta_seconds": 2.008146
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T21:47:40.000Z",
+          "engine_utc": "2026-03-19T21:47:40.930256Z",
+          "delta_seconds": 0.930256
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T12:08:29.000Z",
+          "engine_utc": "2026-03-20T12:08:30.328184Z",
+          "delta_seconds": 1.328184
+        }
+      }
+    },
+    {
+      "location": "Jakarta",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T04:54:22.000Z",
+          "engine_utc": "2026-06-21T04:54:22.896315Z",
+          "delta_seconds": 0.896315
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T23:01:29.000Z",
+          "engine_utc": "2026-06-20T23:01:29.029874Z",
+          "delta_seconds": 0.029874
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T10:47:15.000Z",
+          "engine_utc": "2026-06-21T10:47:16.747902Z",
+          "delta_seconds": 1.747902
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T08:16:18.000Z",
+          "engine_utc": "2026-06-21T08:16:19.388149Z",
+          "delta_seconds": 1.388149
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T21:46:30.000Z",
+          "engine_utc": "2026-06-20T21:46:29.671883Z",
+          "delta_seconds": -0.328117
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T11:57:53.000Z",
+          "engine_utc": "2026-06-21T11:57:54.476331Z",
+          "delta_seconds": 1.476331
+        }
+      }
+    },
+    {
+      "location": "Jakarta",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T04:45:27.000Z",
+          "engine_utc": "2026-09-22T04:45:26.226655Z",
+          "delta_seconds": -0.773345
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T22:42:22.000Z",
+          "engine_utc": "2026-09-21T22:42:21.163866Z",
+          "delta_seconds": -0.836134
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T10:48:36.000Z",
+          "engine_utc": "2026-09-22T10:48:36.415428Z",
+          "delta_seconds": 0.415428
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T07:56:24.000Z",
+          "engine_utc": "2026-09-22T07:56:23.991537Z",
+          "delta_seconds": -0.008463
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T21:33:19.000Z",
+          "engine_utc": "2026-09-21T21:33:17.940068Z",
+          "delta_seconds": -1.059932
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T11:53:39.000Z",
+          "engine_utc": "2026-09-22T11:53:39.334934Z",
+          "delta_seconds": 0.334934
+        }
+      }
+    },
+    {
+      "location": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "civil_timezone": "Asia/Singapore",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T05:14:01.000Z",
+          "engine_utc": "2026-01-15T05:14:01.845199Z",
+          "delta_seconds": 0.845199
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T23:12:27.000Z",
+          "engine_utc": "2026-01-14T23:12:27.650785Z",
+          "delta_seconds": 0.650785
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T11:15:35.000Z",
+          "engine_utc": "2026-01-15T11:15:36.467836Z",
+          "delta_seconds": 1.467836
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T08:38:22.000Z",
+          "engine_utc": "2026-01-15T08:38:23.613205Z",
+          "delta_seconds": 1.613205
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T21:58:42.000Z",
+          "engine_utc": "2026-01-14T21:58:42.305883Z",
+          "delta_seconds": 0.305883
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T12:24:58.000Z",
+          "engine_utc": "2026-01-15T12:25:00.079165Z",
+          "delta_seconds": 2.079165
+        }
+      }
+    },
+    {
+      "location": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "civil_timezone": "Asia/Singapore",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T05:12:14.000Z",
+          "engine_utc": "2026-03-20T05:12:15.706755Z",
+          "delta_seconds": 1.706755
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T23:09:01.000Z",
+          "engine_utc": "2026-03-19T23:09:01.552803Z",
+          "delta_seconds": 0.552803
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T11:15:29.000Z",
+          "engine_utc": "2026-03-20T11:15:30.981463Z",
+          "delta_seconds": 1.981463
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T08:15:06.000Z",
+          "engine_utc": "2026-03-20T08:15:07.434451Z",
+          "delta_seconds": 1.434451
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T22:00:21.000Z",
+          "engine_utc": "2026-03-19T22:00:21.343470Z",
+          "delta_seconds": 0.34347
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T12:20:10.000Z",
+          "engine_utc": "2026-03-20T12:20:11.392032Z",
+          "delta_seconds": 1.392032
+        }
+      }
+    },
+    {
+      "location": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "civil_timezone": "Asia/Singapore",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T05:06:29.000Z",
+          "engine_utc": "2026-06-21T05:06:29.198185Z",
+          "delta_seconds": 0.198185
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T23:00:27.000Z",
+          "engine_utc": "2026-06-20T23:00:27.091667Z",
+          "delta_seconds": 0.091667
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T11:12:30.000Z",
+          "engine_utc": "2026-06-21T11:12:31.307920Z",
+          "delta_seconds": 1.30792
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T08:32:44.000Z",
+          "engine_utc": "2026-06-21T08:32:44.919202Z",
+          "delta_seconds": 0.919202
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T21:45:10.000Z",
+          "engine_utc": "2026-06-20T21:45:10.323609Z",
+          "delta_seconds": 0.323609
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T12:23:22.000Z",
+          "engine_utc": "2026-06-21T12:23:22.897585Z",
+          "delta_seconds": 0.897585
+        }
+      }
+    },
+    {
+      "location": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "civil_timezone": "Asia/Singapore",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T04:57:33.000Z",
+          "engine_utc": "2026-09-22T04:57:32.240558Z",
+          "delta_seconds": -0.759442
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T22:54:17.000Z",
+          "engine_utc": "2026-09-21T22:54:15.209907Z",
+          "delta_seconds": -1.790093
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T11:00:48.000Z",
+          "engine_utc": "2026-09-22T11:00:48.164360Z",
+          "delta_seconds": 0.16436
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T07:59:32.000Z",
+          "engine_utc": "2026-09-22T07:59:31.524934Z",
+          "delta_seconds": -0.475066
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T21:45:36.000Z",
+          "engine_utc": "2026-09-21T21:45:34.683728Z",
+          "delta_seconds": -1.316272
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T12:05:28.000Z",
+          "engine_utc": "2026-09-22T12:05:28.303956Z",
+          "delta_seconds": 0.303956
+        }
+      }
+    },
+    {
+      "location": "Makkah",
+      "latitude": 21.4225,
+      "longitude": 39.8262,
+      "civil_timezone": "Asia/Riyadh",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T09:30:03.000Z",
+          "engine_utc": "2026-01-15T09:30:04.066040Z",
+          "delta_seconds": 1.06604
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T04:00:59.000Z",
+          "engine_utc": "2026-01-15T04:00:59.576356Z",
+          "delta_seconds": 0.576356
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T14:59:16.000Z",
+          "engine_utc": "2026-01-15T14:59:17.634234Z",
+          "delta_seconds": 1.634234
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T12:37:35.000Z",
+          "engine_utc": "2026-01-15T12:37:37.024753Z",
+          "delta_seconds": 2.024753
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T02:42:50.000Z",
+          "engine_utc": "2026-01-15T02:42:50.282694Z",
+          "delta_seconds": 0.282694
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T16:12:55.000Z",
+          "engine_utc": "2026-01-15T16:12:57.141118Z",
+          "delta_seconds": 2.141118
+        }
+      }
+    },
+    {
+      "location": "Makkah",
+      "latitude": 21.4225,
+      "longitude": 39.8262,
+      "civil_timezone": "Asia/Riyadh",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T09:28:10.000Z",
+          "engine_utc": "2026-03-20T09:28:11.023637Z",
+          "delta_seconds": 1.023637
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T03:24:58.000Z",
+          "engine_utc": "2026-03-20T03:24:58.037298Z",
+          "delta_seconds": 0.037298
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T15:31:41.000Z",
+          "engine_utc": "2026-03-20T15:31:42.786870Z",
+          "delta_seconds": 1.78687
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T12:52:59.000Z",
+          "engine_utc": "2026-03-20T12:53:01.346307Z",
+          "delta_seconds": 2.346307
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T02:11:03.000Z",
+          "engine_utc": "2026-03-20T02:11:03.890821Z",
+          "delta_seconds": 0.890821
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T16:41:20.000Z",
+          "engine_utc": "2026-03-20T16:41:22.178861Z",
+          "delta_seconds": 2.178861
+        }
+      }
+    },
+    {
+      "location": "Makkah",
+      "latitude": 21.4225,
+      "longitude": 39.8262,
+      "civil_timezone": "Asia/Riyadh",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T09:22:29.000Z",
+          "engine_utc": "2026-06-21T09:22:29.985460Z",
+          "delta_seconds": 0.98546
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T02:39:18.000Z",
+          "engine_utc": "2026-06-21T02:39:17.966687Z",
+          "delta_seconds": -0.033313
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T16:05:40.000Z",
+          "engine_utc": "2026-06-21T16:05:41.984601Z",
+          "delta_seconds": 1.984601
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T12:42:20.000Z",
+          "engine_utc": "2026-06-21T12:42:21.492366Z",
+          "delta_seconds": 1.492366
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T01:13:54.000Z",
+          "engine_utc": "2026-06-21T01:13:53.502929Z",
+          "delta_seconds": -0.497071
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T17:25:51.000Z",
+          "engine_utc": "2026-06-21T17:25:52.147586Z",
+          "delta_seconds": 1.147586
+        }
+      }
+    },
+    {
+      "location": "Makkah",
+      "latitude": 21.4225,
+      "longitude": 39.8262,
+      "civil_timezone": "Asia/Riyadh",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T09:13:28.000Z",
+          "engine_utc": "2026-09-22T09:13:26.939569Z",
+          "delta_seconds": -1.060431
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T03:09:27.000Z",
+          "engine_utc": "2026-09-22T03:09:25.378982Z",
+          "delta_seconds": -1.621018
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T15:17:10.000Z",
+          "engine_utc": "2026-09-22T15:17:09.995884Z",
+          "delta_seconds": -0.004116
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T12:38:08.000Z",
+          "engine_utc": "2026-09-22T12:38:08.260151Z",
+          "delta_seconds": 0.260151
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T01:55:26.000Z",
+          "engine_utc": "2026-09-22T01:55:24.353807Z",
+          "delta_seconds": -1.646193
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T16:26:46.000Z",
+          "engine_utc": "2026-09-22T16:26:46.120505Z",
+          "delta_seconds": 0.120505
+        }
+      }
+    },
+    {
+      "location": "London",
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "civil_timezone": "Europe/London",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T12:09:54.000Z",
+          "engine_utc": "2026-01-15T12:09:55.312922Z",
+          "delta_seconds": 1.312922
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T07:59:27.000Z",
+          "engine_utc": "2026-01-15T07:59:26.881920Z",
+          "delta_seconds": -0.11808
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T16:20:46.000Z",
+          "engine_utc": "2026-01-15T16:20:48.820804Z",
+          "delta_seconds": 2.820804
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T14:01:22.000Z",
+          "engine_utc": "2026-01-15T14:01:24.930973Z",
+          "delta_seconds": 2.930973
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T05:59:09.000Z",
+          "engine_utc": "2026-01-15T05:59:08.510293Z",
+          "delta_seconds": -0.489707
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T18:14:34.000Z",
+          "engine_utc": "2026-01-15T18:14:36.051834Z",
+          "delta_seconds": 2.051834
+        }
+      }
+    },
+    {
+      "location": "London",
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "civil_timezone": "Europe/London",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T12:07:57.000Z",
+          "engine_utc": "2026-03-20T12:07:57.968597Z",
+          "delta_seconds": 0.968597
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T06:03:24.000Z",
+          "engine_utc": "2026-03-20T06:03:23.731348Z",
+          "delta_seconds": -0.268652
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T18:13:30.000Z",
+          "engine_utc": "2026-03-20T18:13:32.690414Z",
+          "delta_seconds": 2.690414
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T15:25:43.000Z",
+          "engine_utc": "2026-03-20T15:25:46.039715Z",
+          "delta_seconds": 3.039715
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T04:10:00.000Z",
+          "engine_utc": "2026-03-20T04:09:59.486122Z",
+          "delta_seconds": -0.513878
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T20:00:24.000Z",
+          "engine_utc": "2026-03-20T20:00:26.576983Z",
+          "delta_seconds": 2.576983
+        }
+      }
+    },
+    {
+      "location": "London",
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "civil_timezone": "Europe/London",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T12:02:20.000Z",
+          "engine_utc": "2026-06-21T12:02:20.347583Z",
+          "delta_seconds": 0.347583
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T03:43:06.000Z",
+          "engine_utc": "2026-06-21T03:43:05.281491Z",
+          "delta_seconds": -0.718509
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T20:21:33.000Z",
+          "engine_utc": "2026-06-21T20:21:35.088755Z",
+          "delta_seconds": 2.088755
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T16:25:10.000Z",
+          "engine_utc": "2026-06-21T16:25:11.506195Z",
+          "delta_seconds": 1.506195
+        },
+        "fajr_18": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-21T00:02:13.650071Z"
+        },
+        "isha_17": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-22T00:02:27.182722Z"
+        }
+      }
+    },
+    {
+      "location": "London",
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "civil_timezone": "Europe/London",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T11:53:14.000Z",
+          "engine_utc": "2026-09-22T11:53:13.502527Z",
+          "delta_seconds": -0.497473
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T05:46:30.000Z",
+          "engine_utc": "2026-09-22T05:46:27.546115Z",
+          "delta_seconds": -2.453885
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T17:58:59.000Z",
+          "engine_utc": "2026-09-22T17:58:59.726630Z",
+          "delta_seconds": 0.72663
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T15:11:06.000Z",
+          "engine_utc": "2026-09-22T15:11:06.535327Z",
+          "delta_seconds": 0.535327
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T03:52:24.000Z",
+          "engine_utc": "2026-09-22T03:52:21.643661Z",
+          "delta_seconds": -2.356339
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T19:45:34.000Z",
+          "engine_utc": "2026-09-22T19:45:35.118378Z",
+          "delta_seconds": 1.118378
+        }
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T13:37:11.000Z",
+          "engine_utc": "2026-01-15T13:37:12.184321Z",
+          "delta_seconds": 1.184321
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T10:54:54.000Z",
+          "engine_utc": "2026-01-15T10:54:52.402855Z",
+          "delta_seconds": -1.597145
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T16:20:04.000Z",
+          "engine_utc": "2026-01-15T16:20:08.498225Z",
+          "delta_seconds": 4.498225
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T14:18:10.000Z",
+          "engine_utc": "2026-01-15T14:18:19.482285Z",
+          "delta_seconds": 9.482285
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T07:45:33.000Z",
+          "engine_utc": "2026-01-15T07:45:32.693519Z",
+          "delta_seconds": -0.306481
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T19:20:10.000Z",
+          "engine_utc": "2026-01-15T19:20:13.212575Z",
+          "delta_seconds": 3.212575
+        }
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T13:35:11.000Z",
+          "engine_utc": "2026-03-20T13:35:12.493878Z",
+          "delta_seconds": 1.493878
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T07:28:38.000Z",
+          "engine_utc": "2026-03-20T07:28:36.670854Z",
+          "delta_seconds": -1.329146
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T19:43:24.000Z",
+          "engine_utc": "2026-03-20T19:43:28.249451Z",
+          "delta_seconds": 4.249451
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T16:34:09.000Z",
+          "engine_utc": "2026-03-20T16:34:12.234356Z",
+          "delta_seconds": 3.234356
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T04:36:46.000Z",
+          "engine_utc": "2026-03-20T04:36:44.529380Z",
+          "delta_seconds": -1.47062
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T22:24:52.000Z",
+          "engine_utc": "2026-03-20T22:24:56.629200Z",
+          "delta_seconds": 4.6292
+        }
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T13:29:36.000Z",
+          "engine_utc": "2026-06-21T13:29:36.739231Z",
+          "delta_seconds": 0.739231
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T02:55:13.000Z",
+          "engine_utc": "2026-06-21T02:55:08.597936Z",
+          "delta_seconds": -4.402064
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-22T00:03:57.000Z",
+          "engine_utc": "2026-06-22T00:04:02.762618Z",
+          "delta_seconds": 5.762618
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T18:22:30.000Z",
+          "engine_utc": "2026-06-21T18:22:31.782493Z",
+          "delta_seconds": 1.782493
+        },
+        "fajr_18": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-21T01:29:30.014678Z"
+        },
+        "isha_17": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-22T01:29:43.745353Z"
+        }
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T13:20:28.000Z",
+          "engine_utc": "2026-09-22T13:20:27.820453Z",
+          "delta_seconds": -0.179547
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T07:10:41.000Z",
+          "engine_utc": "2026-09-22T07:10:38.055984Z",
+          "delta_seconds": -2.944016
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T19:28:37.000Z",
+          "engine_utc": "2026-09-22T19:28:38.775142Z",
+          "delta_seconds": 1.775142
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T16:19:20.000Z",
+          "engine_utc": "2026-09-22T16:19:21.724200Z",
+          "delta_seconds": 1.7242
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T04:16:21.000Z",
+          "engine_utc": "2026-09-22T04:16:17.465284Z",
+          "delta_seconds": -3.534716
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T22:09:05.000Z",
+          "engine_utc": "2026-09-22T22:09:06.638588Z",
+          "delta_seconds": 1.638588
+        }
+      }
+    },
+    {
+      "location": "Tromso",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "civil_timezone": "Europe/Oslo",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T10:53:33.000Z",
+          "engine_utc": "2026-01-15T10:53:34.302749Z",
+          "delta_seconds": 1.302749
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T10:29:38.000Z",
+          "engine_utc": "2026-01-15T10:29:14.403481Z",
+          "delta_seconds": -23.596519
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T11:18:13.000Z",
+          "engine_utc": "2026-01-15T11:18:37.958024Z",
+          "delta_seconds": 24.958024
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T11:00:09.000Z",
+          "engine_utc": "2026-01-15T11:01:12.363977Z",
+          "delta_seconds": 63.363977
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T05:13:53.000Z",
+          "engine_utc": "2026-01-15T05:13:52.287048Z",
+          "delta_seconds": -0.712952
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T16:22:20.000Z",
+          "engine_utc": "2026-01-15T16:22:23.191471Z",
+          "delta_seconds": 3.191471
+        }
+      }
+    },
+    {
+      "location": "Tromso",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "civil_timezone": "Europe/Oslo",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T10:51:38.000Z",
+          "engine_utc": "2026-03-20T10:51:39.012311Z",
+          "delta_seconds": 1.012311
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T04:43:56.000Z",
+          "engine_utc": "2026-03-20T04:43:53.846770Z",
+          "delta_seconds": -2.15323
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T17:01:31.000Z",
+          "engine_utc": "2026-03-20T17:01:35.267037Z",
+          "delta_seconds": 4.267037
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T13:37:09.000Z",
+          "engine_utc": "2026-03-20T13:37:13.565575Z",
+          "delta_seconds": 4.565575
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T00:46:19.000Z",
+          "engine_utc": "2026-03-20T00:46:14.539151Z",
+          "delta_seconds": -4.460849
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T20:42:17.000Z",
+          "engine_utc": "2026-03-20T20:42:23.847729Z",
+          "delta_seconds": 6.847729
+        }
+      }
+    },
+    {
+      "location": "Tromso",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "civil_timezone": "Europe/Oslo",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T10:45:59.000Z",
+          "engine_utc": "2026-06-21T10:45:59.759007Z",
+          "delta_seconds": 0.759007
+        },
+        "sunrise": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-21T04:45:59.759007Z"
+        },
+        "sunset": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-21T16:45:59.759007Z"
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T15:57:45.000Z",
+          "engine_utc": "2026-06-21T15:57:47.729138Z",
+          "delta_seconds": 2.729138
+        },
+        "fajr_18": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-20T22:45:53.217206Z"
+        },
+        "isha_17": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-06-21T22:46:06.284156Z"
+        }
+      }
+    },
+    {
+      "location": "Tromso",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "civil_timezone": "Europe/Oslo",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T10:36:55.000Z",
+          "engine_utc": "2026-09-22T10:36:54.728334Z",
+          "delta_seconds": -0.271666
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T04:24:01.000Z",
+          "engine_utc": "2026-09-22T04:23:57.398279Z",
+          "delta_seconds": -3.601721
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T16:47:40.000Z",
+          "engine_utc": "2026-09-22T16:47:41.901016Z",
+          "delta_seconds": 1.901016
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T13:22:54.000Z",
+          "engine_utc": "2026-09-22T13:22:56.346088Z",
+          "delta_seconds": 2.346088
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T00:16:54.000Z",
+          "engine_utc": "2026-09-22T00:16:47.422699Z",
+          "delta_seconds": -6.577301
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T20:26:46.000Z",
+          "engine_utc": "2026-09-22T20:26:50.029306Z",
+          "delta_seconds": 4.029306
+        }
+      }
+    },
+    {
+      "location": "Sydney",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "civil_timezone": "Australia/Sydney",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T02:04:25.000Z",
+          "engine_utc": "2026-01-15T02:04:25.569570Z",
+          "delta_seconds": 0.56957
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T18:59:29.000Z",
+          "engine_utc": "2026-01-14T18:59:29.815710Z",
+          "delta_seconds": 0.81571
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T09:08:58.000Z",
+          "engine_utc": "2026-01-15T09:09:00.244741Z",
+          "delta_seconds": 2.244741
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T05:49:05.000Z",
+          "engine_utc": "2026-01-15T05:49:06.764792Z",
+          "delta_seconds": 1.764792
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-14T17:19:11.000Z",
+          "engine_utc": "2026-01-14T17:19:11.543650Z",
+          "delta_seconds": 0.54365
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T10:42:31.000Z",
+          "engine_utc": "2026-01-15T10:42:32.828054Z",
+          "delta_seconds": 1.828054
+        }
+      }
+    },
+    {
+      "location": "Sydney",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "civil_timezone": "Australia/Sydney",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T02:02:43.000Z",
+          "engine_utc": "2026-03-20T02:02:44.554552Z",
+          "delta_seconds": 1.554552
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T19:57:58.000Z",
+          "engine_utc": "2026-03-19T19:57:58.619217Z",
+          "delta_seconds": 0.619217
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T08:06:56.000Z",
+          "engine_utc": "2026-03-20T08:06:58.239292Z",
+          "delta_seconds": 2.239292
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T05:29:58.000Z",
+          "engine_utc": "2026-03-20T05:29:59.827523Z",
+          "delta_seconds": 1.827523
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-19T18:34:28.000Z",
+          "engine_utc": "2026-03-19T18:34:28.726604Z",
+          "delta_seconds": 0.726604
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T09:25:20.000Z",
+          "engine_utc": "2026-03-20T09:25:21.987938Z",
+          "delta_seconds": 1.987938
+        }
+      }
+    },
+    {
+      "location": "Sydney",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "civil_timezone": "Australia/Sydney",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T01:56:53.000Z",
+          "engine_utc": "2026-06-21T01:56:53.997221Z",
+          "delta_seconds": 0.997221
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T20:59:58.000Z",
+          "engine_utc": "2026-06-20T20:59:57.508872Z",
+          "delta_seconds": -0.491128
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T06:53:49.000Z",
+          "engine_utc": "2026-06-21T06:53:50.335893Z",
+          "delta_seconds": 1.335893
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T04:35:52.000Z",
+          "engine_utc": "2026-06-21T04:35:54.083503Z",
+          "delta_seconds": 2.083503
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-20T19:30:30.000Z",
+          "engine_utc": "2026-06-20T19:30:30.173895Z",
+          "delta_seconds": 0.173895
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T08:18:14.000Z",
+          "engine_utc": "2026-06-21T08:18:15.533738Z",
+          "delta_seconds": 1.533738
+        }
+      }
+    },
+    {
+      "location": "Sydney",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "civil_timezone": "Australia/Sydney",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T01:48:02.000Z",
+          "engine_utc": "2026-09-22T01:48:01.550687Z",
+          "delta_seconds": -0.449313
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T19:45:21.000Z",
+          "engine_utc": "2026-09-21T19:45:20.192411Z",
+          "delta_seconds": -0.807589
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T07:51:15.000Z",
+          "engine_utc": "2026-09-22T07:51:14.488957Z",
+          "delta_seconds": -0.511043
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T05:14:51.000Z",
+          "engine_utc": "2026-09-22T05:14:51.319202Z",
+          "delta_seconds": 0.319202
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-21T18:22:09.000Z",
+          "engine_utc": "2026-09-21T18:22:07.785390Z",
+          "delta_seconds": -1.21461
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T09:09:42.000Z",
+          "engine_utc": "2026-09-22T09:09:41.370619Z",
+          "delta_seconds": -0.629381
+        }
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2026-01-15",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T16:42:40.000Z",
+          "engine_utc": "2026-01-15T16:42:41.374130Z",
+          "delta_seconds": 1.37413
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T08:22:28.000Z",
+          "engine_utc": "2026-01-15T08:22:27.543822Z",
+          "delta_seconds": -0.456178
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-16T01:01:51.000Z",
+          "engine_utc": "2026-01-16T01:01:52.861595Z",
+          "delta_seconds": 1.861595
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-01-15T21:05:38.000Z",
+          "engine_utc": "2026-01-15T21:05:39.305705Z",
+          "delta_seconds": 1.305705
+        },
+        "fajr_18": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-01-15T04:42:44.340432Z"
+        },
+        "isha_17": {
+          "reference_available": false,
+          "engine_geometric_event_available": false,
+          "engine_source": "highLatitudeFallback",
+          "engine_utc": "2026-01-16T04:43:05.697436Z"
+        }
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2026-03-20",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T16:40:35.000Z",
+          "engine_utc": "2026-03-20T16:40:36.704279Z",
+          "delta_seconds": 1.704279
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T10:34:31.000Z",
+          "engine_utc": "2026-03-20T10:34:31.488384Z",
+          "delta_seconds": 0.488384
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T22:45:32.000Z",
+          "engine_utc": "2026-03-20T22:45:33.640255Z",
+          "delta_seconds": 1.640255
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T19:53:52.000Z",
+          "engine_utc": "2026-03-20T19:53:53.679059Z",
+          "delta_seconds": 1.679059
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-20T08:30:20.000Z",
+          "engine_utc": "2026-03-20T08:30:21.418160Z",
+          "delta_seconds": 1.41816
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-03-21T00:41:19.000Z",
+          "engine_utc": "2026-03-21T00:41:20.619391Z",
+          "delta_seconds": 1.619391
+        }
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2026-06-21",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T16:35:04.000Z",
+          "engine_utc": "2026-06-21T16:35:04.917314Z",
+          "delta_seconds": 0.917314
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T12:58:52.000Z",
+          "engine_utc": "2026-06-21T12:58:51.396538Z",
+          "delta_seconds": -0.603462
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T20:11:17.000Z",
+          "engine_utc": "2026-06-21T20:11:18.792800Z",
+          "delta_seconds": 1.7928
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T17:57:40.000Z",
+          "engine_utc": "2026-06-21T17:57:44.007592Z",
+          "delta_seconds": 4.007592
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T10:41:58.000Z",
+          "engine_utc": "2026-06-21T10:41:58.239909Z",
+          "delta_seconds": 0.239909
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-06-21T22:20:57.000Z",
+          "engine_utc": "2026-06-21T22:20:58.641118Z",
+          "delta_seconds": 1.641118
+        }
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2026-09-22",
+      "events": {
+        "transit": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T16:25:52.000Z",
+          "engine_utc": "2026-09-22T16:25:51.593052Z",
+          "delta_seconds": -0.406948
+        },
+        "sunrise": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T10:21:27.000Z",
+          "engine_utc": "2026-09-22T10:21:26.119192Z",
+          "delta_seconds": -0.880808
+        },
+        "sunset": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T22:31:24.000Z",
+          "engine_utc": "2026-09-22T22:31:24.192351Z",
+          "delta_seconds": 0.192351
+        },
+        "asr_shafii": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T19:39:35.000Z",
+          "engine_utc": "2026-09-22T19:39:35.111484Z",
+          "delta_seconds": 0.111484
+        },
+        "fajr_18": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-22T08:18:03.000Z",
+          "engine_utc": "2026-09-22T08:18:01.460913Z",
+          "delta_seconds": -1.539087
+        },
+        "isha_17": {
+          "reference_available": true,
+          "engine_geometric_event_available": true,
+          "engine_source": "astronomical",
+          "reference_utc": "2026-09-23T00:27:42.000Z",
+          "engine_utc": "2026-09-23T00:27:41.572979Z",
+          "delta_seconds": -0.427021
+        }
+      }
+    }
+  ]
+}

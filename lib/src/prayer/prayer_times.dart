@@ -2,16 +2,43 @@ import 'package:islamic_utility/src/core/astronomy.dart';
 import 'package:islamic_utility/src/core/solar_time.dart';
 import 'package:islamic_utility/src/models/calculation_method.dart';
 import 'package:islamic_utility/src/models/calculation_parameters.dart';
+import 'package:islamic_utility/src/models/civil_day_window.dart';
 import 'package:islamic_utility/src/models/coordinates.dart';
+import 'package:islamic_utility/src/models/solar_observer_model.dart';
+import 'package:islamic_utility/src/models/high_latitude_rule.dart';
 import 'package:islamic_utility/src/models/madhab.dart';
 import 'package:islamic_utility/src/models/prayer.dart';
 import 'package:islamic_utility/src/models/shafaq.dart';
 import 'package:islamic_utility/src/prayer/next_prayer_details.dart';
 import 'package:islamic_utility/src/prayer/prayer_event_result.dart';
+import 'package:islamic_utility/src/prayer/prayer_time_rounding.dart';
+import 'package:islamic_utility/src/prayer/prayer_fallback_policy.dart';
 import 'package:islamic_utility/src/prayer/next_prayer_options.dart';
+import 'dart:math' as math;
 
 bool _neverRamadan(DateTime _) => false;
 
+T Function(DateTime) _memoizeDates<T>(T Function(DateTime) resolver) {
+  final dates = <DateTime, T>{};
+  return (date) {
+    if (dates.containsKey(date)) return dates[date] as T;
+    final value = resolver(date);
+    if (dates.length >= 256) dates.remove(dates.keys.first);
+    dates[date] = value;
+    return value;
+  };
+}
+
+PrayerTimeRoundingPolicy _memoizeRounding(PrayerTimeRoundingPolicy policy) {
+  final values = <Prayer, PrayerTimeRounding>{};
+  return (prayer) => values.putIfAbsent(prayer, () => policy(prayer));
+}
+
+/// A daily prayer schedule for one location.
+///
+/// Calculation parameter maps are copied on construction. Callbacks supplied
+/// for Ramadan and civil-day windows must be deterministic for each civil date
+/// throughout the lifetime of this schedule and its adjacent-day lookups.
 class PrayerTimes {
   PrayerTimes({
     required DateTime date,
@@ -19,17 +46,112 @@ class PrayerTimes {
     required CalculationParameters calculationParameters,
     bool precision = false,
     bool Function(DateTime date)? isRamadanOn,
+    CivilDayWindowProvider? civilDayWindow,
+    PrayerTimeRoundingPolicy? displayRounding,
+    PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
+    SolarObserverModel observerModel = SolarObserverModel.topocentric,
   }) : _date = DateTime.utc(date.year, date.month, date.day),
        _coordinates = coordinates,
-       _parameters = calculationParameters,
+       _parameters = calculationParameters.copyWith(),
        _precision = precision,
-       _isRamadanOn = isRamadanOn ?? _neverRamadan {
-    final dateBefore = _date.subtract(const Duration(days: 1));
-    final dateAfter = _date.add(const Duration(days: 1));
+       _displayRounding = displayRounding == null
+           ? null
+           : _memoizeRounding(displayRounding),
+       _fallbackPolicy = fallbackPolicy,
+       _observerModel = observerModel,
+       _civilDayWindow = civilDayWindow == null
+           ? null
+           : _memoizeDates(civilDayWindow),
+       _isRamadanOn = _memoizeDates(isRamadanOn ?? _neverRamadan) {
+    if (!coordinates.latitude.isFinite ||
+        coordinates.latitude.abs() > 90 ||
+        !coordinates.longitude.isFinite ||
+        coordinates.longitude.abs() > 180 ||
+        !coordinates.elevation.isFinite) {
+      throw ArgumentError.value(
+        coordinates,
+        'coordinates',
+        'coordinates and elevation must be finite, with latitude in [-90, 90] and longitude in [-180, 180]',
+      );
+    }
+    void validateAngle(String name, double? value) {
+      if (value != null && (!value.isFinite || value < 0 || value > 90)) {
+        throw ArgumentError.value(
+          value,
+          name,
+          'must be finite and between 0 and 90 degrees',
+        );
+      }
+    }
 
-    final solarTime = SolarTime(_date, _coordinates);
-    final solarTimeBefore = SolarTime(dateBefore, _coordinates);
-    final solarTimeAfter = SolarTime(dateAfter, _coordinates);
+    validateAngle('fajrAngle', _parameters.fajrAngle);
+    validateAngle('ishaAngle', _parameters.ishaAngle);
+    validateAngle('dhuhaAngle', _parameters.dhuhaAngle);
+    validateAngle('maghribAngle', _parameters.maghribAngle);
+    if ((_parameters.ishaInterval ?? 0) < 0) {
+      throw ArgumentError.value(
+        _parameters.ishaInterval,
+        'ishaInterval',
+        'must not be negative',
+      );
+    }
+    int largest(Map<Prayer, int> values) => values.values.fold(
+      0,
+      (maximum, value) => math.max(maximum, value.abs()),
+    );
+    final adjustmentBound =
+        largest(_parameters.adjustments) +
+        largest(_parameters.methodAdjustments);
+    final displacement =
+        2 * adjustmentBound +
+        _parameters.ramadanMaghribAdjustmentMinutes.abs() +
+        math.max(
+          _parameters.dhuhaOffsetMinutes.abs(),
+          _parameters.ishaInterval ?? 0,
+        ) +
+        10;
+    if (displacement > 10080) {
+      throw ArgumentError(
+        'Combined time adjustments and offsets must fit within seven days.',
+      );
+    }
+    _timelineRadius = 2 + (displacement + 1439) ~/ 1440;
+    if (_parameters.fajrAngle == 0 ||
+        ((_parameters.ishaInterval ?? 0) == 0 && _parameters.ishaAngle == 0)) {
+      throw ArgumentError(
+        'Configure a positive Fajr angle and either a positive Isha angle or fixed Isha interval.',
+      );
+    }
+    if ((_parameters.ishaInterval ?? 0) > 0 &&
+        _parameters.highLatitudeRule == HighLatitudeRule.twilightAngle &&
+        _parameters.ishaAngle == 0) {
+      throw ArgumentError(
+        'A fixed Isha interval cannot use twilightAngle with a zero Isha angle. Select a different high-latitude rule.',
+      );
+    }
+    final civilBefore = _date.subtract(const Duration(days: 1));
+    final civilAfter = _date.add(const Duration(days: 1));
+    _isRamadanOn(civilBefore);
+    _isRamadanOn(_date);
+    _isRamadanOn(civilAfter);
+    final windowProvider = _civilDayWindow;
+    if (windowProvider != null) {
+      final previousWindow = windowProvider(civilBefore);
+      final todayWindow = windowProvider(_date);
+      final nextWindow = windowProvider(civilAfter);
+      if (previousWindow.end != todayWindow.start ||
+          todayWindow.end != nextWindow.start) {
+        throw ArgumentError(
+          'Civil-day windows must be contiguous between adjacent dates.',
+        );
+      }
+    }
+    final solarTime = _solarTimeFor(_date);
+    final solarTimeBefore = _solarTimeFor(civilBefore);
+    final solarTimeAfter = _solarTimeFor(civilAfter);
+    final solarDate = solarTime.date;
+    final dateBefore = solarTimeBefore.date;
+    final dateAfter = solarTimeAfter.date;
 
     final sunriseAvailable = solarTime.canReachAltitude(
       solarTime.horizonAltitude,
@@ -66,18 +188,18 @@ class PrayerTimes {
 
     final dhuhrTime = TimeComponents(
       solarTime.transit,
-    ).utcDate(_date.year, _date.month, _date.day);
+    ).utcDate(solarDate.year, solarDate.month, solarDate.day);
     final sunriseTime = _solarAnchor(
       solarTime,
       beforeTransit: true,
       isAvailable: sunriseAvailable,
-      date: _date,
+      date: solarDate,
     );
     final sunsetTime = _solarAnchor(
       solarTime,
       beforeTransit: false,
       isAvailable: sunsetAvailable,
-      date: _date,
+      date: solarDate,
     );
     final sunriseAfterTime = _solarAnchor(
       solarTimeAfter,
@@ -96,10 +218,9 @@ class PrayerTimes {
     final asrAltitude = solarTime.afternoonAltitude(
       madhab.shadowLength.toDouble(),
     );
-    final asrAvailable = solarTime.canReachAltitude(
-      asrAltitude,
-      afterTransit: true,
-    );
+    final asrAvailable =
+        asrAltitude.isFinite &&
+        solarTime.canReachAltitude(asrAltitude, afterTransit: true);
     final asrFallbackTime = dhuhrTime.add(
       Duration(
         microseconds: sunsetTime.difference(dhuhrTime).inMicroseconds ~/ 2,
@@ -112,18 +233,16 @@ class PrayerTimes {
     final dhuhaTime = dhuhaAngleAvailable
         ? TimeComponents(
             solarTime.hourAngle(dhuhaAngle, false),
-          ).utcDate(_date.year, _date.month, _date.day)
+          ).utcDate(solarDate.year, solarDate.month, solarDate.day)
         : null;
+    _dhuhaUsesSunrise = dhuhaTime == null;
     final asrTime = asrAvailable
         ? TimeComponents(
             solarTime.afternoon(madhab.shadowLength.toDouble()),
-          ).utcDate(_date.year, _date.month, _date.day)
+          ).utcDate(solarDate.year, solarDate.month, solarDate.day)
         : asrFallbackTime;
 
-    final tomorrowSolarTime = SolarTime(
-      _date.add(const Duration(days: 1)),
-      _coordinates,
-    );
+    final tomorrowSolarTime = solarTimeAfter;
     final tomorrowSunrise = _solarAnchor(
       tomorrowSolarTime,
       beforeTransit: true,
@@ -131,7 +250,7 @@ class PrayerTimes {
         tomorrowSolarTime.horizonAltitude,
         afterTransit: false,
       ),
-      date: _date.add(const Duration(days: 1)),
+      date: dateAfter,
     );
     final previousNightDuration = sunriseTime.difference(sunsetBeforeTime);
     final currentNightDuration = tomorrowSunrise.difference(sunsetTime);
@@ -140,7 +259,7 @@ class PrayerTimes {
     if (fajrAngleAvailable) {
       fajrCandidate = TimeComponents(
         solarTime.hourAngle(-_parameters.fajrAngle, false),
-      ).utcDate(_date.year, _date.month, _date.day);
+      ).utcDate(solarDate.year, solarDate.month, solarDate.day);
     }
     DateTime? fajrAfterCandidate;
     if (fajrAfterAngleAvailable) {
@@ -148,14 +267,16 @@ class PrayerTimes {
         solarTimeAfter.hourAngle(-_parameters.fajrAngle, false),
       ).utcDate(dateAfter.year, dateAfter.month, dateAfter.day);
     }
+    final rawFajrCandidate = fajrCandidate;
+    final rawFajrAfterCandidate = fajrAfterCandidate;
 
     if (_parameters.method == CalculationMethod.moonsightingCommittee &&
         _coordinates.latitude >= 55) {
       final previousNightFraction = Duration(
-        seconds: (previousNightDuration.inSeconds / 7).round(),
+        microseconds: (previousNightDuration.inMicroseconds / 7).round(),
       );
       final currentNightFraction = Duration(
-        seconds: (currentNightDuration.inSeconds / 7).round(),
+        microseconds: (currentNightDuration.inMicroseconds / 7).round(),
       );
       fajrCandidate = sunriseTime.subtract(previousNightFraction);
       fajrAfterCandidate = sunriseAfterTime.subtract(currentNightFraction);
@@ -171,8 +292,8 @@ class PrayerTimes {
     final safeFajrAfterTime = _safeFajr(
       sunriseAfterTime,
       currentNightDuration,
-      year: dateAfter.year,
-      dayOfYearValue: dayOfYear(dateAfter),
+      year: civilAfter.year,
+      dayOfYearValue: dayOfYear(civilAfter),
     );
     final fajrAfterFallbackApplied =
         fajrAfterCandidate == null ||
@@ -192,7 +313,7 @@ class PrayerTimes {
       if (ishaAngleAvailable) {
         ishaCandidate = TimeComponents(
           solarTime.hourAngle(-_parameters.ishaAngle, true),
-        ).utcDate(_date.year, _date.month, _date.day);
+        ).utcDate(solarDate.year, solarDate.month, solarDate.day);
       }
       if (ishaBeforeAngleAvailable) {
         ishaBeforeCandidate = TimeComponents(
@@ -200,14 +321,18 @@ class PrayerTimes {
         ).utcDate(dateBefore.year, dateBefore.month, dateBefore.day);
       }
     }
+    final rawIshaCandidate = ishaInterval == 0 ? ishaCandidate : null;
+    final rawIshaBeforeCandidate = ishaInterval == 0
+        ? ishaBeforeCandidate
+        : null;
 
     if (_parameters.method == CalculationMethod.moonsightingCommittee &&
         _coordinates.latitude >= 55) {
       final previousNightFraction = Duration(
-        seconds: (previousNightDuration.inSeconds / 7).round(),
+        microseconds: (previousNightDuration.inMicroseconds / 7).round(),
       );
       final currentNightFraction = Duration(
-        seconds: (currentNightDuration.inSeconds / 7).round(),
+        microseconds: (currentNightDuration.inMicroseconds / 7).round(),
       );
       ishaCandidate = sunsetTime.add(currentNightFraction);
       ishaBeforeCandidate = sunsetBeforeTime.add(previousNightFraction);
@@ -223,8 +348,8 @@ class PrayerTimes {
     final safeIshaBeforeTime = _safeIsha(
       sunsetBeforeTime,
       previousNightDuration,
-      year: dateBefore.year,
-      dayOfYearValue: dayOfYear(dateBefore),
+      year: civilBefore.year,
+      dayOfYearValue: dayOfYear(civilBefore),
     );
     final ishaBeforeFallbackApplied =
         ishaBeforeCandidate == null ||
@@ -235,6 +360,7 @@ class PrayerTimes {
     }
 
     var maghribTime = sunsetTime;
+    DateTime? rawMaghribTime = sunsetAvailable ? sunsetTime : null;
     if (_parameters.maghribAngle != null &&
         solarTime.canReachAltitude(
           -_parameters.maghribAngle!,
@@ -242,9 +368,10 @@ class PrayerTimes {
         )) {
       final angleBased = TimeComponents(
         solarTime.hourAngle(-1 * _parameters.maghribAngle!, true),
-      ).utcDate(_date.year, _date.month, _date.day);
+      ).utcDate(solarDate.year, solarDate.month, solarDate.day);
       if (sunsetTime.isBefore(angleBased) && ishaTime.isAfter(angleBased)) {
         maghribTime = angleBased;
+        rawMaghribTime = angleBased;
       }
     }
 
@@ -264,18 +391,20 @@ class PrayerTimes {
     _eventSources = {
       Prayer.imsak: (fajrFallbackApplied || usesMoonsightingHighLatitudeRule)
           ? PrayerEventSource.highLatitudeFallback
-          : PrayerEventSource.astronomical,
+          : PrayerEventSource.derivedOffset,
       Prayer.fajr: (fajrFallbackApplied || usesMoonsightingHighLatitudeRule)
           ? PrayerEventSource.highLatitudeFallback
           : PrayerEventSource.astronomical,
       Prayer.sunrise: sunriseAvailable
           ? PrayerEventSource.astronomical
           : PrayerEventSource.highLatitudeFallback,
-      Prayer.dhuha:
-          sunriseAvailable &&
-              (_parameters.dhuhaAngle == null || dhuhaAngleAvailable)
-          ? PrayerEventSource.astronomical
-          : PrayerEventSource.highLatitudeFallback,
+      Prayer.dhuha: _parameters.dhuhaAngle != null
+          ? (dhuhaAngleAvailable
+                ? PrayerEventSource.astronomical
+                : PrayerEventSource.highLatitudeFallback)
+          : (sunriseAvailable
+                ? PrayerEventSource.derivedOffset
+                : PrayerEventSource.highLatitudeFallback),
       Prayer.dhuhr: PrayerEventSource.astronomical,
       Prayer.asr: asrAvailable
           ? PrayerEventSource.astronomical
@@ -283,7 +412,9 @@ class PrayerTimes {
       Prayer.maghrib: sunsetAvailable
           ? PrayerEventSource.astronomical
           : PrayerEventSource.highLatitudeFallback,
-      Prayer.isha: ishaInterval > 0
+      Prayer.isha: !sunsetAvailable && ishaTime.isBefore(sunsetTime)
+          ? PrayerEventSource.unavailable
+          : ishaInterval > 0
           ? (!sunsetAvailable
                 ? PrayerEventSource.highLatitudeFallback
                 : (ishaFallbackApplied
@@ -292,7 +423,10 @@ class PrayerTimes {
           : ((ishaFallbackApplied || usesMoonsightingHighLatitudeRule)
                 ? PrayerEventSource.highLatitudeFallback
                 : PrayerEventSource.astronomical),
-      Prayer.ishaBefore: ishaInterval > 0
+      Prayer.ishaBefore:
+          !sunsetBeforeAvailable && ishaBeforeTime.isBefore(sunsetBeforeTime)
+          ? PrayerEventSource.unavailable
+          : ishaInterval > 0
           ? (!sunsetBeforeAvailable
                 ? PrayerEventSource.highLatitudeFallback
                 : (ishaBeforeFallbackApplied
@@ -306,7 +440,58 @@ class PrayerTimes {
           ? PrayerEventSource.highLatitudeFallback
           : PrayerEventSource.astronomical,
     };
-    _times = {
+    _fallbackReasons = {
+      if (!sunriseAvailable)
+        Prayer.sunrise: PrayerFallbackReason.horizonCrossingUnavailable,
+      if (!sunsetAvailable)
+        Prayer.maghrib: PrayerFallbackReason.horizonCrossingUnavailable,
+      if (!asrAvailable)
+        Prayer.asr: !asrAltitude.isFinite
+            ? PrayerFallbackReason.invalidSolarGeometry
+            : PrayerFallbackReason.altitudeCrossingUnavailableOrSolverFailure,
+      if (fajrFallbackApplied || usesMoonsightingHighLatitudeRule)
+        Prayer.fajr: rawFajrCandidate == null
+            ? PrayerFallbackReason.altitudeCrossingUnavailableOrSolverFailure
+            : PrayerFallbackReason.methodLimit,
+      if (fajrAfterFallbackApplied || usesMoonsightingHighLatitudeRule)
+        Prayer.fajrAfter: rawFajrAfterCandidate == null
+            ? PrayerFallbackReason.altitudeCrossingUnavailableOrSolverFailure
+            : PrayerFallbackReason.methodLimit,
+      if (fajrFallbackApplied || usesMoonsightingHighLatitudeRule)
+        Prayer.imsak: PrayerFallbackReason.dependencyFallback,
+      if (_eventSources[Prayer.dhuha] == PrayerEventSource.highLatitudeFallback)
+        Prayer.dhuha: _parameters.dhuhaAngle == null
+            ? PrayerFallbackReason.dependencyFallback
+            : PrayerFallbackReason.altitudeCrossingUnavailableOrSolverFailure,
+      if (_eventSources[Prayer.isha] == PrayerEventSource.unavailable)
+        Prayer.isha: PrayerFallbackReason.incoherentFallback
+      else if (_eventSources[Prayer.isha] ==
+          PrayerEventSource.highLatitudeFallback)
+        Prayer.isha: !sunsetAvailable
+            ? PrayerFallbackReason.dependencyFallback
+            : (rawIshaCandidate == null && ishaInterval == 0
+                  ? PrayerFallbackReason
+                        .altitudeCrossingUnavailableOrSolverFailure
+                  : PrayerFallbackReason.methodLimit),
+      if (_eventSources[Prayer.ishaBefore] == PrayerEventSource.unavailable)
+        Prayer.ishaBefore: PrayerFallbackReason.incoherentFallback
+      else if (_eventSources[Prayer.ishaBefore] ==
+          PrayerEventSource.highLatitudeFallback)
+        Prayer.ishaBefore: !sunsetBeforeAvailable
+            ? PrayerFallbackReason.dependencyFallback
+            : (rawIshaBeforeCandidate == null && ishaInterval == 0
+                  ? PrayerFallbackReason
+                        .altitudeCrossingUnavailableOrSolverFailure
+                  : PrayerFallbackReason.methodLimit),
+    };
+    if (_fallbackPolicy == PrayerFallbackPolicy.unavailable) {
+      _eventSources.updateAll(
+        (_, source) => source == PrayerEventSource.highLatitudeFallback
+            ? PrayerEventSource.unavailable
+            : source,
+      );
+    }
+    _effectiveTimes = {
       Prayer.imsak: _apply(
         Prayer.imsak,
         fajrValue.subtract(const Duration(minutes: 10)),
@@ -325,15 +510,48 @@ class PrayerTimes {
       Prayer.ishaBefore: _apply(Prayer.isha, ishaBeforeTime),
       Prayer.fajrAfter: _apply(Prayer.fajr, fajrAfterTime),
     };
+    _rawTimes = {
+      Prayer.fajr: rawFajrCandidate,
+      Prayer.sunrise: sunriseAvailable ? sunriseTime : null,
+      Prayer.dhuha: dhuhaAngleAvailable ? dhuhaTime : null,
+      Prayer.dhuhr: dhuhrTime,
+      Prayer.asr: asrAvailable ? asrTime : null,
+      Prayer.maghrib: rawMaghribTime,
+      Prayer.isha: rawIshaCandidate,
+      Prayer.ishaBefore: rawIshaBeforeCandidate,
+      Prayer.fajrAfter: rawFajrAfterCandidate,
+    };
+    _times = _effectiveTimes.map(
+      (prayer, time) => MapEntry(
+        prayer,
+        roundPrayerTime(
+          time,
+          _displayRounding?.call(prayer) ??
+              (_precision
+                  ? PrayerTimeRounding.exact
+                  : PrayerTimeRounding.nearestMinute),
+        ),
+      ),
+    );
   }
 
   final DateTime _date;
   final Coordinates _coordinates;
   final CalculationParameters _parameters;
   final bool _precision;
+  final PrayerTimeRoundingPolicy? _displayRounding;
+  final PrayerFallbackPolicy _fallbackPolicy;
+  final SolarObserverModel _observerModel;
+  final CivilDayWindowProvider? _civilDayWindow;
+  late final int _timelineRadius;
   final bool Function(DateTime date) _isRamadanOn;
+  final Map<DateTime, PrayerTimes> _adjacentSchedules = {};
   late final Map<Prayer, PrayerEventSource> _eventSources;
   late final Map<Prayer, DateTime> _times;
+  late final Map<Prayer, DateTime> _effectiveTimes;
+  late final Map<Prayer, DateTime?> _rawTimes;
+  late final Map<Prayer, PrayerFallbackReason> _fallbackReasons;
+  late final bool _dhuhaUsesSunrise;
 
   DateTime get imsak => _requiredTime(Prayer.imsak);
   DateTime get fajr => _requiredTime(Prayer.fajr);
@@ -350,7 +568,7 @@ class PrayerTimes {
     final source = _eventSources[prayer];
     if (source == PrayerEventSource.unavailable) {
       throw StateError(
-        'The ${prayer.name} event is unavailable for this date and location. '
+        'The ${prayer.name} event has no valid schedule time for this date and location. '
         'Use eventForPrayer() to inspect event availability.',
       );
     }
@@ -360,14 +578,71 @@ class PrayerTimes {
   /// Returns the computed value and its provenance for [prayer].
   ///
   /// A null time with [PrayerEventSource.unavailable] means the requested
-  /// solar event does not occur on this date. Use this method where a caller
-  /// must not treat a legacy placeholder as an observed solar event.
+  /// event is unavailable or a fallback conflicts with its dependency. Use
+  /// this method to distinguish real solar events from estimated schedule times.
   PrayerEventResult eventForPrayer(Prayer prayer) {
     final source = _eventSources[prayer] ?? PrayerEventSource.unavailable;
     final time = source == PrayerEventSource.unavailable
         ? null
         : _times[prayer];
-    return PrayerEventResult(prayer: prayer, time: time, source: source);
+    final solarDependencies = switch (prayer) {
+      Prayer.fajr when _fallbackReasons.containsKey(prayer) => const [
+        SolarAnchor.sunrise,
+        SolarAnchor.previousSunset,
+      ],
+      Prayer.fajrAfter when _fallbackReasons.containsKey(prayer) => const [
+        SolarAnchor.nextSunrise,
+        SolarAnchor.sunset,
+      ],
+      Prayer.isha
+          when _parameters.ishaInterval != null &&
+              _parameters.ishaInterval! > 0 &&
+              !_fallbackReasons.containsKey(prayer) =>
+        const [SolarAnchor.sunset],
+      Prayer.isha when _fallbackReasons.containsKey(prayer) => const [
+        SolarAnchor.sunset,
+        SolarAnchor.nextSunrise,
+      ],
+      Prayer.ishaBefore
+          when _parameters.ishaInterval != null &&
+              _parameters.ishaInterval! > 0 &&
+              !_fallbackReasons.containsKey(prayer) =>
+        const [SolarAnchor.previousSunset],
+      Prayer.ishaBefore when _fallbackReasons.containsKey(prayer) => const [
+        SolarAnchor.previousSunset,
+        SolarAnchor.sunrise,
+      ],
+      Prayer.asr when _fallbackReasons.containsKey(prayer) => const [
+        SolarAnchor.transit,
+        SolarAnchor.sunset,
+      ],
+      _ => const <SolarAnchor>[],
+    };
+    return PrayerEventResult(
+      prayer: prayer,
+      time: time,
+      source: source,
+      rawAstronomicalTime: _rawTimes[prayer],
+      effectiveTime: source == PrayerEventSource.unavailable
+          ? null
+          : _effectiveTimes[prayer],
+      fallbackReason: _fallbackReasons[prayer],
+      dependencies: prayer == Prayer.imsak
+          ? const [Prayer.fajr]
+          : prayer == Prayer.dhuha && _dhuhaUsesSunrise
+          ? const [Prayer.sunrise]
+          : const [],
+      solarDependencies: solarDependencies,
+    );
+  }
+
+  /// Returns the method-adjusted time without presentation rounding.
+  DateTime effectiveTimeForPrayer(Prayer prayer) {
+    final value = eventForPrayer(prayer).effectiveTime;
+    if (value == null) {
+      throw StateError('The ${prayer.name} event has no valid schedule time.');
+    }
+    return value;
   }
 
   /// Returns the prayer window containing [date].
@@ -377,32 +652,50 @@ class PrayerTimes {
   /// day select the location's prayer schedule.
   Prayer currentPrayer({required DateTime date, DateTime? locationDate}) {
     final at = date.toUtc();
+    if (locationDate != null) {
+      _validateLocationDate(at, _calendarDate(locationDate));
+    }
     final schedule = locationDate == null
         ? _scheduleForInstant(at)
         : _scheduleForLocationDate(_calendarDate(locationDate));
-    if (at.isBefore(schedule.fajr)) {
-      return schedule.eventForPrayer(Prayer.ishaBefore).isAvailable
-          ? Prayer.ishaBefore
-          : Prayer.isha;
+    final events = <({Prayer prayer, DateTime time, int ownerOffset})>[];
+    for (
+      var offset = -schedule._timelineRadius;
+      offset <= schedule._timelineRadius;
+      offset++
+    ) {
+      final owner = schedule._date.add(Duration(days: offset));
+      final ownerSchedule = schedule._scheduleForLocationDate(owner);
+      for (final prayer in [
+        Prayer.fajr,
+        Prayer.sunrise,
+        Prayer.dhuhr,
+        Prayer.asr,
+        Prayer.maghrib,
+        Prayer.isha,
+      ]) {
+        final time = ownerSchedule.eventForPrayer(prayer).effectiveTime;
+        if (time != null && !time.isAfter(at)) {
+          events.add((prayer: prayer, time: time, ownerOffset: offset));
+        }
+      }
     }
-    final sunriseAvailable = schedule
-        .eventForPrayer(Prayer.sunrise)
-        .isAvailable;
-    if (sunriseAvailable && at.isBefore(schedule.sunrise)) return Prayer.fajr;
-    if (at.isBefore(schedule.dhuhr)) {
-      return sunriseAvailable ? Prayer.sunrise : Prayer.fajr;
+    if (events.isEmpty) {
+      throw StateError(
+        'No available prayer boundary precedes the requested instant.',
+      );
     }
-    final asrAvailable = schedule.eventForPrayer(Prayer.asr).isAvailable;
-    if (asrAvailable && at.isBefore(schedule.asr)) return Prayer.dhuhr;
-    final maghribAvailable = schedule
-        .eventForPrayer(Prayer.maghrib)
-        .isAvailable;
-    if (maghribAvailable && at.isBefore(schedule.maghrib)) return Prayer.asr;
-    final ishaAvailable = schedule.eventForPrayer(Prayer.isha).isAvailable;
-    if (!ishaAvailable || at.isBefore(schedule.isha)) {
-      return maghribAvailable ? Prayer.maghrib : Prayer.asr;
-    }
-    return Prayer.isha;
+    events.sort((a, b) {
+      final byTime = a.time.compareTo(b.time);
+      if (byTime != 0) return byTime;
+      final byOwner = a.ownerOffset.compareTo(b.ownerOffset);
+      if (byOwner != 0) return byOwner;
+      return a.prayer.index.compareTo(b.prayer.index);
+    });
+    final current = events.last;
+    return current.prayer == Prayer.isha && current.ownerOffset < 0
+        ? Prayer.ishaBefore
+        : current.prayer;
   }
 
   /// Returns the next prayer event by name.
@@ -455,28 +748,44 @@ class PrayerTimes {
       locationDate.month,
       locationDate.day,
     );
+    _validateLocationDate(instant, todayDate);
     final today = _scheduleForLocationDate(todayDate);
-    final tomorrowDate = DateTime.utc(
-      todayDate.year,
-      todayDate.month,
-      todayDate.day + 1,
-    );
-    final tomorrow = _scheduleForLocationDate(tomorrowDate);
-    final events = <({Prayer prayer, DateTime time, bool isNextDay})>[];
+    final enabledPrayers = {
+      Prayer.fajr,
+      Prayer.sunrise,
+      Prayer.dhuha,
+      Prayer.dhuhr,
+      Prayer.asr,
+      Prayer.maghrib,
+      Prayer.isha,
+    };
+    if (options.imsakPolicy != ImsakPolicy.never &&
+        !options.skip.contains(Prayer.imsak)) {
+      enabledPrayers.add(Prayer.imsak);
+    }
+    if (enabledPrayers.every(options.skip.contains)) {
+      throw ArgumentError(
+        'No prayer events remain after applying skip options.',
+      );
+    }
+    final events = <({Prayer prayer, DateTime time, int ownerOffset})>[];
 
     void addDayEvents(
       PrayerTimes schedule,
       DateTime localDate,
-      bool isNextDay,
+      int ownerOffset,
     ) {
       if (options.imsakPolicy != ImsakPolicy.never &&
           !options.skip.contains(Prayer.imsak) &&
           options.includesImsak(localDate)) {
-        events.add((
-          prayer: Prayer.imsak,
-          time: schedule.imsak,
-          isNextDay: isNextDay,
-        ));
+        final imsak = schedule.eventForPrayer(Prayer.imsak).effectiveTime;
+        if (imsak != null) {
+          events.add((
+            prayer: Prayer.imsak,
+            time: imsak,
+            ownerOffset: ownerOffset,
+          ));
+        }
       }
       for (final prayer in [
         Prayer.fajr,
@@ -488,26 +797,46 @@ class PrayerTimes {
         Prayer.isha,
       ]) {
         final result = schedule.eventForPrayer(prayer);
-        if (result.time == null) continue;
-        events.add((prayer: prayer, time: result.time!, isNextDay: isNextDay));
+        if (result.effectiveTime == null) continue;
+        events.add((
+          prayer: prayer,
+          time: result.effectiveTime!,
+          ownerOffset: ownerOffset,
+        ));
       }
     }
 
-    addDayEvents(today, todayDate, false);
-    addDayEvents(tomorrow, tomorrowDate, true);
-    events.sort((a, b) => a.time.compareTo(b.time));
+    for (
+      var offset = -today._timelineRadius;
+      offset <= today._timelineRadius;
+      offset++
+    ) {
+      final ownerDate = todayDate.add(Duration(days: offset));
+      addDayEvents(
+        offset == 0 ? today : _scheduleForLocationDate(ownerDate),
+        ownerDate,
+        offset,
+      );
+    }
+    events.sort((a, b) {
+      final byTime = a.time.compareTo(b.time);
+      if (byTime != 0) return byTime;
+      final byOwner = a.ownerOffset.compareTo(b.ownerOffset);
+      return byOwner != 0 ? byOwner : a.prayer.index.compareTo(b.prayer.index);
+    });
 
     for (final event in events) {
       final isSkipped =
           options.skip.contains(event.prayer) ||
           (event.prayer == Prayer.fajr &&
-              event.isNextDay &&
+              event.ownerOffset > 0 &&
               options.skip.contains(Prayer.fajrAfter));
       if (!isSkipped && event.time.isAfter(instant)) {
         return NextPrayerDetails(
           prayer: event.prayer,
           time: event.time,
-          isNextDay: event.isNextDay,
+          isNextDay: event.ownerOffset > 0,
+          ownerDate: todayDate.add(Duration(days: event.ownerOffset)),
         );
       }
     }
@@ -525,17 +854,84 @@ class PrayerTimes {
         locationDate.day == _date.day) {
       return this;
     }
-    return PrayerTimes(
+    final day = _calendarDate(locationDate);
+    final cached = _adjacentSchedules[day];
+    if (cached != null) return cached;
+    final schedule = PrayerTimes(
       date: locationDate,
       coordinates: _coordinates,
       calculationParameters: _parameters,
       precision: _precision,
       isRamadanOn: _isRamadanOn,
+      civilDayWindow: _civilDayWindow,
+      displayRounding: _displayRounding,
+      fallbackPolicy: _fallbackPolicy,
+      observerModel: _observerModel,
     );
+    if (_adjacentSchedules.length >= 32) {
+      _adjacentSchedules.remove(_adjacentSchedules.keys.first);
+    }
+    _adjacentSchedules[day] = schedule;
+    return schedule;
   }
 
   DateTime _calendarDate(DateTime date) =>
       DateTime.utc(date.year, date.month, date.day);
+
+  void _validateLocationDate(DateTime instant, DateTime locationDate) {
+    final provider = _civilDayWindow;
+    if (provider == null) return;
+    final window = provider(locationDate);
+    if (instant.isBefore(window.start) || !instant.isBefore(window.end)) {
+      throw ArgumentError.value(
+        locationDate,
+        'locationDate',
+        'must contain the supplied instant in its civil-day window',
+      );
+    }
+  }
+
+  SolarTime _solarTimeFor(DateTime civilDate) {
+    final provider = _civilDayWindow;
+    if (provider == null) {
+      return SolarTime(civilDate, _coordinates, observerModel: _observerModel);
+    }
+    final window = provider(civilDate);
+    if (window.start.isBefore(civilDate.subtract(const Duration(days: 1))) ||
+        !window.start.isBefore(civilDate.add(const Duration(days: 1)))) {
+      throw ArgumentError(
+        'The civil-day start must be within 24 hours of its date label.',
+      );
+    }
+    if (window.end.difference(window.start) > const Duration(hours: 48)) {
+      throw ArgumentError('A civil-day window cannot exceed 48 hours.');
+    }
+    final base = DateTime.utc(
+      window.start.year,
+      window.start.month,
+      window.start.day,
+    );
+    final candidates = <SolarTime>[];
+    for (var offset = -1; offset <= 3; offset++) {
+      final solar = SolarTime(
+        base.add(Duration(days: offset)),
+        _coordinates,
+        observerModel: _observerModel,
+      );
+      final transit = TimeComponents(
+        solar.transit,
+      ).utcDate(solar.date.year, solar.date.month, solar.date.day);
+      if (!transit.isBefore(window.start) && transit.isBefore(window.end)) {
+        candidates.add(solar);
+      }
+    }
+    if (candidates.length != 1) {
+      throw ArgumentError(
+        'The civil-day window must contain exactly one solar transit; found ${candidates.length}.',
+      );
+    }
+    return candidates.single;
+  }
 
   /// Supplies a usable anchor when a horizon crossing does not occur.
   /// The fallback convention places sunrise and sunset six hours around
@@ -556,7 +952,49 @@ class PrayerTimes {
 
   PrayerTimes _scheduleForInstant(DateTime instant) {
     var schedule = this;
-    while (!instant.isBefore(schedule.fajrAfter)) {
+    final utcDay = DateTime.utc(instant.year, instant.month, instant.day);
+    final provider = _civilDayWindow;
+    if (provider != null) {
+      final matches = <DateTime>[];
+      for (var offset = -2; offset <= 2; offset++) {
+        final day = utcDay.add(Duration(days: offset));
+        final window = provider(day);
+        if (!instant.isBefore(window.start) && instant.isBefore(window.end)) {
+          matches.add(day);
+        }
+      }
+      if (matches.length != 1) {
+        throw ArgumentError(
+          'Civil-day windows must identify exactly one date for the supplied instant.',
+        );
+      }
+      return _scheduleForLocationDate(matches.single);
+    }
+    final difference = utcDay.difference(_date).inDays;
+    if (difference.abs() > 3) {
+      schedule = _scheduleForLocationDate(
+        utcDay.subtract(const Duration(days: 2)),
+      );
+    }
+    var steps = 0;
+    final maximumSteps = 2 * _timelineRadius + 6;
+    DateTime? previousIsha() =>
+        schedule.eventForPrayer(Prayer.ishaBefore).effectiveTime;
+    while (previousIsha() != null && instant.isBefore(previousIsha()!)) {
+      if (++steps > maximumSteps) {
+        throw StateError('Unable to locate a schedule for this instant.');
+      }
+      schedule = schedule._scheduleForLocationDate(
+        schedule._date.subtract(const Duration(days: 1)),
+      );
+    }
+    while (schedule.eventForPrayer(Prayer.fajrAfter).effectiveTime != null &&
+        !instant.isBefore(
+          schedule.eventForPrayer(Prayer.fajrAfter).effectiveTime!,
+        )) {
+      if (++steps > maximumSteps) {
+        throw StateError('Unable to locate a schedule for this instant.');
+      }
       schedule = schedule._scheduleForLocationDate(
         schedule._date.add(const Duration(days: 1)),
       );
@@ -595,7 +1033,7 @@ class PrayerTimes {
       );
     }
     final portion = _parameters.nightPortions()[Prayer.fajr] ?? 0.5;
-    final nf = Duration(seconds: (night.inSeconds * portion).round());
+    final nf = Duration(microseconds: (night.inMicroseconds * portion).round());
     return sunrise.subtract(nf);
   }
 
@@ -615,7 +1053,7 @@ class PrayerTimes {
       );
     }
     final portion = _parameters.nightPortions()[Prayer.isha] ?? 0.5;
-    final nf = Duration(seconds: (night.inSeconds * portion).round());
+    final nf = Duration(microseconds: (night.inMicroseconds * portion).round());
     return sunset.add(nf);
   }
 
@@ -623,6 +1061,6 @@ class PrayerTimes {
     final user = _parameters.adjustments[prayer] ?? 0;
     final method = _parameters.methodAdjustments[prayer] ?? 0;
     final adjusted = dateByAddingMinutes(value, user + method + extraMinutes);
-    return roundedMinute(adjusted.toUtc(), precision: _precision);
+    return adjusted.toUtc();
   }
 }

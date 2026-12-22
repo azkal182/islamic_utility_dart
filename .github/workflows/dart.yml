@@ -1,0 +1,59 @@
+name: Dart validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_f4_gate:
+        description: Run the approved F4 transit target gate
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.2
+      - name: Install dependencies
+        run: |
+          cp doc/audit/f3-pubspec.lock pubspec.lock
+          dart pub get --enforce-lockfile
+      - name: Check reference fixture hashes
+        run: python3 scripts/check_reference_manifest.py
+      - name: Validate supplied Jepara dataset
+        run: python3 scripts/validate_nu_jepara_dataset.py
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test scripts
+      - name: Analyze
+        run: dart analyze --fatal-infos .
+      - name: Run deterministic tests
+        run: dart test --reporter expanded
+      - name: Test comparison scripts
+        run: python3 -m unittest discover -s test -p '*_test.py'
+      - name: Run reproducible reference baselines
+        run: |
+          dart run scripts/analyze_nu_jepara.dart
+          dart run scripts/analyze_f3_holdout.dart
+      - name: Build API documentation
+        run: dart doc --output build/api
+  f4-gate:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_f4_gate }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.2
+      - name: Install pinned dependencies
+        run: |
+          cp doc/audit/f3-pubspec.lock pubspec.lock
+          dart pub get --enforce-lockfile
+      - name: Check approved target and correctness
+        run: dart run scripts/check_f4_targets.dart

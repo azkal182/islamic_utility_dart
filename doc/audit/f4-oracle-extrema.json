@@ -1,0 +1,33 @@
+{
+  "fixture_sha256": "11ec84b28784549300fac09db2cd80dbb3e564826abfb54c866c79dde6814764",
+  "method": "Skyfield topocentric altitude; ternary search of minimum on the owner half-day; fixed horizon -50/60 deg. Ternary search assumes local unimodality.",
+  "cases": [
+    {
+      "date": "2026-12-21",
+      "latitude": -65.73,
+      "event": "sunset",
+      "minimum_utc": "2026-12-21T23:58:03.757630+00:00",
+      "minimum_minus_target_degrees": -0.001782531823382727,
+      "oracle_root_utc": "2026-12-21T23:55:21.403294+00:00",
+      "root_residual_arcseconds": 6.518945383504615e-08
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 65.73,
+      "event": "sunrise",
+      "minimum_utc": "2026-06-21T00:01:49.019745+00:00",
+      "minimum_minus_target_degrees": -0.0015367061067110832,
+      "oracle_root_utc": "2026-06-21T00:04:26.370070+00:00",
+      "root_residual_arcseconds": -2.8208235747229082e-08
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 65.73,
+      "event": "sunset",
+      "minimum_utc": "2026-06-22T00:01:49.019736+00:00",
+      "minimum_minus_target_degrees": -0.002609309047494679,
+      "oracle_root_utc": "2026-06-21T23:58:22.171008+00:00",
+      "root_residual_arcseconds": 7.805116553072367e-08
+    }
+  ]
+}

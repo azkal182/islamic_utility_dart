@@ -1,0 +1,1314 @@
+{
+  "fixture_sha256": "a23851e6e33866f9d862d09c2fc36b6990986a9d9196d67ef456a7b269611d68",
+  "fixture": "test/data/reference/astronomy/f4-polar-oracle.json",
+  "assumptions": "UTC civil dates, longitude 0, sea level, no atmospheric correction except fixed horizon target; one-minute sampling; no corrections from published schedules.",
+  "experiment": "F4 topocentric engine",
+  "metrics": {
+    "sunrise": {
+      "samples": 32,
+      "availability_mismatches": 0,
+      "available_both": 26,
+      "unavailable_both": 6
+    },
+    "sunset": {
+      "samples": 32,
+      "availability_mismatches": 0,
+      "available_both": 26,
+      "unavailable_both": 6
+    },
+    "fajr_18": {
+      "samples": 32,
+      "availability_mismatches": 0,
+      "available_both": 20,
+      "unavailable_both": 12
+    },
+    "isha_17": {
+      "samples": 32,
+      "availability_mismatches": 0,
+      "available_both": 20,
+      "unavailable_both": 12
+    }
+  },
+  "rows": [
+    {
+      "date": "2026-03-20",
+      "latitude": -75,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T05:52:31.731862Z",
+      "oracle_utc": "2026-03-20T05:52:28.394925Z",
+      "availability_mismatch": false,
+      "delta_seconds": 3.336937,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -75,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:19:19.073008Z",
+      "oracle_utc": "2026-03-20T18:19:19.702823Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.629815,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 3.2386533363051164
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.8434082515358288
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -75,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": -7.606887367910347
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -75,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": -7.606887367910347
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -75,
+      "event": "fajr_18",
+      "engine_utc": "2026-06-21T07:15:39.651034Z",
+      "oracle_utc": "2026-06-21T07:15:38.733301Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.917733,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -75,
+      "event": "isha_17",
+      "engine_utc": "2026-06-21T16:30:49.931584Z",
+      "oracle_utc": "2026-06-21T16:30:49.427280Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.504304,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -75,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:44:25.223712Z",
+      "oracle_utc": "2026-09-22T05:44:24.666606Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.557106,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -75,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T18:03:59.651308Z",
+      "oracle_utc": "2026-09-22T18:04:01.383075Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.731767,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 2.605363286030169
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.9941133663391906
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -75,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 9.265356925455535
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -75,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 9.268239543325546
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 26.4320235921222
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 25.434906209992214
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -67,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T05:57:40.655952Z",
+      "oracle_utc": "2026-03-20T05:57:38.063974Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.591978,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -67,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:15:19.492515Z",
+      "oracle_utc": "2026-03-20T18:15:19.414958Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.077557,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -67,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T02:35:27.712803Z",
+      "oracle_utc": "2026-03-20T02:35:24.240192Z",
+      "availability_mismatch": false,
+      "delta_seconds": 3.472611,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -67,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T21:19:30.642065Z",
+      "oracle_utc": "2026-03-20T21:19:31.151483Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.509418,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -67,
+      "event": "sunrise",
+      "engine_utc": "2026-06-21T11:16:55.634888Z",
+      "oracle_utc": "2026-06-21T11:16:54.237488Z",
+      "availability_mismatch": false,
+      "delta_seconds": 1.3974,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -67,
+      "event": "sunset",
+      "engine_utc": "2026-06-21T12:46:44.031678Z",
+      "oracle_utc": "2026-06-21T12:46:44.011476Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.020202,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -67,
+      "event": "fajr_18",
+      "engine_utc": "2026-06-21T06:38:28.692547Z",
+      "oracle_utc": "2026-06-21T06:38:27.851098Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.841449,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -67,
+      "event": "isha_17",
+      "engine_utc": "2026-06-21T17:14:21.435556Z",
+      "oracle_utc": "2026-06-21T17:14:20.847966Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.58759,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -67,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:47:06.322820Z",
+      "oracle_utc": "2026-09-22T05:47:06.200374Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.122446,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -67,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T18:00:11.462197Z",
+      "oracle_utc": "2026-09-22T18:00:12.774694Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.312497,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -67,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T02:29:08.848005Z",
+      "oracle_utc": "2026-09-22T02:29:08.280136Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.567869,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -67,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T21:05:36.135980Z",
+      "oracle_utc": "2026-09-22T21:05:37.778373Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.642393,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -67,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.265334071606664
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -67,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.2682166518736149
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -67,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 18.43200073827333
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -67,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 17.434883318540283
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -60,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T05:59:53.882971Z",
+      "oracle_utc": "2026-03-20T05:59:51.627011Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.25596,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -60,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:13:37.069837Z",
+      "oracle_utc": "2026-03-20T18:13:36.671315Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.398522,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -60,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T03:33:16.808419Z",
+      "oracle_utc": "2026-03-20T03:33:14.269539Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.53888,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -60,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T20:29:38.795895Z",
+      "oracle_utc": "2026-03-20T20:29:38.595511Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.200384,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -60,
+      "event": "sunrise",
+      "engine_utc": "2026-06-21T09:05:46.972864Z",
+      "oracle_utc": "2026-06-21T09:05:46.117824Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.85504,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -60,
+      "event": "sunset",
+      "engine_utc": "2026-06-21T14:57:52.649673Z",
+      "oracle_utc": "2026-06-21T14:57:52.086105Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.563568,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -60,
+      "event": "fajr_18",
+      "engine_utc": "2026-06-21T06:19:31.485515Z",
+      "oracle_utc": "2026-06-21T06:19:30.676124Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.809391,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -60,
+      "event": "isha_17",
+      "engine_utc": "2026-06-21T17:35:46.808822Z",
+      "oracle_utc": "2026-06-21T17:35:46.187241Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.621581,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -60,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:48:13.127093Z",
+      "oracle_utc": "2026-09-22T05:48:13.201919Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.074826,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -60,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T17:58:34.681914Z",
+      "oracle_utc": "2026-09-22T17:58:35.804927Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.123013,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -60,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T03:23:07.285821Z",
+      "oracle_utc": "2026-09-22T03:23:07.213370Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.072451,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -60,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T20:15:10.118593Z",
+      "oracle_utc": "2026-09-22T20:15:11.344365Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.225772,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -60,
+      "event": "sunrise",
+      "engine_utc": "2026-12-21T02:31:56.621470Z",
+      "oracle_utc": "2026-12-21T02:31:56.757760Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.13629,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -60,
+      "event": "sunset",
+      "engine_utc": "2026-12-21T21:24:13.161732Z",
+      "oracle_utc": "2026-12-21T21:24:12.552785Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.608947,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -60,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 11.4320204600042
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -60,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 10.434903000369896
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -55,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T06:00:55.523929Z",
+      "oracle_utc": "2026-03-20T06:00:53.431348Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.092581,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -55,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:12:50.300204Z",
+      "oracle_utc": "2026-03-20T18:12:49.745213Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.554991,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -55,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T03:55:58.922949Z",
+      "oracle_utc": "2026-03-20T03:55:56.665026Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.257923,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": -55,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T20:09:19.184317Z",
+      "oracle_utc": "2026-03-20T20:09:18.742380Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.441937,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -55,
+      "event": "sunrise",
+      "engine_utc": "2026-06-21T08:26:52.487573Z",
+      "oracle_utc": "2026-06-21T08:26:51.672380Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.815193,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -55,
+      "event": "sunset",
+      "engine_utc": "2026-06-21T15:36:47.110478Z",
+      "oracle_utc": "2026-06-21T15:36:46.506518Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.60396,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -55,
+      "event": "fajr_18",
+      "engine_utc": "2026-06-21T06:09:06.762811Z",
+      "oracle_utc": "2026-06-21T06:09:05.968711Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.7941,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": -55,
+      "event": "isha_17",
+      "engine_utc": "2026-06-21T17:47:17.316109Z",
+      "oracle_utc": "2026-06-21T17:47:16.678431Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.637678,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -55,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:48:42.531762Z",
+      "oracle_utc": "2026-09-22T05:48:42.702762Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.171,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -55,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T17:57:50.767848Z",
+      "oracle_utc": "2026-09-22T17:57:51.798658Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.03081,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -55,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T03:44:41.516655Z",
+      "oracle_utc": "2026-09-22T03:44:41.601990Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.085335,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": -55,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T19:54:42.372712Z",
+      "oracle_utc": "2026-09-22T19:54:43.458027Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.085315,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -55,
+      "event": "sunrise",
+      "engine_utc": "2026-12-21T03:16:44.123409Z",
+      "oracle_utc": "2026-12-21T03:16:44.148958Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.025549,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -55,
+      "event": "sunset",
+      "engine_utc": "2026-12-21T20:39:24.968454Z",
+      "oracle_utc": "2026-12-21T20:39:24.473228Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.495226,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -55,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 6.4320571552453725
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": -55,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 5.43493966331353
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 55,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T06:02:32.640149Z",
+      "oracle_utc": "2026-03-20T06:02:32.075397Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.564752,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 55,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:13:30.835333Z",
+      "oracle_utc": "2026-03-20T18:13:28.805500Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.029833,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 55,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T03:58:21.977348Z",
+      "oracle_utc": "2026-03-20T03:58:21.544188Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.43316,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 55,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T20:10:31.808777Z",
+      "oracle_utc": "2026-03-20T20:10:29.661525Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.147252,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 55,
+      "event": "sunrise",
+      "engine_utc": "2026-06-21T03:20:34.671655Z",
+      "oracle_utc": "2026-06-21T03:20:34.052665Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.61899,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 55,
+      "event": "sunset",
+      "engine_utc": "2026-06-21T20:43:04.352607Z",
+      "oracle_utc": "2026-06-21T20:43:03.541804Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.810803,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 55,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 6.435179610222409
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 55,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 5.434106985426126
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 55,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:45:18.259082Z",
+      "oracle_utc": "2026-09-22T05:45:19.337325Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.078243,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 55,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T17:58:59.561406Z",
+      "oracle_utc": "2026-09-22T17:58:59.728352Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.166946,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 55,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T03:40:11.751644Z",
+      "oracle_utc": "2026-09-22T03:40:12.920933Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.169289,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 55,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T19:55:37.173986Z",
+      "oracle_utc": "2026-09-22T19:55:37.265325Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.091339,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 55,
+      "event": "sunrise",
+      "engine_utc": "2026-12-21T08:23:03.615940Z",
+      "oracle_utc": "2026-12-21T08:23:03.188956Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.426984,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 55,
+      "event": "sunset",
+      "engine_utc": "2026-12-21T15:33:03.909560Z",
+      "oracle_utc": "2026-12-21T15:33:03.875214Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.034346,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 55,
+      "event": "fajr_18",
+      "engine_utc": "2026-12-21T06:05:16.349941Z",
+      "oracle_utc": "2026-12-21T06:05:15.990679Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.359262,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 55,
+      "event": "isha_17",
+      "engine_utc": "2026-12-21T17:43:35.501938Z",
+      "oracle_utc": "2026-12-21T17:43:35.388753Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.113185,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 60,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T06:01:51.871894Z",
+      "oracle_utc": "2026-03-20T06:01:51.469155Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.402739,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 60,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:14:26.430314Z",
+      "oracle_utc": "2026-03-20T18:14:24.242993Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.187321,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 60,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T03:36:29.200881Z",
+      "oracle_utc": "2026-03-20T03:36:29.036449Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.164432,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 60,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T20:31:17.983870Z",
+      "oracle_utc": "2026-03-20T20:31:15.591909Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.391961,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 60,
+      "event": "sunrise",
+      "engine_utc": "2026-06-21T02:35:46.979633Z",
+      "oracle_utc": "2026-06-21T02:35:46.410114Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.569519,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 60,
+      "event": "sunset",
+      "engine_utc": "2026-06-21T21:27:51.791363Z",
+      "oracle_utc": "2026-06-21T21:27:50.927219Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.864144,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 60,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 11.435146050774112
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 60,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 10.434073437775762
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 60,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:44:05.168166Z",
+      "oracle_utc": "2026-09-22T05:44:06.343473Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.175307,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 60,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T17:59:57.931331Z",
+      "oracle_utc": "2026-09-22T17:59:58.006618Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.075287,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 60,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T03:17:10.300534Z",
+      "oracle_utc": "2026-09-22T03:17:11.638761Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.338227,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 60,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T20:16:14.914733Z",
+      "oracle_utc": "2026-09-22T20:16:14.864333Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.0504,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 60,
+      "event": "sunrise",
+      "engine_utc": "2026-12-21T09:01:58.370687Z",
+      "oracle_utc": "2026-12-21T09:01:57.855329Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.515358,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 60,
+      "event": "sunset",
+      "engine_utc": "2026-12-21T14:54:09.087975Z",
+      "oracle_utc": "2026-12-21T14:54:09.142439Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.054464,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 60,
+      "event": "fajr_18",
+      "engine_utc": "2026-12-21T06:15:41.074092Z",
+      "oracle_utc": "2026-12-21T06:15:40.681255Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.392837,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 60,
+      "event": "isha_17",
+      "engine_utc": "2026-12-21T17:32:04.854344Z",
+      "oracle_utc": "2026-12-21T17:32:04.775829Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.078515,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 67,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T06:00:21.760441Z",
+      "oracle_utc": "2026-03-20T06:00:21.690075Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.070366,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 67,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:16:27.225948Z",
+      "oracle_utc": "2026-03-20T18:16:24.714881Z",
+      "availability_mismatch": false,
+      "delta_seconds": 2.511067,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 67,
+      "event": "fajr_18",
+      "engine_utc": "2026-03-20T02:41:32.495929Z",
+      "oracle_utc": "2026-03-20T02:41:33.186589Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.69066,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 67,
+      "event": "isha_17",
+      "engine_utc": "2026-03-20T21:22:39.277072Z",
+      "oracle_utc": "2026-03-20T21:22:36.148464Z",
+      "availability_mismatch": false,
+      "delta_seconds": 3.128608,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 67,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.2684629833281864
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 67,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 1.2673903820901982
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 67,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 18.435129649994852
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 67,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 17.434057048756866
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 67,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:41:28.396866Z",
+      "oracle_utc": "2026-09-22T05:41:29.771860Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.374994,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 67,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T18:02:04.156430Z",
+      "oracle_utc": "2026-09-22T18:02:04.043682Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.112748,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 67,
+      "event": "fajr_18",
+      "engine_utc": "2026-09-22T02:18:16.635450Z",
+      "oracle_utc": "2026-09-22T02:18:18.543916Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.908466,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 67,
+      "event": "isha_17",
+      "engine_utc": "2026-09-22T21:07:00.596361Z",
+      "oracle_utc": "2026-09-22T21:07:00.125876Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.470485,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 67,
+      "event": "sunrise",
+      "engine_utc": "2026-12-21T11:13:06.661792Z",
+      "oracle_utc": "2026-12-21T11:13:04.995184Z",
+      "availability_mismatch": false,
+      "delta_seconds": 1.666608,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 67,
+      "event": "sunset",
+      "engine_utc": "2026-12-21T12:43:00.676688Z",
+      "oracle_utc": "2026-12-21T12:43:01.883210Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.206522,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 67,
+      "event": "fajr_18",
+      "engine_utc": "2026-12-21T06:34:38.262897Z",
+      "oracle_utc": "2026-12-21T06:34:37.800060Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.462837,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 67,
+      "event": "isha_17",
+      "engine_utc": "2026-12-21T17:10:39.228915Z",
+      "oracle_utc": "2026-12-21T17:10:39.223368Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.005547,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 75,
+      "event": "sunrise",
+      "engine_utc": "2026-03-20T05:56:49.315185Z",
+      "oracle_utc": "2026-03-20T05:56:49.977487Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.662302,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 75,
+      "event": "sunset",
+      "engine_utc": "2026-03-20T18:21:08.606201Z",
+      "oracle_utc": "2026-03-20T18:21:05.378196Z",
+      "availability_mismatch": false,
+      "delta_seconds": 3.228005,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 2.756459426023442
+    },
+    {
+      "date": "2026-03-20",
+      "latitude": 75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 2.1517058058751157
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 75,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 9.268488194325814
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 75,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 9.267415598646704
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 26.43515486099248
+    },
+    {
+      "date": "2026-06-21",
+      "latitude": 75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 25.43408226531337
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 75,
+      "event": "sunrise",
+      "engine_utc": "2026-09-22T05:35:27.289972Z",
+      "oracle_utc": "2026-09-22T05:35:29.108052Z",
+      "availability_mismatch": false,
+      "delta_seconds": -1.81808,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 75,
+      "event": "sunset",
+      "engine_utc": "2026-09-22T18:06:56.233799Z",
+      "oracle_utc": "2026-09-22T18:06:55.706504Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.527295,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 75,
+      "event": "fajr_18",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 3.3897863956266114
+    },
+    {
+      "date": "2026-09-22",
+      "latitude": 75,
+      "event": "isha_17",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": 2.0010349067232998
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 75,
+      "event": "sunrise",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": -7.606000225194843
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 75,
+      "event": "sunset",
+      "engine_utc": null,
+      "oracle_utc": null,
+      "availability_mismatch": false,
+      "delta_seconds": null,
+      "oracle_sampled_extremum_margin_deg": -7.606000225194843
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 75,
+      "event": "fajr_18",
+      "engine_utc": "2026-12-21T07:11:49.140383Z",
+      "oracle_utc": "2026-12-21T07:11:48.512129Z",
+      "availability_mismatch": false,
+      "delta_seconds": 0.628254,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "latitude": 75,
+      "event": "isha_17",
+      "engine_utc": "2026-12-21T16:27:07.266400Z",
+      "oracle_utc": "2026-12-21T16:27:07.439007Z",
+      "availability_mismatch": false,
+      "delta_seconds": -0.172607,
+      "oracle_sampled_extremum_margin_deg": 0.0
+    }
+  ]
+}

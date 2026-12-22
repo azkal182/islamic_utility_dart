@@ -18,9 +18,10 @@ This folder contains one full year of published NU Online prayer times for Bangs
 
 The PDFs publish whole-minute values, not source seconds. The dataset therefore cannot establish second-level source accuracy. `bangsri-2026-round-up-comparison.*` applies round-up to every engine event. The mixed comparison applies nearest-minute rounding for Terbit and round-up for the other events, matching the manual test requested for this reference. This mixed diagnostic is not a global engine setting and does not claim every NU Online surface uses the same PDF export policy. The NU Online FAQ describes round-up for the app: <https://app.nu.or.id/faq/jadwal-shalat/seberapa-akurat-jadwal-shalat-di-aplikasi-nu-online>.
 
-For the supplied PDF fixture, the mixed policy produces 35 mismatches across
-2,920 event-days; round-up for all events produces 216 and nearest-minute for
-all events produces 1,191. These counts compare minute displays, not underlying
+For the supplied PDF fixture, the historical whole-second export produced 35
+mixed-policy mismatches and 216 all-round-up mismatches. F2 retains fractional
+seconds, and direct rounding produces 64 and 249 respectively. These counts
+compare minute displays, not underlying
 astronomical errors. A client should use the policy for its intended target:
 PDF parity or the NU Online application's stated round-up behavior.
 
@@ -36,8 +37,9 @@ Ramadan dates are inferred from the Hijri day/month printed in the PDFs: 19 Febr
 - `bangsri-2026-engine-comparison.csv`: source time, engine time (including seconds), and signed delta for each date/event.
 - `bangsri-2026-round-up-comparison.md` and `.json`: comparison after rounding every engine event up to the next whole minute.
 - `bangsri-2026-round-up-comparison.csv`: daily source, rounded engine, and delta in seconds.
-- `bangsri-2026-mixed-rounding-comparison.md`, `.json`, and `.csv`: diagnostic run with Terbit rounded to the nearest minute and all other events rounded up. The Dart regression test locks its expected per-event mismatch counts.
+- `bangsri-2026-mixed-rounding-comparison.md`, `.json`, and `.csv`: historical whole-second diagnostic output; retained unchanged.
 - `source/`: the 12 original monthly PDFs.
+- `jepara-2026-2027/`: separately supplied NU Online county dataset and its benchmark parameters; see that directory's README.
 
 Regenerate the normalized dataset with:
 
@@ -47,19 +49,19 @@ python3 scripts/import_lfnu_schedule_pdfs.py \
   --output-dir test/data/reference/lfnu
 ```
 
-Regenerate the engine comparison with:
+Generate a new date-aware engine comparison without overwriting historical fixtures:
 
 ```sh
-dart run scripts/analyze_lfnu_parity.dart
+dart run scripts/analyze_lfnu_parity.dart --output-dir build/reference/lfnu
 ```
 
-Regenerate the round-up comparison with:
+Generate the full-precision round-up comparison with:
 
 ```sh
 python3 scripts/analyze_lfnu_roundup_comparison.py
 ```
 
-Regenerate the diagnostic run that rounds Terbit to nearest minute and rounds
+Generate the diagnostic run that rounds Terbit to nearest minute and rounds
 other events up with:
 
 ```sh

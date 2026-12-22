@@ -1,0 +1,5 @@
+daily_1000: WARNING median=390.431ms budget=228.284ms
+month_30: WARNING median=10.455ms budget=8.377ms
+year_365: WARNING median=132.958ms budget=84.068ms
+locations_1000: WARNING median=355.412ms budget=222.878ms
+cached_lookup_pairs_1000: PASS median=14.747ms budget=30.384ms

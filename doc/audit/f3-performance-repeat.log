@@ -1,0 +1,67 @@
+{
+  "dart_version": "3.14.2 (stable) (Tue Dec 1 00:07:37 2026 -0800) on \"windows_x64\"",
+  "operating_system": "windows",
+  "processors": 16,
+  "engine_source_sha256": "ce0030dd844ab10ac8fd4cac541a44ea8b9dd83fed883aefbbd998dcd109a1fb",
+  "policy": "proposed soft budget: max(2 * measured median, median + 5 ms), same machine; not yet approved",
+  "rss_current_bytes": 244178944,
+  "rss_peak_process_bytes": 536166400,
+  "checksum": 404737,
+  "workloads": {
+    "daily_1000": {
+      "samples_ms": [
+        198.966,
+        225.968,
+        126.798,
+        119.24,
+        133.421
+      ],
+      "median_ms": 133.421,
+      "proposed_budget_ms": 266.842
+    },
+    "month_30": {
+      "samples_ms": [
+        3.692,
+        3.548,
+        3.859,
+        3.972,
+        3.497
+      ],
+      "median_ms": 3.692,
+      "proposed_budget_ms": 8.692
+    },
+    "year_365": {
+      "samples_ms": [
+        43.921,
+        46.49,
+        43.811,
+        43.455,
+        43.758
+      ],
+      "median_ms": 43.811,
+      "proposed_budget_ms": 87.622
+    },
+    "locations_1000": {
+      "samples_ms": [
+        118.397,
+        124.48,
+        112.902,
+        113.105,
+        118.627
+      ],
+      "median_ms": 118.397,
+      "proposed_budget_ms": 236.794
+    },
+    "cached_lookup_pairs_1000": {
+      "samples_ms": [
+        16.283,
+        16.716,
+        16.459,
+        16.724,
+        15.447
+      ],
+      "median_ms": 16.459,
+      "proposed_budget_ms": 32.918
+    }
+  }
+}

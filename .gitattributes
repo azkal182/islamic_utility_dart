@@ -1,0 +1,4 @@
+# Preserve the user-supplied Jepara reference files byte-for-byte across OSes.
+/test/data/reference/lfnu/jepara-2026-2027/ISLAMIC_UTILITY_NU_BENCHMARK_PARAMETERS.md -text
+/test/data/reference/lfnu/jepara-2026-2027/nu_jepara_prayer_times_2026-10_to_2027-12.csv -text
+/test/data/reference/lfnu/jepara-2026-2027/nu_jepara_prayer_times_2026-10_to_2027-12.json -text

@@ -36,6 +36,8 @@ class CalculationParameters {
   final Map<Prayer, int> adjustments;
   final Map<Prayer, int> methodAdjustments;
 
+  /// Copies these parameters. A `clear...` flag resets its nullable option;
+  /// if both a value and its clear flag are supplied, the clear flag wins.
   CalculationParameters copyWith({
     CalculationMethod? method,
     double? fajrAngle,
@@ -50,21 +52,33 @@ class CalculationParameters {
     HighLatitudeRule? highLatitudeRule,
     Map<Prayer, int>? adjustments,
     Map<Prayer, int>? methodAdjustments,
+    bool clearIshaInterval = false,
+    bool clearDhuhaAngle = false,
+    bool clearMaghribAngle = false,
+    bool clearMadhab = false,
+    bool clearShafaq = false,
+    bool clearHighLatitudeRule = false,
   }) {
     return CalculationParameters(
       method ?? this.method,
       fajrAngle ?? this.fajrAngle,
       ishaAngle ?? this.ishaAngle,
       dhuhaOffsetMinutes: dhuhaOffsetMinutes ?? this.dhuhaOffsetMinutes,
-      dhuhaAngle: dhuhaAngle ?? this.dhuhaAngle,
-      ishaInterval: ishaInterval ?? this.ishaInterval,
-      maghribAngle: maghribAngle ?? this.maghribAngle,
+      dhuhaAngle: clearDhuhaAngle ? null : dhuhaAngle ?? this.dhuhaAngle,
+      ishaInterval: clearIshaInterval
+          ? null
+          : ishaInterval ?? this.ishaInterval,
+      maghribAngle: clearMaghribAngle
+          ? null
+          : maghribAngle ?? this.maghribAngle,
       ramadanMaghribAdjustmentMinutes:
           ramadanMaghribAdjustmentMinutes ??
           this.ramadanMaghribAdjustmentMinutes,
-      madhab: madhab ?? this.madhab,
-      shafaq: shafaq ?? this.shafaq,
-      highLatitudeRule: highLatitudeRule ?? this.highLatitudeRule,
+      madhab: clearMadhab ? null : madhab ?? this.madhab,
+      shafaq: clearShafaq ? null : shafaq ?? this.shafaq,
+      highLatitudeRule: clearHighLatitudeRule
+          ? null
+          : highLatitudeRule ?? this.highLatitudeRule,
       adjustments: adjustments ?? Map<Prayer, int>.from(this.adjustments),
       methodAdjustments:
           methodAdjustments ?? Map<Prayer, int>.from(this.methodAdjustments),

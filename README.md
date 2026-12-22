@@ -33,9 +33,10 @@ dan cara regenerasi tercatat di:
 
 Jika client ingin mencocokkan PDF LFNU Bangsri 2026, jangan menerapkan satu
 aturan pembulatan untuk semua event: tampilkan Terbit ke menit terdekat dan
-bulatkan event lain ke atas. Dalam uji 365 hari, kebijakan ini menghasilkan 35
-perbedaan event-harian; membulatkan semua event ke atas menghasilkan 216,
-sedangkan membulatkan semua ke menit terdekat menghasilkan 1.191. Angka ini
+bulatkan event lain ke atas. Pada kandidat F4, pembulatan langsung atas waktu
+berpresisi subdetik menghasilkan 74 perbedaan event-harian; membulatkan semua
+event ke atas menghasilkan 256. Pada baseline F3 jumlahnya 64 dan 249;
+laporan historis 35 dan 216 memotong pecahan detik. Angka ini
 khusus parity terhadap PDF satu lokasi/tahun, bukan ukuran galat astronomi
 universal. Jika targetnya mengikuti keterangan FAQ aplikasi NU Online, gunakan
 round-up untuk seluruh event, termasuk Terbit; hasilnya dapat berbeda dari PDF
@@ -43,10 +44,9 @@ yang diberikan.
 
 ID: Semua output `PrayerTimes` disimpan dalam UTC `DateTime`.
 ID: `eventForPrayer` membedakan waktu astronomi, fallback lintang tinggi, dan
-event yang tidak tersedia. Untuk menjaga jadwal tetap lengkap, sunrise/sunset
-yang tidak terjadi memakai estimasi enam jam dari transit; Asar memakai
-estimasi di antara transit dan sunset. Nilai estimasi tetap ditandai sebagai
-`highLatitudeFallback`.
+event yang tidak tersedia. Kebijakan bawaan mempertahankan estimasi lama dan
+menandainya sebagai `highLatitudeFallback`; pilih
+`PrayerFallbackPolicy.unavailable` untuk menolak event yang memerlukan fallback.
 
 ## Installation
 
@@ -150,8 +150,12 @@ final next = prayerTimes.nextPrayer(date: nowUtc);
 
 ## Precision
 
-- `precision: true` -> keeps second-level precision
-- `precision: false` -> rounds to nearest minute
+- `precision: true` keeps the computed fractional-second time for display;
+  `precision: false` displays the nearest minute.
+- Current/next prayer and `SunnahTimes` use effective times before display
+  rounding. `eventForPrayer` exposes raw, effective, and display times.
+- `displayRounding` can select exact, nearest-minute or round-up per event.
+  Timestamp resolution is not a claim of astronomical accuracy.
 
 ## Hijri Quick Start
 

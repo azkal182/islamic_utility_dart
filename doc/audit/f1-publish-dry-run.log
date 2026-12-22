@@ -1,0 +1,261 @@
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+Publishing islamic_utility 2.0.0 to https://pub.dev:
+├── CHANGELOG.md (10 KB)
+├── HIJRI_SPRINT_BREAKDOWN.md (5 KB)
+├── LICENSE (1 KB)
+├── README.md (11 KB)
+├── RELEASE_NOTES_v1.1.0.md (<1 KB)
+├── RELEASE_NOTES_v1.2.0.md (1 KB)
+├── RELEASE_NOTES_v1.3.0.md (<1 KB)
+├── RELEASE_NOTES_v1.4.1.md (3 KB)
+├── RELEASE_NOTES_v1.5.0.md (2 KB)
+├── RELEASE_NOTES_v1.5.1.md (1 KB)
+├── RELEASE_NOTES_v1.6.0.md (<1 KB)
+├── RELEASE_NOTES_v2.0.0.md (2 KB)
+├── analysis_options.yaml (1 KB)
+├── doc
+│   ├── 00-overview.md (1 KB)
+│   ├── 01-public-api-spec.md (6 KB)
+│   ├── 02-calculation-core-spec.md (2 KB)
+│   ├── 03-astronomical-formulas.md (2 KB)
+│   ├── 03a-math-utilities.md (1 KB)
+│   ├── 03b-julian-date.md (3 KB)
+│   ├── 03c-solar-position.md (6 KB)
+│   ├── 03d-nutation-obliquity.md (2 KB)
+│   ├── 03e-transit-hour-angle.md (6 KB)
+│   ├── 03f-solar-time-class.md (5 KB)
+│   ├── 03g-seasonal-adjustment.md (7 KB)
+│   ├── 03h-prayer-times-pipeline.md (9 KB)
+│   ├── 04-calculation-parameters.md (5 KB)
+│   ├── 05-timezone-and-datetime-contract.md (3 KB)
+│   ├── 06-next-prayer-boundary-spec.md (3 KB)
+│   ├── 07-test-parity-strategy.md (1 KB)
+│   ├── 08-modular-architecture-for-v2.md (1 KB)
+│   ├── 09-implementation-roadmap.md (2 KB)
+│   ├── 10-folder-structure-and-maintenance.md (2 KB)
+│   ├── 11-api-reference.md (16 KB)
+│   ├── 12-faq-troubleshooting.md (5 KB)
+│   ├── 13-hijri-integration-guide.md (9 KB)
+│   ├── 14-hijri-migration-package-plan.md (5 KB)
+│   ├── 15-prayer-parity-matrix.md (2 KB)
+│   ├── 16-prayer-engine-accuracy-plan.md (12 KB)
+│   ├── 17-f1-migration.md (2 KB)
+│   ├── README.md (1 KB)
+│   └── backend
+│       ├── 01-architecture.md (1 KB)
+│       ├── 02-auth-and-billing.md (<1 KB)
+│       ├── 03-adjustment-data-model.md (1 KB)
+│       ├── 04-endpoints.md (2 KB)
+│       ├── 05-conflict-and-priority-rules.md (<1 KB)
+│       ├── 06-cache-and-sync.md (1 KB)
+│       ├── 07-error-codes.md (<1 KB)
+│       ├── 08-security-and-observability.md (1 KB)
+│       ├── 09-sla-and-operational-policy.md (1 KB)
+│       ├── 10-integration-examples.md (<1 KB)
+│       ├── 11-implementation-sprint-plan.md (2 KB)
+│       ├── 12-database-schema-draft.md (2 KB)
+│       ├── 13-typescript-service-architecture.md (<1 KB)
+│       ├── 14-prisma-postgres-schema.md (1 KB)
+│       ├── 15-redis-cache-design.md (<1 KB)
+│       ├── 16-vps-deployment-guide.md (<1 KB)
+│       ├── 17-typescript-integration-snippets.md (<1 KB)
+│       ├── 18-backend-migration-to-anchor-first.md (5 KB)
+│       ├── 19-anchor-api-contract.md (3 KB)
+│       ├── README.md (2 KB)
+│       └── openapi.v1.yaml (14 KB)
+├── example
+│   ├── cache_behavior_test.dart (9 KB)
+│   ├── custom_adjustment_example.dart (<1 KB)
+│   ├── hijri_methods_example.dart (<1 KB)
+│   ├── hijri_official_http_example.dart (2 KB)
+│   ├── hijri_official_mock_example.dart (1 KB)
+│   ├── hijri_official_range_hive_example.dart (1 KB)
+│   ├── hijri_official_range_hive_flutter_example.dart (<1 KB)
+│   ├── islamic_utility_example.dart (1 KB)
+│   ├── javanese_pasaran_example.dart (<1 KB)
+│   ├── method_comparison_example.dart (<1 KB)
+│   └── unified_calendar_example.dart (1 KB)
+├── lib
+│   ├── islamic_utility.dart (1 KB)
+│   └── src
+│       ├── calendar_hijri
+│       │   ├── adjustment
+│       │   │   ├── adjustment_cache.dart (1 KB)
+│       │   │   ├── adjustment_client.dart (1 KB)
+│       │   │   ├── adjustment_record.dart (<1 KB)
+│       │   │   ├── anchor_cache.dart (1 KB)
+│       │   │   ├── anchor_record.dart (<1 KB)
+│       │   │   ├── hive_adjustment_cache.dart (3 KB)
+│       │   │   ├── hive_anchor_cache.dart (3 KB)
+│       │   │   └── http_hijri_adjustment_client.dart (17 KB)
+│       │   ├── data
+│       │   │   ├── hijri_labels.dart (2 KB)
+│       │   │   └── umm_al_qura_data.dart (17 KB)
+│       │   ├── hijri_calendar.dart (3 KB)
+│       │   ├── models
+│       │   │   ├── hijri_date.dart (<1 KB)
+│       │   │   ├── hijri_method.dart (<1 KB)
+│       │   │   └── hijri_result_meta.dart (<1 KB)
+│       │   ├── providers
+│       │   │   ├── hijri_provider.dart (<1 KB)
+│       │   │   ├── kemenag_official_hijri_provider.dart (31 KB)
+│       │   │   ├── local_hijri_provider.dart (1 KB)
+│       │   │   └── umm_al_qura_provider.dart (2 KB)
+│       │   └── resolver
+│       │       ├── anchor_resolver.dart (10 KB)
+│       │       └── hijri_resolver.dart (<1 KB)
+│       ├── calendar_javanese
+│       │   ├── javanese_calendar.dart (2 KB)
+│       │   └── models
+│       │       ├── javanese_date.dart (<1 KB)
+│       │       └── pasaran.dart (<1 KB)
+│       ├── calendar_unified
+│       │   ├── models
+│       │   │   ├── calendar_resolve_options.dart (<1 KB)
+│       │   │   └── unified_calendar_date.dart (<1 KB)
+│       │   └── unified_calendar.dart (5 KB)
+│       ├── core
+│       │   ├── astronomy.dart (11 KB)
+│       │   └── solar_time.dart (4 KB)
+│       ├── models
+│       │   ├── calculation_method.dart (3 KB)
+│       │   ├── calculation_parameters.dart (3 KB)
+│       │   ├── civil_day_window.dart (<1 KB)
+│       │   ├── coordinates.dart (<1 KB)
+│       │   ├── high_latitude_rule.dart (<1 KB)
+│       │   ├── madhab.dart (<1 KB)
+│       │   ├── prayer.dart (<1 KB)
+│       │   └── shafaq.dart (<1 KB)
+│       ├── prayer
+│       │   ├── next_prayer_details.dart (<1 KB)
+│       │   ├── next_prayer_options.dart (1 KB)
+│       │   ├── prayer_event_result.dart (1 KB)
+│       │   └── prayer_times.dart (32 KB)
+│       ├── qibla
+│       │   └── qibla.dart (<1 KB)
+│       └── sunnah
+│           └── sunnah_times.dart (<1 KB)
+├── pubspec.yaml (<1 KB)
+├── scripts
+│   ├── analyze_astronomical_reference.dart (5 KB)
+│   ├── analyze_kemenag_parity.dart (12 KB)
+│   ├── analyze_lfnu_parity.dart (7 KB)
+│   ├── analyze_lfnu_roundup_comparison.py (6 KB)
+│   ├── collect_kemenag_dataset.py (10 KB)
+│   ├── fetch_kemenag_schedule.py (4 KB)
+│   ├── generate_f1_civil_transit_reference.py (3 KB)
+│   ├── generate_jpl_solar_reference.py (10 KB)
+│   ├── generate_noaa_solar_reference.py (6 KB)
+│   ├── import_lfnu_schedule_pdfs.py (8 KB)
+│   └── lookup_kemenag_by_coordinates.py (3 KB)
+└── test
+    ├── anchor_resolver_test.dart (7 KB)
+    ├── astronomical_reference_test.dart (3 KB)
+    ├── audit_f1_test.dart (18 KB)
+    ├── boundary_windows_test.dart (3 KB)
+    ├── calculation_method_preset_test.dart (2 KB)
+    ├── calendar_cache_key_test.dart (1 KB)
+    ├── data
+    │   └── reference
+    │       ├── astronomy
+    │       │   ├── current-engine-baseline.json (39 KB)
+    │       │   ├── current-engine-baseline.md (<1 KB)
+    │       │   ├── f1-civil-transits.json (28 KB)
+    │       │   ├── jpl-de421-2026.json (50 KB)
+    │       │   ├── jpl-de421-current-baseline.json (62 KB)
+    │       │   ├── jpl-de421-current-baseline.md (<1 KB)
+    │       │   ├── jpl-de421-pre-phase4.json (62 KB)
+    │       │   ├── jpl-de421-pre-phase4.md (<1 KB)
+    │       │   ├── jpl-de421-updated.json (65 KB)
+    │       │   ├── jpl-de421-updated.md (<1 KB)
+    │       │   └── noaa-2026.json (15 KB)
+    │       ├── kemenag
+    │       │   ├── 2026-baseline.json (3 KB)
+    │       │   ├── 2026-baseline.md (3 KB)
+    │       │   ├── 2026-engine-vs-kemenag.csv.gz (6 MB)
+    │       │   ├── 2026-engine-vs-kemenag.json (3 KB)
+    │       │   ├── 2026-engine-vs-kemenag.md (1 KB)
+    │       │   ├── 2026-phase3-comparison.md (<1 KB)
+    │       │   ├── 2026-phase3-updated.json (3 KB)
+    │       │   ├── 2026-phase4-comparison.md (<1 KB)
+    │       │   ├── 2026-phase4-updated.json (3 KB)
+    │       │   ├── 2026-phase5-comparison.json (3 KB)
+    │       │   ├── 2026-phase5-comparison.md (<1 KB)
+    │       │   ├── README.md (2 KB)
+    │       │   └── national-2026.jsonl.gz (2 MB)
+    │       └── lfnu
+    │           ├── README.md (3 KB)
+    │           ├── bangsri-2026-comparison.json (3 KB)
+    │           ├── bangsri-2026-comparison.md (1 KB)
+    │           ├── bangsri-2026-engine-comparison.csv (78 KB)
+    │           ├── bangsri-2026-mixed-rounding-comparison.csv (46 KB)
+    │           ├── bangsri-2026-mixed-rounding-comparison.json (3 KB)
+    │           ├── bangsri-2026-mixed-rounding-comparison.md (1 KB)
+    │           ├── bangsri-2026-round-up-comparison.csv (46 KB)
+    │           ├── bangsri-2026-round-up-comparison.json (3 KB)
+    │           ├── bangsri-2026-round-up-comparison.md (1 KB)
+    │           ├── bangsri-2026.csv (30 KB)
+    │           ├── bangsri-2026.json (174 KB)
+    │           └── source
+    │               ├── nu-online-jadwal-shalat-bangsri-agustus-2026.pdf (53 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-april-2026.pdf (52 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-desember-2026.pdf (54 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-februari-2026.pdf (52 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-januari-2026.pdf (53 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-juli-2026.pdf (52 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-juni-2026.pdf (53 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-maret-2026.pdf (53 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-mei-2026.pdf (52 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-november-2026.pdf (53 KB)
+    │               ├── nu-online-jadwal-shalat-bangsri-oktober-2026.pdf (53 KB)
+    │               └── nu-online-jadwal-shalat-bangsri-september-2026.pdf (54 KB)
+    ├── f1_civil_transit_reference_test.dart (2 KB)
+    ├── golden_parity_dataset_test.dart (2 KB)
+    ├── hijri_public_api_test.dart (2 KB)
+    ├── hijri_resolver_test.dart (1 KB)
+    ├── http_hijri_adjustment_client_test.dart (11 KB)
+    ├── islamic_utility_test.dart (3 KB)
+    ├── javanese_calendar_test.dart (2 KB)
+    ├── kemenag_official_hijri_provider_test.dart (18 KB)
+    ├── lfnu_prayer_times_test.dart (2 KB)
+    ├── lfnu_reference_dataset_test.dart (4 KB)
+    ├── local_hijri_provider_test.dart (1 KB)
+    ├── next_prayer_details_test.dart (7 KB)
+    ├── official_hijri_api_smoke_test.dart (4 KB)
+    ├── prayer_event_availability_test.dart (6 KB)
+    ├── prayer_parity_baseline_test.dart (4 KB)
+    ├── prayer_parity_matrix_test.dart (4 KB)
+    ├── precision_tolerance_test.dart (1 KB)
+    ├── timezone_consistency_test.dart (2 KB)
+    ├── umm_al_qura_provider_test.dart (1 KB)
+    └── unified_calendar_test.dart (3 KB)
+
+Total compressed archive size: 9 MB.
+Package validation found the following potential issue:
+* 11 checked-in files are modified in git.
+  
+  Usually you want to publish from a clean git state.
+  
+  Consider committing these files or reverting the changes.
+  
+  Modified files:
+  
+  doc\04-calculation-parameters.md
+  doc\05-timezone-and-datetime-contract.md
+  lib\islamic_utility.dart
+  lib\src\core\solar_time.dart
+  lib\src\models\calculation_parameters.dart
+  lib\src\prayer\next_prayer_details.dart
+  lib\src\prayer\next_prayer_options.dart
+  lib\src\prayer\prayer_event_result.dart
+  lib\src\prayer\prayer_times.dart
+  test\lfnu_prayer_times_test.dart
+  ...
+  
+  Run `git status` for more information.
+  
+The server may enforce additional checks.
+
+Package has 1 warning.

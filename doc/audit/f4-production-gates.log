@@ -1,0 +1,16 @@
+Fixture: test/data/reference/astronomy/f3-jpl-holdout.json
+transit: PASS (P95=1.745962s, max=1.754388s; proposal_table_met=true)
+sunrise: PASS (P95=2.024289s, max=2.041954s; proposal_table_met=true)
+sunset: PASS (P95=2.163522s, max=2.369451s; proposal_table_met=true)
+asr_shafii: PASS (P95=1.871891s, max=1.883033s; proposal_table_met=true)
+fajr_18: PASS (P95=2.061206s, max=2.079378s; proposal_table_met=true)
+isha_17: PASS (P95=2.190128s, max=2.49313s; proposal_table_met=true)
+dhuha_4_5: PASS (P95=2.172182s, max=2.182829s; proposal_table_met=true)
+Fixture: test/data/reference/astronomy/f4-topocentric-holdout.json
+transit: PASS (P95=1.505757s, max=1.509666s; proposal_table_met=true)
+sunrise: PASS (P95=1.46631s, max=1.588804s; proposal_table_met=true)
+sunset: PASS (P95=1.626682s, max=1.7308s; proposal_table_met=true)
+asr_shafii: PASS (P95=1.518137s, max=1.601248s; proposal_table_met=true)
+fajr_18: PASS (P95=1.586243s, max=1.796399s; proposal_table_met=true)
+isha_17: PASS (P95=1.522871s, max=1.599741s; proposal_table_met=true)
+dhuha_4_5: PASS (P95=1.54271s, max=1.683279s; proposal_table_met=true)

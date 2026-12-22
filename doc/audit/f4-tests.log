@@ -1,0 +1,176 @@
+00:00 +0: loading test\anchor_resolver_test.dart
+00:00 +0: test\anchor_resolver_test.dart: AnchorResolver resolves anchor day as day 1
+00:00 +1: test\anchor_resolver_test.dart: AnchorResolver does not resolve a date before the anchor
+00:00 +2: test\anchor_resolver_test.dart: AnchorResolver ignores a future anchor and selects the latest valid anchor
+00:00 +3: test\anchor_resolver_test.dart: AnchorResolver uses anchor boundaries to support a 29-day month
+00:00 +4: test\anchor_resolver_test.dart: AnchorResolver continues several future months from the last anchor
+00:00 +5: test\anchor_resolver_test.dart: AnchorResolver marks a missing intermediate anchor validated by a later anchor
+00:00 +6: test\anchor_resolver_test.dart: AnchorResolver reconciles a late +1 anchor without duplicating day one
+00:00 +7: test\anchor_resolver_test.dart: AnchorResolver reconciles an early -1 anchor without skipping a day
+00:00 +8: test\audit_f1_test.dart: AUD-001 solar transits do not jump or repeat near Date Line
+00:00 +9: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +10: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +11: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +12: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +13: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +14: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +15: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +16: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +17: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +18: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +19: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +20: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +21: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +22: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +23: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +24: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +25: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +26: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +27: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +28: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +29: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +30: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +31: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +32: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +33: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +34: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +35: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +36: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +37: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +38: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +39: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +40: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +41: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +42: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +43: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +44: test\audit_f2_test.dart: AUD-004 polar estimates expose reason and strict policy suppresses them
+00:00 +45: test\audit_f2_test.dart: AUD-004 polar estimates expose reason and strict policy suppresses them
+00:00 +46: test\audit_f2_test.dart: AUD-004 polar estimates expose reason and strict policy suppresses them
+00:00 +47: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +48: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +49: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +50: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +51: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +52: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +53: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +54: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +54: test\f3_elevation_reference_test.dart: AUD-010 elevation cases match independent solar crossings at the same horizon threshold
+AUD-010 elevation diagnostic: 24 records, maximum absolute error 1.700s
+00:00 +55: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+AUD-001: 72 transits; maximum absolute delta 1768ms
+00:00 +56: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +56: test\f4_grazing_experiment_test.dart: AUD-005 grazing disagreement remains explicit as an unresolved diagnostic
+AUD-005 grazing availability disagreements: 3 [2026-12-21/-65.73/sunset, 2026-06-21/65.73/sunrise, 2026-06-21/65.73/sunset]
+00:00 +57: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +58: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +59: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +60: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +61: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +62: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +63: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +64: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +65: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +66: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +67: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +68: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +69: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +70: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +71: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +72: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +73: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +74: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +75: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +76: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +77: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +78: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +79: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +80: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +81: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +82: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +83: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +84: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +85: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +86: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +87: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +88: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +89: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +90: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +91: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +92: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +93: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +94: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +95: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +96: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +97: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +98: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +99: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +100: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:00 +101: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +102: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +103: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +103: test\official_hijri_api_smoke_test.dart: official Hijri API smoke test for 2026-06-01..2026-07-31
+  Set IUK_API_KEY to run the live API smoke test.
+00:01 +103 ~1: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +103 ~1: test\official_hijri_api_smoke_test.dart: official Hijri API continuity test for 2026-02-01..2026-09-07
+  Set IUK_API_KEY to run the live API smoke test.
+00:01 +103 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +104 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +105 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +106 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +107 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +108 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +109 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +110 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +111 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +112 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +113 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +114 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +115 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +116 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +117 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +118 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +119 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +120 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +121 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +122 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +123 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +124 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +125 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +126 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +127 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +128 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +129 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +130 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +131 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +132 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +133 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +134 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +135 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +136 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +137 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +138 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +139 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +140 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +141 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +142 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +143 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+00:01 +144 ~2: test\f3_jepara_benchmark_test.dart: AUD-009 Jepara benchmark reports all dates and event values
+# NU Online Jepara baseline B00
+
+- Dataset SHA-256: `43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14`
+- Engine source SHA-256: `ce0030dd844ab10ac8fd4cac541a44ea8b9dd83fed883aefbbd998dcd109a1fb`
+- 457 days; eight source events per day; UTC+07:00; method LFNU, dynamic horizon.
+- Source date is assumed to be the local occurrence date; rollover and source rounding are not independently specified.
+- Source values are published computed schedules, not independent astronomical observations.
+- Holdout: January–April and September 2027, defined before experiments. Results below are baseline only; no tuning was performed.
+
+| Scenario | Samples | Unavailable | Date mismatch | Exact | MAE (min) | P95 (min) | Max (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B00_nearest | 3656 | 0 | 0 | 2114 | 0.422 | 1.000 | 1.000 |
+| diagnostic_mixed | 3656 | 0 | 0 | 3554 | 0.028 | 0.000 | 1.000 |
+| diagnostic_up | 3656 | 0 | 0 | 3322 | 0.091 | 1.000 | 1.000 |
+
+00:01 +145 ~2: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:01 +146 ~2: test\prayer_parity_matrix_test.dart: Prayer engine method × location × season matrix minute precision stays within 30 seconds across the full matrix
+00:01 +147 ~2: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient aborts a timed-out request before retrying
+00:02 +148 ~2: All tests passed!

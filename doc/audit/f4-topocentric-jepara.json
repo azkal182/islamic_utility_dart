@@ -1,0 +1,27 @@
+{
+  "fixture_sha256": "43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14",
+  "assumptions": "Diagnostic only: observer topocentric candidate applied to six solar events and dependent Imsak; Dhuhr unchanged; method and solver integration not complete.",
+  "rounding": "nearest minute, as F3 B00; not an inferred NU publication policy",
+  "counts": {
+    "baseline": {
+      "samples": 3656,
+      "mismatches": 1542,
+      "date_mismatches": 0
+    },
+    "topocentric_candidate": {
+      "samples": 3656,
+      "mismatches": 1547,
+      "date_mismatches": 0
+    }
+  },
+  "changed_display_by_event": {
+    "imsak": 4,
+    "fajr": 4,
+    "sunrise": 7,
+    "duha": 6,
+    "dhuhr": 0,
+    "asr": 4,
+    "maghrib": 3,
+    "isha": 5
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "role": "elevation diagnostic, not an independent horizon model validation",
+  "source": "Skyfield topocentric apparent altitude and NASA JPL DE421",
+  "skyfield_version": "1.55",
+  "tzdata_version": "2025.3",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generator_sha256": "f03474a31c2f742ca64371010542c64b9e7750670cbf1148b645b49de81172ad",
+  "assumptions": "Engine horizon altitude used as the oracle target; validates solar solving with matched definitions, not the horizon formula or actual weather.",
+  "records": [
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 0,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -0.8333333333333334,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:54:23.535926Z",
+        "sunset": "2025-02-15T11:51:16.061248Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 0,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -0.8333333333333334,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:34:17.346165Z",
+        "sunset": "2027-08-15T11:52:16.421704Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 64,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.068,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:53:25.553527Z",
+        "sunset": "2025-02-15T11:52:14.015288Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 64,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.068,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:33:18.940064Z",
+        "sunset": "2027-08-15T11:53:14.774955Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 500,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.4892466067332717,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:51:41.482627Z",
+        "sunset": "2025-02-15T11:53:58.034944Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 500,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.4892466067332717,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:31:34.079676Z",
+        "sunset": "2027-08-15T11:54:59.539697Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 1000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.760934780316058,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:50:34.369162Z",
+        "sunset": "2025-02-15T11:55:05.115125Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 1000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.760934780316058,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:30:26.437278Z",
+        "sunset": "2027-08-15T11:56:07.119873Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 2000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -2.14515988013321,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:48:59.467355Z",
+        "sunset": "2025-02-15T11:56:39.969546Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 2000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -2.14515988013321,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:28:50.760939Z",
+        "sunset": "2027-08-15T11:57:42.707494Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 3000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-02-15",
+      "horizon_degrees": -2.4399861686818207,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T17:00:00.000000Z",
+        "start": "2025-02-14T17:00:00.000000Z",
+        "end": "2025-02-15T17:00:00.000000Z",
+        "next_end": "2025-02-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T05:52:47.813221Z",
+        "sunrise": "2025-02-14T23:47:46.655210Z",
+        "sunset": "2025-02-15T11:57:52.745080Z"
+      }
+    },
+    {
+      "location": "Banda Aceh",
+      "latitude": 5.55,
+      "longitude": 95.32,
+      "elevation_m": 3000,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2027-08-15",
+      "horizon_degrees": -2.4399861686818207,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T17:00:00.000000Z",
+        "start": "2027-08-14T17:00:00.000000Z",
+        "end": "2027-08-15T17:00:00.000000Z",
+        "next_end": "2027-08-16T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T05:43:18.974464Z",
+        "sunrise": "2027-08-14T23:27:37.333358Z",
+        "sunset": "2027-08-15T11:58:56.066419Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 0,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -0.8333333333333334,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:08:20.858884Z",
+        "sunset": "2025-02-15T10:24:22.963617Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 0,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -0.8333333333333334,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:08:45.228565Z",
+        "sunset": "2027-08-15T10:05:09.622850Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 64,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.068,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:07:22.858959Z",
+        "sunset": "2025-02-15T10:25:20.911735Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 64,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.068,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:07:46.916678Z",
+        "sunset": "2027-08-15T10:06:07.903827Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 500,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.4892466067332717,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:05:38.730744Z",
+        "sunset": "2025-02-15T10:27:04.946198Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 500,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.4892466067332717,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:06:02.254896Z",
+        "sunset": "2027-08-15T10:07:52.509745Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 1000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -1.760934780316058,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:04:31.562689Z",
+        "sunset": "2025-02-15T10:28:12.053270Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 1000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -1.760934780316058,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:04:54.760699Z",
+        "sunset": "2027-08-15T10:08:59.967649Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 2000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -2.14515988013321,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:02:56.560066Z",
+        "sunset": "2025-02-15T10:29:46.968950Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 2000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -2.14515988013321,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:03:19.320899Z",
+        "sunset": "2027-08-15T10:10:35.355770Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 3000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-02-15",
+      "horizon_degrees": -2.4399861686818207,
+      "civil_window_utc": {
+        "previous_start": "2025-02-13T16:00:00.000000Z",
+        "start": "2025-02-14T16:00:00.000000Z",
+        "end": "2025-02-15T16:00:00.000000Z",
+        "next_end": "2025-02-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2025-02-15T04:16:24.021419Z",
+        "sunrise": "2025-02-14T22:01:43.651784Z",
+        "sunset": "2025-02-15T10:30:59.809955Z"
+      }
+    },
+    {
+      "location": "Makassar",
+      "latitude": -5.14,
+      "longitude": 119.42,
+      "elevation_m": 3000,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2027-08-15",
+      "horizon_degrees": -2.4399861686818207,
+      "civil_window_utc": {
+        "previous_start": "2027-08-13T16:00:00.000000Z",
+        "start": "2027-08-14T16:00:00.000000Z",
+        "end": "2027-08-15T16:00:00.000000Z",
+        "next_end": "2027-08-16T16:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2027-08-15T04:06:55.759765Z",
+        "sunrise": "2027-08-14T22:02:06.096260Z",
+        "sunset": "2027-08-15T10:11:48.540471Z"
+      }
+    }
+  ]
+}

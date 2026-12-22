@@ -35,7 +35,10 @@ void main() {
       final transitOnly = PrayerTimes(
         date: date,
         coordinates: elevated,
-        calculationParameters: CalculationMethod.other.parameters,
+        calculationParameters: CalculationMethod.other.parameters.copyWith(
+          fajrAngle: 18,
+          ishaAngle: 17,
+        ),
         precision: true,
       );
       expect(

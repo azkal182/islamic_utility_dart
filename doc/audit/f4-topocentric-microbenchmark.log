@@ -1,0 +1,12 @@
+trial=1 baseline_1000_ms=4.164 candidate_1000_ms=13.9
+trial=2 baseline_1000_ms=3.536 candidate_1000_ms=12.224
+trial=3 baseline_1000_ms=3.358 candidate_1000_ms=13.483
+trial=4 baseline_1000_ms=3.702 candidate_1000_ms=12.519
+trial=5 baseline_1000_ms=3.419 candidate_1000_ms=12.427
+checksum=-23476.366107612448; microbenchmark is one crossing, not a full schedule
+year_trial=1 baseline_365_ms=89.664 candidate_additive_365_ms=148.963
+year_trial=2 baseline_365_ms=42.21 candidate_additive_365_ms=72.404
+year_trial=3 baseline_365_ms=41.387 candidate_additive_365_ms=71.685
+year_trial=4 baseline_365_ms=42.87 candidate_additive_365_ms=70.042
+year_trial=5 baseline_365_ms=42.526 candidate_additive_365_ms=70.197
+Additive simulation performs baseline plus candidate and is an upper-bound proxy, not integrated candidate performance.

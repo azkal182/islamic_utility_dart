@@ -1,0 +1,6 @@
+{
+  "description": "Same-model one-minute scan of half-day intervals whose endpoint signs do not bracket a root; candidates are not independently verified.",
+  "checked_half_days": 43712,
+  "missed_bracket_candidates": 0,
+  "candidates": []
+}

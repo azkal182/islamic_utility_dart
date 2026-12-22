@@ -1,0 +1,732 @@
+{
+  "source": "NASA/JPL DE421 planetary ephemeris, evaluated with Skyfield",
+  "source_url": "https://ssd.jpl.nasa.gov/planets/eph_export.html",
+  "skyfield_source": "https://rhodesmill.org/skyfield/",
+  "skyfield_version": "1.55",
+  "generated_at_utc": "2026-12-21T23:14:04Z",
+  "method": "Topocentric apparent solar altitude from Skyfield/JPL DE421; crossings refined by bisection; upper meridian transit from Skyfield almanac.",
+  "coordinate_source": "Approximate representative city coordinates; not surveyed observer locations.",
+  "assumptions": {
+    "sunrise_sunset_center_altitude_degrees": -0.833,
+    "fajr_solar_center_altitude_degrees": -18,
+    "isha_solar_center_altitude_degrees": -17,
+    "asr_shadow_factor": 1,
+    "elevation_meters": 0,
+    "atmospheric_refraction": "Standard combined sunrise/sunset threshold only; zero-pressure topocentric apparent altitude otherwise.",
+    "rounding": "UTC oracle timestamps preserved to microsecond representation; no event-minute rounding.",
+    "dhuha_solar_center_altitude_degrees": 4.5
+  },
+  "calculation_profiles": [
+    {
+      "id": "mwl_18_17_shafii",
+      "label": "Muslim World League",
+      "fajr_angle_degrees": 18.0,
+      "isha_angle_degrees": 17.0,
+      "asr_shadow_factor": 1.0
+    }
+  ],
+  "records": [
+    {
+      "location": "Medan",
+      "latitude": 3.595,
+      "longitude": 98.672,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T08:37:08.903666Z",
+          "fajr": "2024-04-14T22:09:28.533027Z",
+          "isha": "2024-04-15T12:37:07.399721Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T05:25:17.494794Z",
+        "sunrise": "2024-04-14T23:19:28.260921Z",
+        "sunset": "2024-04-15T11:31:09.632494Z",
+        "asr_shafii": "2024-04-15T08:37:08.903666Z",
+        "fajr_18": "2024-04-14T22:09:28.533027Z",
+        "isha_17": "2024-04-15T12:37:07.399721Z",
+        "dhuha_4_5": "2024-04-14T23:41:09.289262Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T17:00:00Z",
+        "start": "2024-04-14T17:00:00Z",
+        "end": "2024-04-15T17:00:00Z",
+        "next_end": "2024-04-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Medan",
+      "latitude": 3.595,
+      "longitude": 98.672,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T08:27:54.545221Z",
+          "fajr": "2025-10-14T22:00:27.311269Z",
+          "isha": "2025-10-15T12:17:40.162314Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T05:11:05.611988Z",
+        "sunrise": "2025-10-14T23:09:56.370353Z",
+        "sunset": "2025-10-15T11:12:12.087328Z",
+        "asr_shafii": "2025-10-15T08:27:54.545221Z",
+        "fajr_18": "2025-10-14T22:00:27.311269Z",
+        "isha_17": "2025-10-15T12:17:40.162314Z",
+        "dhuha_4_5": "2025-10-14T23:31:33.497678Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T17:00:00Z",
+        "start": "2025-10-14T17:00:00Z",
+        "end": "2025-10-15T17:00:00Z",
+        "next_end": "2025-10-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Medan",
+      "latitude": 3.595,
+      "longitude": 98.672,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T08:53:52.838912Z",
+          "fajr": "2028-02-28T22:27:03.531934Z",
+          "isha": "2028-02-29T12:44:26.419357Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T05:37:45.514635Z",
+        "sunrise": "2028-02-28T23:36:25.854213Z",
+        "sunset": "2028-02-29T11:39:07.930049Z",
+        "asr_shafii": "2028-02-29T08:53:52.838912Z",
+        "fajr_18": "2028-02-28T22:27:03.531934Z",
+        "isha_17": "2028-02-29T12:44:26.419357Z",
+        "dhuha_4_5": "2028-02-28T23:58:00.608622Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T17:00:00Z",
+        "start": "2028-02-28T17:00:00Z",
+        "end": "2028-02-29T17:00:00Z",
+        "next_end": "2028-03-01T17:00:00Z"
+      }
+    },
+    {
+      "location": "Medan",
+      "latitude": 3.595,
+      "longitude": 98.672,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T08:56:42.547630Z",
+          "fajr": "2029-07-14T22:07:28.913706Z",
+          "isha": "2029-07-15T12:50:40.720405Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T05:31:18.848054Z",
+        "sunrise": "2029-07-14T23:22:01.937885Z",
+        "sunset": "2029-07-15T11:40:34.130520Z",
+        "asr_shafii": "2029-07-15T08:56:42.547630Z",
+        "fajr_18": "2029-07-14T22:07:28.913706Z",
+        "isha_17": "2029-07-15T12:50:40.720405Z",
+        "dhuha_4_5": "2029-07-14T23:44:59.945014Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T17:00:00Z",
+        "start": "2029-07-14T17:00:00Z",
+        "end": "2029-07-15T17:00:00Z",
+        "next_end": "2029-07-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Semarang",
+      "latitude": -6.966,
+      "longitude": 110.416,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T07:57:54.379548Z",
+          "fajr": "2024-04-14T21:29:49.528292Z",
+          "isha": "2024-04-15T11:42:41.157574Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T04:38:19.402415Z",
+        "sunrise": "2024-04-14T22:39:50.778536Z",
+        "sunset": "2024-04-15T10:36:42.754670Z",
+        "asr_shafii": "2024-04-15T07:57:54.379548Z",
+        "fajr_18": "2024-04-14T21:29:49.528292Z",
+        "isha_17": "2024-04-15T11:42:41.157574Z",
+        "dhuha_4_5": "2024-04-14T23:01:40.722619Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T17:00:00Z",
+        "start": "2024-04-14T17:00:00Z",
+        "end": "2024-04-15T17:00:00Z",
+        "next_end": "2024-04-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Semarang",
+      "latitude": -6.966,
+      "longitude": 110.416,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T07:29:00.064521Z",
+          "fajr": "2025-10-14T21:06:24.073541Z",
+          "isha": "2025-10-15T11:37:54.061787Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T04:24:07.486376Z",
+        "sunrise": "2025-10-14T22:16:36.586691Z",
+        "sunset": "2025-10-15T10:31:44.141445Z",
+        "asr_shafii": "2025-10-15T07:29:00.064521Z",
+        "fajr_18": "2025-10-14T21:06:24.073541Z",
+        "isha_17": "2025-10-15T11:37:54.061787Z",
+        "dhuha_4_5": "2025-10-14T22:38:19.482458Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T17:00:00Z",
+        "start": "2025-10-14T17:00:00Z",
+        "end": "2025-10-15T17:00:00Z",
+        "next_end": "2025-10-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Semarang",
+      "latitude": -6.966,
+      "longitude": 110.416,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T07:53:55.062667Z",
+          "fajr": "2028-02-28T21:33:29.146356Z",
+          "isha": "2028-02-29T12:03:49.904505Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T04:50:47.321674Z",
+        "sunrise": "2028-02-28T22:43:35.224323Z",
+        "sunset": "2028-02-29T10:57:53.469918Z",
+        "asr_shafii": "2028-02-29T07:53:55.062667Z",
+        "fajr_18": "2028-02-28T21:33:29.146356Z",
+        "isha_17": "2028-02-29T12:03:49.904505Z",
+        "dhuha_4_5": "2028-02-28T23:05:16.408691Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T17:00:00Z",
+        "start": "2028-02-28T17:00:00Z",
+        "end": "2028-02-29T17:00:00Z",
+        "next_end": "2028-03-01T17:00:00Z"
+      }
+    },
+    {
+      "location": "Semarang",
+      "latitude": -6.966,
+      "longitude": 110.416,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T08:06:02.656532Z",
+          "fajr": "2029-07-14T21:37:43.691052Z",
+          "isha": "2029-07-15T11:46:38.745872Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T04:44:20.090541Z",
+        "sunrise": "2029-07-14T22:51:45.062802Z",
+        "sunset": "2029-07-15T10:36:57.569167Z",
+        "asr_shafii": "2029-07-15T08:06:02.656532Z",
+        "fajr_18": "2029-07-14T21:37:43.691052Z",
+        "isha_17": "2029-07-15T11:46:38.745872Z",
+        "dhuha_4_5": "2029-07-14T23:14:55.219214Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T17:00:00Z",
+        "start": "2029-07-14T17:00:00Z",
+        "end": "2029-07-15T17:00:00Z",
+        "next_end": "2029-07-16T17:00:00Z"
+      }
+    },
+    {
+      "location": "Denpasar",
+      "latitude": -8.65,
+      "longitude": 115.216,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T07:39:16.320033Z",
+          "fajr": "2024-04-14T21:11:33.865680Z",
+          "isha": "2024-04-15T11:22:30.919684Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T04:19:07.593495Z",
+        "sunrise": "2024-04-14T22:21:49.450722Z",
+        "sunset": "2024-04-15T10:16:19.172519Z",
+        "asr_shafii": "2024-04-15T07:39:16.320033Z",
+        "fajr_18": "2024-04-14T21:11:33.865680Z",
+        "isha_17": "2024-04-15T11:22:30.919684Z",
+        "dhuha_4_5": "2024-04-14T22:43:45.110466Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T16:00:00Z",
+        "start": "2024-04-14T16:00:00Z",
+        "end": "2024-04-15T16:00:00Z",
+        "next_end": "2024-04-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Denpasar",
+      "latitude": -8.65,
+      "longitude": 115.216,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T07:07:11.611199Z",
+          "fajr": "2025-10-14T20:45:48.766857Z",
+          "isha": "2025-10-15T11:20:06.017604Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T04:04:55.664098Z",
+        "sunrise": "2025-10-14T21:56:22.551772Z",
+        "sunset": "2025-10-15T10:13:35.941646Z",
+        "asr_shafii": "2025-10-15T07:07:11.611199Z",
+        "fajr_18": "2025-10-14T20:45:48.766857Z",
+        "isha_17": "2025-10-15T11:20:06.017604Z",
+        "dhuha_4_5": "2025-10-14T22:18:10.585365Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T16:00:00Z",
+        "start": "2025-10-14T16:00:00Z",
+        "end": "2025-10-15T16:00:00Z",
+        "next_end": "2025-10-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Denpasar",
+      "latitude": -8.65,
+      "longitude": 115.216,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T07:35:14.340130Z",
+          "fajr": "2028-02-28T21:12:58.012042Z",
+          "isha": "2028-02-29T11:45:54.023403Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T04:31:35.471554Z",
+        "sunrise": "2028-02-28T22:23:25.431043Z",
+        "sunset": "2028-02-29T10:39:38.126594Z",
+        "asr_shafii": "2028-02-29T07:35:14.340130Z",
+        "fajr_18": "2028-02-28T21:12:58.012042Z",
+        "isha_17": "2028-02-29T11:45:54.023403Z",
+        "dhuha_4_5": "2028-02-28T22:45:11.861270Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T16:00:00Z",
+        "start": "2028-02-28T16:00:00Z",
+        "end": "2028-02-29T16:00:00Z",
+        "next_end": "2028-03-01T16:00:00Z"
+      }
+    },
+    {
+      "location": "Denpasar",
+      "latitude": -8.65,
+      "longitude": 115.216,
+      "civil_timezone": "Asia/Makassar",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T07:45:41.559279Z",
+          "fajr": "2029-07-14T21:21:01.490491Z",
+          "isha": "2029-07-15T11:24:57.324389Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T04:25:08.009645Z",
+        "sunrise": "2029-07-14T22:35:14.633397Z",
+        "sunset": "2029-07-15T10:15:04.460689Z",
+        "asr_shafii": "2029-07-15T07:45:41.559279Z",
+        "fajr_18": "2029-07-14T21:21:01.490491Z",
+        "isha_17": "2029-07-15T11:24:57.324389Z",
+        "dhuha_4_5": "2029-07-14T22:58:31.903878Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T16:00:00Z",
+        "start": "2029-07-14T16:00:00Z",
+        "end": "2029-07-15T16:00:00Z",
+        "next_end": "2029-07-16T16:00:00Z"
+      }
+    },
+    {
+      "location": "Merauke",
+      "latitude": -8.493,
+      "longitude": 140.401,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T05:58:29.662585Z",
+          "fajr": "2024-04-14T19:30:44.764063Z",
+          "isha": "2024-04-15T09:41:53.459297Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T02:38:24.197950Z",
+        "sunrise": "2024-04-14T20:40:58.552818Z",
+        "sunset": "2024-04-15T08:35:43.396671Z",
+        "asr_shafii": "2024-04-15T05:58:29.662585Z",
+        "fajr_18": "2024-04-14T19:30:44.764063Z",
+        "isha_17": "2024-04-15T09:41:53.459297Z",
+        "dhuha_4_5": "2024-04-14T21:02:53.520767Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T15:00:00Z",
+        "start": "2024-04-14T15:00:00Z",
+        "end": "2024-04-15T15:00:00Z",
+        "next_end": "2024-04-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Merauke",
+      "latitude": -8.493,
+      "longitude": 140.401,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T05:26:27.190362Z",
+          "fajr": "2025-10-14T19:05:14.640491Z",
+          "isha": "2025-10-15T09:39:13.214501Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T02:24:12.198628Z",
+        "sunrise": "2025-10-14T20:15:45.903027Z",
+        "sunset": "2025-10-15T08:32:45.528038Z",
+        "asr_shafii": "2025-10-15T05:26:27.190362Z",
+        "fajr_18": "2025-10-14T19:05:14.640491Z",
+        "isha_17": "2025-10-15T09:39:13.214501Z",
+        "dhuha_4_5": "2025-10-14T20:37:33.317470Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T15:00:00Z",
+        "start": "2025-10-14T15:00:00Z",
+        "end": "2025-10-15T15:00:00Z",
+        "next_end": "2025-10-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Merauke",
+      "latitude": -8.493,
+      "longitude": 140.401,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T05:54:07.614541Z",
+          "fajr": "2028-02-28T19:32:20.637710Z",
+          "isha": "2028-02-29T10:05:04.458592Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T02:50:51.856699Z",
+        "sunrise": "2028-02-28T20:42:46.241473Z",
+        "sunset": "2028-02-29T08:58:50.222039Z",
+        "asr_shafii": "2028-02-29T05:54:07.614541Z",
+        "fajr_18": "2028-02-28T19:32:20.637710Z",
+        "isha_17": "2028-02-29T10:05:04.458592Z",
+        "dhuha_4_5": "2028-02-28T21:04:32.216713Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T15:00:00Z",
+        "start": "2028-02-28T15:00:00Z",
+        "end": "2028-02-29T15:00:00Z",
+        "next_end": "2028-03-01T15:00:00Z"
+      }
+    },
+    {
+      "location": "Merauke",
+      "latitude": -8.493,
+      "longitude": 140.401,
+      "civil_timezone": "Asia/Jayapura",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T06:05:03.366791Z",
+          "fajr": "2029-07-14T19:40:02.934348Z",
+          "isha": "2029-07-15T09:44:26.167492Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T02:44:23.184053Z",
+        "sunrise": "2029-07-14T20:54:15.122936Z",
+        "sunset": "2029-07-15T08:34:34.253869Z",
+        "asr_shafii": "2029-07-15T06:05:03.366791Z",
+        "fajr_18": "2029-07-14T19:40:02.934348Z",
+        "isha_17": "2029-07-15T09:44:26.167492Z",
+        "dhuha_4_5": "2029-07-14T21:17:31.780868Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T15:00:00Z",
+        "start": "2029-07-14T15:00:00Z",
+        "end": "2029-07-15T15:00:00Z",
+        "next_end": "2029-07-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Cape Town",
+      "latitude": -33.925,
+      "longitude": 18.424,
+      "civil_timezone": "Africa/Johannesburg",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T13:56:24.778126Z",
+          "fajr": "2024-04-15T03:45:56.080941Z",
+          "isha": "2024-04-15T17:41:10.225640Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T10:46:13.825511Z",
+        "sunrise": "2024-04-15T05:09:17.026048Z",
+        "sunset": "2024-04-15T16:22:42.914699Z",
+        "asr_shafii": "2024-04-15T13:56:24.778126Z",
+        "fajr_18": "2024-04-15T03:45:56.080941Z",
+        "isha_17": "2024-04-15T17:41:10.225640Z",
+        "dhuha_4_5": "2024-04-15T05:35:43.170917Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T22:00:00Z",
+        "start": "2024-04-14T22:00:00Z",
+        "end": "2024-04-15T22:00:00Z",
+        "next_end": "2024-04-16T22:00:00Z"
+      }
+    },
+    {
+      "location": "Cape Town",
+      "latitude": -33.925,
+      "longitude": 18.424,
+      "civil_timezone": "Africa/Johannesburg",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T14:09:38.759610Z",
+          "fajr": "2025-10-15T02:37:54.441781Z",
+          "isha": "2025-10-15T18:21:42.853970Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T10:32:02.175694Z",
+        "sunrise": "2025-10-15T04:04:41.393181Z",
+        "sunset": "2025-10-15T16:59:56.146395Z",
+        "asr_shafii": "2025-10-15T14:09:38.759610Z",
+        "fajr_18": "2025-10-15T02:37:54.441781Z",
+        "isha_17": "2025-10-15T18:21:42.853970Z",
+        "dhuha_4_5": "2025-10-15T04:30:42.634470Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T22:00:00Z",
+        "start": "2025-10-14T22:00:00Z",
+        "end": "2025-10-15T22:00:00Z",
+        "next_end": "2025-10-16T22:00:00Z"
+      }
+    },
+    {
+      "location": "Cape Town",
+      "latitude": -33.925,
+      "longitude": 18.424,
+      "civil_timezone": "Africa/Johannesburg",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T14:34:59.651732Z",
+          "fajr": "2028-02-29T03:07:09.929984Z",
+          "isha": "2028-02-29T18:44:13.291252Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T10:58:42.506825Z",
+        "sunrise": "2028-02-29T04:33:37.265274Z",
+        "sunset": "2028-02-29T17:23:14.013872Z",
+        "asr_shafii": "2028-02-29T14:34:59.651732Z",
+        "fajr_18": "2028-02-29T03:07:09.929984Z",
+        "isha_17": "2028-02-29T18:44:13.291252Z",
+        "dhuha_4_5": "2028-02-29T04:59:36.640115Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T22:00:00Z",
+        "start": "2028-02-28T22:00:00Z",
+        "end": "2028-02-29T22:00:00Z",
+        "next_end": "2028-03-01T22:00:00Z"
+      }
+    },
+    {
+      "location": "Cape Town",
+      "latitude": -33.925,
+      "longitude": 18.424,
+      "civil_timezone": "Africa/Johannesburg",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T13:36:45.731628Z",
+          "fajr": "2029-07-15T04:21:08.806436Z",
+          "isha": "2029-07-15T17:18:44.879049Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T10:52:19.698159Z",
+        "sunrise": "2029-07-15T05:49:12.437231Z",
+        "sunset": "2029-07-15T15:55:39.797108Z",
+        "asr_shafii": "2029-07-15T13:36:45.731628Z",
+        "fajr_18": "2029-07-15T04:21:08.806436Z",
+        "isha_17": "2029-07-15T17:18:44.879049Z",
+        "dhuha_4_5": "2029-07-15T06:18:12.852777Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T22:00:00Z",
+        "start": "2029-07-14T22:00:00Z",
+        "end": "2029-07-15T22:00:00Z",
+        "next_end": "2029-07-16T22:00:00Z"
+      }
+    },
+    {
+      "location": "Tokyo",
+      "latitude": 35.676,
+      "longitude": 139.65,
+      "civil_timezone": "Asia/Tokyo",
+      "date": "2024-04-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2024-04-15T06:21:35.220761Z",
+          "fajr": "2024-04-14T18:38:52.688911Z",
+          "isha": "2024-04-15T10:39:18.722792Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2024-04-15T02:41:24.404134Z",
+        "sunrise": "2024-04-14T20:08:45.682549Z",
+        "sunset": "2024-04-15T09:14:38.164481Z",
+        "asr_shafii": "2024-04-15T06:21:35.220761Z",
+        "fajr_18": "2024-04-14T18:38:52.688911Z",
+        "isha_17": "2024-04-15T10:39:18.722792Z",
+        "dhuha_4_5": "2024-04-14T20:35:28.481518Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2024-04-13T15:00:00Z",
+        "start": "2024-04-14T15:00:00Z",
+        "end": "2024-04-15T15:00:00Z",
+        "next_end": "2024-04-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Tokyo",
+      "latitude": 35.676,
+      "longitude": 139.65,
+      "civil_timezone": "Asia/Tokyo",
+      "date": "2025-10-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2025-10-15T05:38:26.602765Z",
+          "fajr": "2025-10-14T19:22:45.614732Z",
+          "isha": "2025-10-15T09:26:07.084385Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2025-10-15T02:27:12.406945Z",
+        "sunrise": "2025-10-14T20:47:40.974798Z",
+        "sunset": "2025-10-15T08:06:13.133545Z",
+        "asr_shafii": "2025-10-15T05:38:26.602765Z",
+        "fajr_18": "2025-10-14T19:22:45.614732Z",
+        "isha_17": "2025-10-15T09:26:07.084385Z",
+        "dhuha_4_5": "2025-10-14T21:14:32.061993Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2025-10-13T15:00:00Z",
+        "start": "2025-10-14T15:00:00Z",
+        "end": "2025-10-15T15:00:00Z",
+        "next_end": "2025-10-16T15:00:00Z"
+      }
+    },
+    {
+      "location": "Tokyo",
+      "latitude": 35.676,
+      "longitude": 139.65,
+      "civil_timezone": "Asia/Tokyo",
+      "date": "2028-02-29",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2028-02-29T06:07:05.279790Z",
+          "fajr": "2028-02-28T19:47:52.256771Z",
+          "isha": "2028-02-29T09:55:33.876305Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2028-02-29T02:53:52.069642Z",
+        "sunrise": "2028-02-28T21:12:36.486278Z",
+        "sunset": "2028-02-29T08:35:39.141328Z",
+        "asr_shafii": "2028-02-29T06:07:05.279790Z",
+        "fajr_18": "2028-02-28T19:47:52.256771Z",
+        "isha_17": "2028-02-29T09:55:33.876305Z",
+        "dhuha_4_5": "2028-02-28T21:39:20.897009Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2028-02-27T15:00:00Z",
+        "start": "2028-02-28T15:00:00Z",
+        "end": "2028-02-29T15:00:00Z",
+        "next_end": "2028-03-01T15:00:00Z"
+      }
+    },
+    {
+      "location": "Tokyo",
+      "latitude": 35.676,
+      "longitude": 139.65,
+      "civil_timezone": "Asia/Tokyo",
+      "date": "2029-07-15",
+      "method_events_utc": {
+        "mwl_18_17_shafii": {
+          "asr": "2029-07-15T06:35:51.975040Z",
+          "fajr": "2029-07-14T17:52:04.032309Z",
+          "isha": "2029-07-15T11:35:11.533399Z"
+        }
+      },
+      "events_utc": {
+        "transit": "2029-07-15T02:47:23.432724Z",
+        "sunrise": "2029-07-14T19:36:55.833055Z",
+        "sunset": "2029-07-15T09:57:30.947404Z",
+        "asr_shafii": "2029-07-15T06:35:51.975040Z",
+        "fajr_18": "2029-07-14T17:52:04.032309Z",
+        "isha_17": "2029-07-15T11:35:11.533399Z",
+        "dhuha_4_5": "2029-07-14T20:06:01.713205Z"
+      },
+      "civil_window_utc": {
+        "previous_start": "2029-07-13T15:00:00Z",
+        "start": "2029-07-14T15:00:00Z",
+        "end": "2029-07-15T15:00:00Z",
+        "next_end": "2029-07-16T15:00:00Z"
+      }
+    }
+  ],
+  "fixture_role": "F4 second holdout; cases frozen after selecting physical candidate; no fitted parameters",
+  "tzdata_version": "2025.3",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generator_sha256": "87ed4c6c6303c05f7d9cbe4863ad71174425b8cca28f23a5d570672947b14b4d",
+  "source_generator_sha256": "52fa471e6bfedb404a1c2782fc05d9a36a5e05cd9a9c71d0f8ed0c3f3343bb05",
+  "wrapper_generator_sha256": "375ed5317e550dc2ae9582397d94ed428803712e3c0c8e218433a12c709a5366"
+}

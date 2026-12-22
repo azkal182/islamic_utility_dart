@@ -1,0 +1,394 @@
+{
+  "source": "Skyfield topocentric apparent altitude, JPL DE421",
+  "skyfield_version": "1.55",
+  "numpy_version": "2.4.6",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generator_sha256": "2c6c246f2dd45d6bfc4d3e7a23c4c8c58390c8d50d81f720d72924dcab88a34e",
+  "assumptions": "UTC civil dates, longitude 0, sea level, no atmospheric correction except fixed horizon target; one-minute sampling; no corrections from published schedules.",
+  "records": [
+    {
+      "latitude": -67.42,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019097Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.026913205625251457
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.026913205625251457
+        },
+        "fajr_18": {
+          "time_utc": "2026-06-21T06:39:51.648120Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-06-21T17:12:44.802225Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": -67.42,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.756951Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6853340683170237
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6882166507907141
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 18.85200073498369
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.854883317457382
+        }
+      }
+    },
+    {
+      "latitude": -67.4,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019097Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.006913218128449916
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.006913218128449916
+        },
+        "fajr_18": {
+          "time_utc": "2026-06-21T06:39:47.603864Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-06-21T17:12:49.441576Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": -67.4,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.756951Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6653340654300806
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6682166478243012
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 18.83200073209675
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.834883314490966
+        }
+      }
+    },
+    {
+      "latitude": -65.75,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019741Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-06-21T10:31:49.069225Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-06-21T13:31:49.170554Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": "2026-06-21T06:34:31.512998Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-06-21T17:18:50.792725Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": -65.75,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.757635Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 0.015334872432522073
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 0.01821744582770579
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.18200153909919
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 16.184884112494373
+        }
+      }
+    },
+    {
+      "latitude": -65.73,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019741Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-06-21T10:31:18.005525Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-06-21T13:32:20.234112Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": "2026-06-21T06:34:27.878761Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-06-21T17:18:54.932738Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": -65.73,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.757635Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-12-21T00:02:34.453641Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-12-21T23:55:21.403294Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.1620015615223
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 16.164884134834743
+        }
+      }
+    },
+    {
+      "latitude": 65.73,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019741Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-06-21T00:04:26.370070Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-06-21T23:58:22.171008Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.165129960556857
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 16.16405735761518
+        }
+      }
+    },
+    {
+      "latitude": 65.73,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.757635Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-12-21T10:27:29.843176Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-12-21T13:28:37.059930Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": "2026-12-21T06:30:37.841885Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-12-21T17:15:13.351966Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": 65.75,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019741Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 0.01846327983633289
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 0.01739067691020113
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.185129946503
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 16.184057343576868
+        }
+      }
+    },
+    {
+      "latitude": 65.75,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.757515Z",
+      "events": {
+        "sunrise": {
+          "time_utc": "2026-12-21T10:28:00.903349Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "sunset": {
+          "time_utc": "2026-12-21T13:28:05.999380Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "fajr_18": {
+          "time_utc": "2026-12-21T06:30:41.475917Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-12-21T17:15:09.211284Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": 67.4,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019097Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6684631305823348
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.667390529771432
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 18.835129797249003
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.8340571964381
+        }
+      }
+    },
+    {
+      "latitude": 67.4,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.756951Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.0060269227438884965
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.0060269227438884965
+        },
+        "fajr_18": {
+          "time_utc": "2026-12-21T06:35:57.547887Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-12-21T17:09:07.802573Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    },
+    {
+      "latitude": 67.42,
+      "longitude": 0,
+      "date": "2026-06-21",
+      "transit_utc": "2026-06-21T12:01:49.019097Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.688463141030856
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 1.6873905402318652
+        },
+        "fajr_18": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 18.855129807697523
+        },
+        "isha_17": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": 17.85405720689853
+        }
+      }
+    },
+    {
+      "latitude": 67.42,
+      "longitude": 0,
+      "date": "2026-12-21",
+      "transit_utc": "2026-12-21T11:58:03.756951Z",
+      "events": {
+        "sunrise": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.026026909842355672
+        },
+        "sunset": {
+          "time_utc": null,
+          "sampled_extremum_margin_deg": -0.026026909842355672
+        },
+        "fajr_18": {
+          "time_utc": "2026-12-21T06:36:01.591889Z",
+          "sampled_extremum_margin_deg": 0.0
+        },
+        "isha_17": {
+          "time_utc": "2026-12-21T17:09:03.162494Z",
+          "sampled_extremum_margin_deg": 0.0
+        }
+      }
+    }
+  ]
+}

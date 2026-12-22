@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "published": "2026-11-19T17:10:09.781877Z",
+  "archive_url": "https://pub.dev/api/archives/islamic_utility-2.0.0.tar.gz",
+  "archive_sha256_computed": "abd5720163779a3b1ea7cc5b4c2a68571bba3b0148a00dfd5dc4a38071fd9768",
+  "archive_sha256_pub": "abd5720163779a3b1ea7cc5b4c2a68571bba3b0148a00dfd5dc4a38071fd9768",
+  "git_ref": "0b1c0e0ee697190a2f09a37554928fb0ed2b148b",
+  "archive_files": 195,
+  "different_files": [],
+  "archive_only_files": [],
+  "git_only_files": [
+    ".codex",
+    ".gitignore",
+    ".pubignore",
+    "MCP_PROJECT_GUIDE.md"
+  ]
+}

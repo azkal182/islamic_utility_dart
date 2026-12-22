@@ -1,0 +1,5 @@
+daily_1000: PASS median=159.393ms budget=228.284ms
+month_30: PASS median=4.362ms budget=8.377ms
+year_365: PASS median=56.597ms budget=84.068ms
+locations_1000: PASS median=155.454ms budget=222.878ms
+cached_lookup_pairs_1000: PASS median=15.118ms budget=30.384ms

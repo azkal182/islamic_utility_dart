@@ -276,7 +276,7 @@ class SolarCoordinates {
 }
 
 class TimeComponents {
-  TimeComponents(double value) {
+  TimeComponents(double value) : _fractionalHours = value {
     hours = value.floor();
     minutes = ((value - hours) * 60).floor();
     seconds = ((value - (hours + (minutes / 60))) * 3600).floor();
@@ -285,9 +285,14 @@ class TimeComponents {
   late int hours;
   late int minutes;
   late int seconds;
+  final double _fractionalHours;
 
   DateTime utcDate(int year, int month, int day) {
-    return DateTime.utc(year, month, day, hours, minutes, seconds);
+    return DateTime.utc(
+      year,
+      month,
+      day,
+    ).add(Duration(microseconds: (_fractionalHours * 3600000000).round()));
   }
 }
 
@@ -386,7 +391,15 @@ DateTime seasonAdjustedEveningTwilight(
 
 DateTime roundedMinute(DateTime date, {required bool precision}) {
   if (precision) return date;
-  final seconds = date.toUtc().second % 60;
-  final offset = seconds >= 30 ? 60 - seconds : -seconds;
-  return dateByAddingSeconds(date, offset);
+  final utc = date.toUtc();
+  final minute = DateTime.utc(
+    utc.year,
+    utc.month,
+    utc.day,
+    utc.hour,
+    utc.minute,
+  );
+  return utc.difference(minute) >= const Duration(seconds: 30)
+      ? minute.add(const Duration(minutes: 1))
+      : minute;
 }

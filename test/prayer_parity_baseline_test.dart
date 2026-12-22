@@ -105,14 +105,16 @@ void main() {
           final currentNight = tomorrow.sunrise.difference(times.maghrib);
           final expectedFajr = times.sunrise.subtract(
             Duration(
-              seconds: (previousNight.inSeconds * portions[Prayer.fajr]!)
-                  .round(),
+              microseconds:
+                  (previousNight.inMicroseconds * portions[Prayer.fajr]!)
+                      .round(),
             ),
           );
           final expectedIsha = times.maghrib.add(
             Duration(
-              seconds: (currentNight.inSeconds * portions[Prayer.isha]!)
-                  .round(),
+              microseconds:
+                  (currentNight.inMicroseconds * portions[Prayer.isha]!)
+                      .round(),
             ),
           );
 

@@ -1,0 +1,181 @@
+00:00 +0: loading test\anchor_resolver_test.dart
+00:00 +0: test\anchor_resolver_test.dart: AnchorResolver resolves anchor day as day 1
+00:00 +1: test\anchor_resolver_test.dart: AnchorResolver does not resolve a date before the anchor
+00:00 +2: test\anchor_resolver_test.dart: AnchorResolver ignores a future anchor and selects the latest valid anchor
+00:00 +3: test\anchor_resolver_test.dart: AnchorResolver uses anchor boundaries to support a 29-day month
+00:00 +4: test\anchor_resolver_test.dart: AnchorResolver continues several future months from the last anchor
+00:00 +5: test\anchor_resolver_test.dart: AnchorResolver marks a missing intermediate anchor validated by a later anchor
+00:00 +6: test\anchor_resolver_test.dart: AnchorResolver reconciles a late +1 anchor without duplicating day one
+00:00 +7: test\anchor_resolver_test.dart: AnchorResolver reconciles an early -1 anchor without skipping a day
+00:00 +8: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +9: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +10: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +11: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +12: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +13: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +14: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +15: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +16: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +17: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +18: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +19: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +20: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +21: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +22: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +23: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +24: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +25: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +26: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +27: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +28: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +29: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +30: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +31: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +32: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +33: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +34: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +35: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +36: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +37: test\astronomical_reference_test.dart: engine matches JPL DE421 references for multiple method profiles
+00:00 +38: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +39: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +40: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +41: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +42: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +43: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +43 -1: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +43 -1: test\audit_f1_test.dart: AUD-007 tied events have deterministic boundary behavior [E]
+  Expected: DateTime:<2026-05-12 04:50:10.425806Z>
+    Actual: DateTime:<2026-05-12 04:50:10.486714Z>
+  
+  package:matcher                expect
+  test\audit_f1_test.dart 422:5  main.<fn>
+  
+00:00 +44 -1: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +44 -2: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +45 -2: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +46 -2: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +47 -2: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +48 -2: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +48 -2: test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) jakarta indonesian 2026-05-01 [E]
+  Expected: DateTime:<2026-04-30 21:33:36.000Z>
+    Actual: DateTime:<2026-04-30 21:33:36.893333Z>
+  
+  package:matcher                            expect
+  test\golden_parity_dataset_test.dart 16:7  main.<fn>.<fn>
+  
+00:00 +48 -3: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +48 -3: test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) new york northAmerica 2026-01-15 [E]
+  Expected: DateTime:<2026-01-15 10:57:33.000Z>
+    Actual: DateTime:<2026-01-15 10:57:33.294857Z>
+  
+  package:matcher                            expect
+  test\golden_parity_dataset_test.dart 32:7  main.<fn>.<fn>
+  
+00:00 +48 -4: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+00:00 +48 -4: test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) london moonsightingCommittee 2026-07-10 [E]
+  Expected: DateTime:<2026-07-10 02:00:55.000Z>
+    Actual: DateTime:<2026-07-10 02:00:55.017349Z>
+  
+  package:matcher                            expect
+  test\golden_parity_dataset_test.dart 49:7  main.<fn>.<fn>
+  
+00:00 +48 -4: test\f1_civil_transit_reference_test.dart: AUD-001 transit matches independent DE421/IANA civil-day oracle
+AUD-001: 72 transits; maximum absolute delta 1768ms
+00:00 +49 -4: test\hijri_public_api_test.dart: Hijri public API supports local and umm al-qura methods
+00:00 +50 -4: test\hijri_resolver_test.dart: HijriResolver routes to local provider
+00:00 +51 -4: test\hijri_resolver_test.dart: HijriResolver routes to local provider
+00:00 +52 -4: test\hijri_resolver_test.dart: HijriResolver routes to umm al-qura provider
+00:00 +53 -4: test\hijri_resolver_test.dart: HijriResolver throws when no provider available
+00:00 +54 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +55 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +56 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +57 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +58 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +59 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +60 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +61 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +62 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +63 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +64 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +65 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +66 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +67 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +68 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +69 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +70 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +71 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +72 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +73 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient fetchLatest parses records
+00:00 +74 -4: test\lfnu_prayer_times_test.dart: LFNU prayer-time preset uses altitude-based Dhuha and elevation-adjusted horizon
+00:00 +75 -4: test\lfnu_prayer_times_test.dart: LFNU prayer-time preset uses altitude-based Dhuha and elevation-adjusted horizon
+00:00 +76 -4: test\lfnu_prayer_times_test.dart: LFNU prayer-time preset uses altitude-based Dhuha and elevation-adjusted horizon
+00:00 +77 -4: test\lfnu_prayer_times_test.dart: LFNU prayer-time preset uses altitude-based Dhuha and elevation-adjusted horizon
+00:00 +78 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +79 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +80 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +81 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +82 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +83 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +84 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +85 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +86 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +87 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +88 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +89 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +90 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +91 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +92 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +93 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +94 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +95 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +95 -4: test\official_hijri_api_smoke_test.dart: official Hijri API smoke test for 2026-06-01..2026-07-31
+  Set IUK_API_KEY to run the live API smoke test.
+00:00 +96 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +96 ~1 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +96 ~1 -4: test\official_hijri_api_smoke_test.dart: official Hijri API continuity test for 2026-02-01..2026-09-07
+  Set IUK_API_KEY to run the live API smoke test.
+00:00 +96 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +97 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +98 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +99 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +100 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +101 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +102 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +103 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +104 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +105 ~2 -4: test\lfnu_reference_dataset_test.dart: LFNU Bangsri annual reference dataset compares all 2026 events under the documented display policies
+00:00 +106 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +107 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +108 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +109 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +110 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +111 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +112 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +113 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +114 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +115 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +116 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +117 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +118 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +119 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +120 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +121 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +122 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +123 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +124 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +125 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:00 +126 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:01 +127 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:01 +128 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient uses Retry-After on 429 and calls retry logger
+00:01 +129 ~2 -4: test\http_hijri_adjustment_client_test.dart: HttpHijriAdjustmentClient aborts a timed-out request before retrying
+00:01 +130 ~2 -4: Some tests failed.
+
+Failing tests:
+  test\audit_f1_test.dart: AUD-007 tied events have deterministic boundary behavior
+  test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) jakarta indonesian 2026-05-01
+  test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) london moonsightingCommittee 2026-07-10
+  test\golden_parity_dataset_test.dart: Golden parity dataset (UTC) new york northAmerica 2026-01-15
+
+Consider enabling the flag chain-stack-traces to receive more detailed exceptions.
+For example, 'dart test --chain-stack-traces'.

@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "convention": "relative path UTF-8 + newline + raw file bytes, sorted",
+  "candidate_lib_sha256": "d4adc6b88b0a9f04812ec4f82bc3f996bfd71fdb7861c3c0726d307c4a7e2bb0",
+  "candidate_builder_sha256": "d9cf2dec1706ef680c69a6fd2349e79802c37a9edf9a600d0516c61b7b759506",
+  "candidate_solver_sha256": "58a20cd2f56dd868d8fc1948163cc5936a9d717077f70759896dc87ee618c80d",
+  "note": "Existing benchmark/analyzer reports hash workspace lib, not candidate; use this hash for isolated candidate.",
+  "archived_candidate_zip": "f4-integrated-source/candidate-lib.zip",
+  "archived_candidate_zip_sha256": "66e76ebe8c488d670b0d11ebcc86dfe97d64a474c997c3f92f8c4d9955a52b77"
+}

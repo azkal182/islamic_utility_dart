@@ -1,0 +1,4 @@
+trial=1 iterations=10000 elapsed_ms=1634.191 current_rss_bytes=237314048 max_rss_bytes=448729088
+trial=2 iterations=10000 elapsed_ms=1397.704 current_rss_bytes=237449216 max_rss_bytes=448729088
+trial=3 iterations=10000 elapsed_ms=1359.016 current_rss_bytes=237432832 max_rss_bytes=448729088
+checksum=883348; RSS is process-wide, not per-schedule allocation

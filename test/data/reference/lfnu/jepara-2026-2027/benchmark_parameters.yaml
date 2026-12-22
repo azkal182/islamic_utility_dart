@@ -1,0 +1,29 @@
+# F3 baseline only; no production tuning or inferred NU internal parameters.
+dataset: nu_jepara_prayer_times_2026-10_to_2027-12.json
+dataset_sha256: 43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14
+source_date_assumption: schedule_date_is_local_occurrence_date
+timezone: Asia/Jakarta
+utc_offset: '+07:00'
+location:
+  latitude: -6.58879
+  longitude: 110.674333
+  elevation_m: 26
+method:
+  preset: CalculationMethod.lfnu
+  fajr_depression_degrees: 20
+  isha_depression_degrees: 18
+  dhuha_altitude_degrees: 4.5
+  asr_shadow_factor: 1
+  dhuhr_adjustment_minutes: 1
+  imsak_before_effective_fajr_minutes: 10
+  ramadan_maghrib_additional_minutes: 1
+  ramadan_flag: source_dataset_provisional_for_future_dates
+  horizon: current_elevation_aware_model
+  fixed_effective_horizon_override: unsupported_not_used
+scenarios:
+  B00_nearest: nearest_minute_all_events
+  diagnostic_mixed: nearest_sunrise_round_up_other_events
+  diagnostic_up: round_up_all_events
+holdout:
+  dates: [2027-01, 2027-02, 2027-03, 2027-04, 2027-09]
+  role: evaluation_only_not_for_parameter_selection

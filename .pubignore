@@ -5,3 +5,5 @@ build/
 .git/
 .github/
 MCP_PROJECT_GUIDE.md
+ISLAMIC_UTILITY_PRAYER_ENGINE_AUDIT_PROPOSAL.md
+doc/audit/

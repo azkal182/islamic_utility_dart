@@ -1,5 +1,20 @@
 # Calculation Parameters Specification
 
+`PrayerTimes` menyalin map adjustment saat dibuat. Callback Ramadan harus
+memberikan hasil yang sama untuk tanggal yang sama selama masa pakai jadwal;
+engine dapat memanggilnya untuk beberapa tanggal sebelum dan sesudahnya.
+Untuk membatasi rentang timeline dan mencegah overflow, batas gabungan
+konservatif adjustment, interval dan offset adalah 10.080 menit (7 hari);
+konfigurasi yang melampauinya ditolak. Ini batas teknis, bukan aturan fikih.
+
+Fajr harus memiliki sudut positif. Isya membutuhkan sudut positif atau
+interval tetap positif; `CalculationMethod.other.parameters` perlu dilengkapi
+sebelum dipakai membuat `PrayerTimes`. Kombinasi interval tetap dengan
+`HighLatitudeRule.twilightAngle` dan sudut Isya nol ditolak secara eksplisit.
+Pakai `copyWith(clearIshaInterval: true)` dan flag `clear...` lain untuk
+menghapus opsi nullable. Pengaturan ulang tersebut dapat mewajibkan sudut
+Isya baru sebelum jadwal dapat dibuat.
+
 Dokumen ini mendefinisikan semua parameter yang memengaruhi hasil kalkulasi.
 
 ## Parameter Inti

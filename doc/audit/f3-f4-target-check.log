@@ -1,0 +1,7 @@
+transit: PASS (P95=1.745962s, max=1.754388s; proposal_table_met=true)
+sunrise: PASS (P95=1.236773s, max=1.278989s; proposal_table_met=true)
+sunset: PASS (P95=2.870063s, max=3.192222s; proposal_table_met=true)
+asr_shafii: PASS (P95=2.389015s, max=2.471387s; proposal_table_met=true)
+fajr_18: PASS (P95=1.360731s, max=1.397036s; proposal_table_met=true)
+isha_17: PASS (P95=2.937191s, max=3.465589s; proposal_table_met=true)
+dhuha_4_5: PASS (P95=1.357167s, max=1.39646s; proposal_table_met=true)

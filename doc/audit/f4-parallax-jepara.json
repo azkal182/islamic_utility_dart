@@ -1,0 +1,27 @@
+{
+  "fixture_sha256": "43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14",
+  "assumptions": "Diagnostic only: mean 1 AU parallax projected on event altitude, applied to five solar events and dependent Imsak; Dhuhr/Asr unchanged. This is not a complete topocentric engine.",
+  "rounding": "nearest minute, as F3 B00; not an inferred NU publication policy",
+  "counts": {
+    "baseline": {
+      "samples": 3656,
+      "mismatches": 1542,
+      "date_mismatches": 0
+    },
+    "mean_parallax": {
+      "samples": 3656,
+      "mismatches": 1543,
+      "date_mismatches": 0
+    }
+  },
+  "changed_display_by_event": {
+    "imsak": 4,
+    "fajr": 4,
+    "sunrise": 7,
+    "duha": 6,
+    "dhuhr": 0,
+    "asr": 0,
+    "maghrib": 3,
+    "isha": 5
+  }
+}

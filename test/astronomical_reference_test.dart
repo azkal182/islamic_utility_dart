@@ -41,6 +41,9 @@ void main() {
             madhab: shadowFactor == 2 ? Madhab.hanafi : Madhab.shafi,
           ),
           precision: true,
+          // Historical 192-profile reference predates the explicit invalid
+          // Asr geometry guard; retain it as a legacy-model regression.
+          observerModel: SolarObserverModel.geocentricLegacy,
         );
         final profileReference =
             profileReferences[profileId] as Map<String, dynamic>;
