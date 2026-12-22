@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1
+
+- Memperbaiki keterangan status publikasi 3.0.0 pada dokumentasi. Tidak ada
+  perubahan kode atau perilaku package.
+
 ## 3.0.0
 
 Versi stabil 3.0.0 telah diterbitkan;
