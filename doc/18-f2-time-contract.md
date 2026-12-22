@@ -1,7 +1,8 @@
 # Kontrak waktu dan fallback F2
 
 Dokumen ini mencatat kontrak perangkat lunak F2 dan pembaruan setelahnya.
-Kandidat terkini belum dirilis; hasilnya bukan penetapan metodologi atau fikih.
+Kontrak current/next di bawah diperbarui setelah 3.0.1; perubahan tersebut
+belum dirilis. Hasilnya bukan penetapan metodologi atau fikih.
 
 Angka perbandingan F2 merupakan baseline historis. Model observer default
 berubah pada F4; lihat [eksperimen dan migrasi F4](20-f4-experiments.md).
@@ -21,10 +22,13 @@ berubah pada F4; lihat [eksperimen dan migrasi F4](20-f4-experiments.md).
   mengembalikan nilai tampilan.
 
 `currentPrayer`, `nextPrayer`, dan `nextPrayerDetails.time` memakai waktu
-efektif. Gunakan waktu efektif untuk countdown atau notifikasi, bukan waktu
-yang sudah dibulatkan. `precision: true` menghasilkan tampilan tanpa pembulatan;
+efektif secara default. Pilih `boundary: PrayerTimeBoundary.display` agar
+ketiganya memakai waktu tampilan untuk countdown yang selaras dengan jadwal;
+waktu efektif tetap tersedia melalui `effectiveTimeForPrayer`.
+`precision: true` menghasilkan tampilan tanpa pembulatan;
 `precision: false` menggunakan nearest minute, kecuali LFNU yang memakai
-nearest untuk terbit dan round-up untuk event lain. Keduanya tidak mengubah batas.
+nearest untuk terbit dan round-up untuk event lain. Pilihan ini mengubah batas
+ketika `PrayerTimeBoundary.display` dipilih.
 
 `displayRounding` dapat memilih `PrayerTimeRounding.exact`, `nearestMinute`,
 atau `upToMinute` untuk tiap event. Callback harus deterministik untuk event
@@ -80,9 +84,9 @@ metodologis lebih lanjut; review ahli dapat digunakan bila tersedia.
 
 ## Dampak kompatibilitas
 
-Boundary current/next kini dapat berbeda dari versi 2.0.0 hingga pembulatan
-tampilan sebelumnya. Nilai `precision: true` dapat memiliki pecahan detik;
+Opsi boundary waktu tampilan dapat mengubah current/next dibanding default
+versi 3.0.1. Nilai `precision: true` dapat memiliki pecahan detik;
 `PrayerEventSource` menambah nilai `derivedOffset`, sehingga switch yang
 exhaustive perlu diperbarui. `SunnahTimes` dapat melempar untuk interval tidak
 valid atau dependency tidak tersedia. Aplikasi harus memperbarui alarm dan
-countdown untuk memakai waktu efektif serta meninjau SemVer sebelum rilis.
+countdown dan meninjau SemVer sebelum rilis.

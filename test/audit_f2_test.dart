@@ -2,32 +2,69 @@ import 'package:islamic_utility/islamic_utility.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('AUD-003 display precision does not change prayer boundaries', () {
+  test('prayer boundaries follow the displayed time', () {
     final date = DateTime.utc(2026, 1, 1);
     PrayerTimes schedule(bool precision) => PrayerTimes(
       date: date,
       coordinates: const Coordinates(-6.5227777778, 110.76, elevation: 64),
       calculationParameters: CalculationMethod.lfnu.parameters,
       precision: precision,
+      boundary: PrayerTimeBoundary.display,
     );
     final exact = schedule(true);
     final rounded = schedule(false);
     final boundary = exact.maghrib;
+    final legacy = PrayerTimes(
+      date: date,
+      coordinates: const Coordinates(-6.5227777778, 110.76, elevation: 64),
+      calculationParameters: CalculationMethod.lfnu.parameters,
+    );
+    expect(
+      legacy.currentPrayer(date: boundary, locationDate: date),
+      Prayer.maghrib,
+    );
+    final legacyNext = legacy.nextPrayerDetails(
+      at: boundary.subtract(const Duration(microseconds: 1)),
+      locationDate: date,
+    );
+    expect(legacyNext.prayer, Prayer.maghrib);
+    expect(legacyNext.time, boundary);
     expect(rounded.maghrib, isNot(boundary));
-    for (final instant in [
-      boundary.subtract(const Duration(milliseconds: 1)),
-      boundary,
-      boundary.add(const Duration(milliseconds: 1)),
-    ]) {
-      expect(
-        rounded.currentPrayer(date: instant, locationDate: date),
-        exact.currentPrayer(date: instant, locationDate: date),
-      );
-      final a = rounded.nextPrayerDetails(at: instant, locationDate: date);
-      final b = exact.nextPrayerDetails(at: instant, locationDate: date);
-      expect(a.prayer, b.prayer);
-      expect(a.time, b.time);
-    }
+    expect(boundary.isBefore(rounded.maghrib), isTrue);
+    expect(
+      exact.currentPrayer(date: boundary, locationDate: date),
+      Prayer.maghrib,
+    );
+    expect(
+      rounded.currentPrayer(date: boundary, locationDate: date),
+      isNot(Prayer.maghrib),
+    );
+    final next = rounded.nextPrayerDetails(at: boundary, locationDate: date);
+    expect(next.prayer, Prayer.maghrib);
+    expect(next.time, rounded.maghrib);
+    expect(
+      rounded.currentPrayer(date: rounded.maghrib, locationDate: date),
+      Prayer.maghrib,
+    );
+    expect(
+      rounded.nextPrayerDetails(at: rounded.maghrib, locationDate: date).prayer,
+      isNot(Prayer.maghrib),
+    );
+  });
+
+  test('official Hijri factory forwards display boundary', () async {
+    final date = DateTime.utc(2026, 1, 1);
+    final times = await PrayerTimes.withOfficialHijri(
+      date: date,
+      coordinates: const Coordinates(-6.5227777778, 110.76, elevation: 64),
+      calculationParameters: CalculationMethod.lfnu.parameters,
+      boundary: PrayerTimeBoundary.display,
+    );
+    final before = times.maghrib.subtract(const Duration(microseconds: 1));
+    expect(
+      times.nextPrayerDetails(at: before, locationDate: date).time,
+      times.maghrib,
+    );
   });
 
   test('AUD-003 rounding handles seconds, fractions, and date rollover', () {
@@ -156,25 +193,25 @@ void main() {
     expect(dhuha.dependencies, contains(Prayer.sunrise));
   });
 
-  test('AUD-003 policy changes presentation without changing next event', () {
+  test('rounding policy determines next event boundary and returned time', () {
     final day = DateTime.utc(2026, 5, 1);
     PrayerTimes schedule(PrayerTimeRounding policy) => PrayerTimes(
       date: day,
       coordinates: const Coordinates(-6.2, 106.8),
       calculationParameters: CalculationMethod.indonesian.parameters,
       displayRounding: (_) => policy,
+      boundary: PrayerTimeBoundary.display,
     );
-    final exact = schedule(PrayerTimeRounding.exact);
-    final instant = exact
-        .effectiveTimeForPrayer(Prayer.fajr)
-        .subtract(const Duration(milliseconds: 1));
-    final reference = exact.nextPrayerDetails(at: instant, locationDate: day);
     for (final policy in PrayerTimeRounding.values) {
-      final result = schedule(
-        policy,
-      ).nextPrayerDetails(at: instant, locationDate: day);
-      expect(result.prayer, reference.prayer);
-      expect(result.time, reference.time);
+      final value = schedule(policy);
+      final before = value.fajr.subtract(const Duration(microseconds: 1));
+      final result = value.nextPrayerDetails(at: before, locationDate: day);
+      expect(result.prayer, Prayer.fajr);
+      expect(result.time, value.fajr);
+      expect(
+        value.currentPrayer(date: value.fajr, locationDate: day),
+        Prayer.fajr,
+      );
     }
   });
 

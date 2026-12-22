@@ -4,8 +4,7 @@
 
 ID: `islamic_utility` adalah package Dart untuk kalkulasi waktu sholat, sunnah times, dan arah kiblat.
 
-**Status proyek:** versi 3.0.0 telah diterbitkan di pub.dev. Perilaku
-LFNU, Imsak dan kalender Ramadan versi ini dapat berbeda dari versi
+Perilaku LFNU, Imsak dan kalender Ramadan sejak versi 3.0 dapat berbeda dari versi
 2.0.0 yang sudah terbit. Validasi lanjutan dan optimasi masih terbuka; lihat
 [CHANGELOG](CHANGELOG.md) dan [dokumentasi](doc/README.md).
 
@@ -86,7 +85,7 @@ Tambahkan dependensi berikut:
 
 ```yaml
 dependencies:
-  islamic_utility: ^3.0.0
+  islamic_utility: ^3.1.0
 ```
 
 ```bash
@@ -188,10 +187,25 @@ final next = prayerTimes.nextPrayer(date: nowUtc);
 - `precision: true` keeps the effective fractional-second time for display.
   With `precision: false`, LFNU rounds sunrise to nearest and other events up;
   other presets use the nearest minute.
-- Current/next prayer and `SunnahTimes` use effective times before display
-  rounding. `eventForPrayer` exposes raw, effective, and display times.
+- Current/next prayer use effective times by default, as in 3.0.1. Set
+  `boundary: PrayerTimeBoundary.display` on `PrayerTimes` to use displayed
+  times, including `displayRounding`. `SunnahTimes` uses effective times.
+  `eventForPrayer` exposes raw, effective, and display times.
 - `displayRounding` can select exact, nearest-minute or round-up per event.
   Timestamp resolution is not a claim of astronomical accuracy.
+
+```dart
+final schedule = PrayerTimes(
+  date: DateTime.utc(2027, 3, 15),
+  coordinates: const Coordinates(-6.2, 106.8),
+  calculationParameters: CalculationMethod.lfnu.parameters,
+  boundary: PrayerTimeBoundary.display,
+);
+```
+
+With this option, nearest-minute rounding can put the status boundary before
+the unrounded effective time. The option also works with
+`PrayerTimes.withOfficialHijri`.
 
 ## Hijri Quick Start
 

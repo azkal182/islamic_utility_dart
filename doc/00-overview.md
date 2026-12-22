@@ -14,7 +14,8 @@ akurasi universal. Validasi global, integrasi dan optimasi masih terbuka.
 - Input tanggal adalah tanggal sipil lokasi; output jadwal berupa `DateTime`
   UTC. Lihat [kontrak tanggal dan zona waktu](05-timezone-and-datetime-contract.md).
 - `eventForPrayer` membedakan waktu mentah, waktu efektif, tampilan, serta
-  fallback dan ketersediaan. Current/next dan Sunnah memakai waktu efektif.
+  fallback dan ketersediaan. Current/next memakai waktu efektif secara default
+  atau waktu tampilan jika dipilih; Sunnah memakai waktu efektif.
 - `CalculationMethod.lfnu` otomatis menggunakan kalibrasi yang dijelaskan di
   [parameter perhitungan](04-calculation-parameters.md). Imsak menjadi event
   berikutnya hanya pada Ramadan secara default.

@@ -47,8 +47,9 @@ use nearest-minute display. Explicit `displayRounding` overrides presentation.
 Do not apply the LFNU adjustments a second time in the client.
 
 `eventForPrayer` distinguishes raw, effective and display times, availability
-and fallback provenance. `currentPrayer`, `nextPrayerDetails` and `SunnahTimes`
-use effective times rather than display-rounded times. An unavailable event can
+and fallback provenance. `currentPrayer` and `nextPrayerDetails` use effective
+times by default; `boundary: PrayerTimeBoundary.display` selects displayed
+times. `SunnahTimes` uses effective times. An unavailable event can
 cause a convenience getter to throw `StateError`; inspect `eventForPrayer` when
 handling high-latitude or otherwise missing events. Timestamp precision alone
 is not proof of astronomical accuracy.

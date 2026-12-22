@@ -1,6 +1,6 @@
 name: islamic_utility
 description: Prayer schedules, Hijri and Javanese calendars, sunnah times, and qibla direction utilities.
-version: 3.0.1
+version: 3.1.0
 repository: https://github.com/azkal182/islamic_utility_dart.git
 
 environment:

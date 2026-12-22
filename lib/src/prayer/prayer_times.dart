@@ -63,6 +63,7 @@ class PrayerTimes {
     bool precision = false,
     CivilDayWindowProvider? civilDayWindow,
     PrayerTimeRoundingPolicy? displayRounding,
+    PrayerTimeBoundary boundary = PrayerTimeBoundary.effective,
     PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
     SolarObserverModel observerModel = SolarObserverModel.topocentric,
   }) async {
@@ -79,6 +80,7 @@ class PrayerTimes {
       precision: precision,
       civilDayWindow: civilDayWindow,
       displayRounding: displayRounding,
+      boundary: boundary,
       fallbackPolicy: fallbackPolicy,
       observerModel: observerModel,
       ramadanCalendar: calendar,
@@ -94,12 +96,14 @@ class PrayerTimes {
     RamadanCalendar? ramadanCalendar,
     CivilDayWindowProvider? civilDayWindow,
     PrayerTimeRoundingPolicy? displayRounding,
+    PrayerTimeBoundary boundary = PrayerTimeBoundary.effective,
     PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
     SolarObserverModel observerModel = SolarObserverModel.topocentric,
   }) : _date = DateTime.utc(date.year, date.month, date.day),
        _coordinates = coordinates,
        _parameters = calculationParameters.copyWith(),
        _precision = precision,
+       _boundary = boundary,
        _displayRounding = displayRounding == null
            ? null
            : _memoizeRounding(displayRounding),
@@ -595,6 +599,7 @@ class PrayerTimes {
   final Coordinates _coordinates;
   final CalculationParameters _parameters;
   final bool _precision;
+  final PrayerTimeBoundary _boundary;
   final PrayerTimeRoundingPolicy? _displayRounding;
   final PrayerFallbackPolicy _fallbackPolicy;
   final SolarObserverModel _observerModel;
@@ -705,7 +710,14 @@ class PrayerTimes {
     return value;
   }
 
-  /// Returns the prayer window containing [date].
+  DateTime? _boundaryTime(Prayer prayer) {
+    final event = eventForPrayer(prayer);
+    return _boundary == PrayerTimeBoundary.display
+        ? event.displayTime
+        : event.effectiveTime;
+  }
+
+  /// Returns the prayer window containing [date] using the configured boundary.
   ///
   /// Pass [locationDate] when [date] is an instant in UTC or another timezone
   /// and its civil date at the target location differs. Its year, month, and
@@ -734,7 +746,7 @@ class PrayerTimes {
         Prayer.maghrib,
         Prayer.isha,
       ]) {
-        final time = ownerSchedule.eventForPrayer(prayer).effectiveTime;
+        final time = ownerSchedule._boundaryTime(prayer);
         if (time != null && !time.isAfter(at)) {
           events.add((prayer: prayer, time: time, ownerOffset: offset));
         }
@@ -837,7 +849,7 @@ class PrayerTimes {
       if (options.imsakPolicy != ImsakPolicy.never &&
           !options.skip.contains(Prayer.imsak) &&
           options.includesImsak(localDate, fallback: schedule._isRamadanOn)) {
-        final imsak = schedule.eventForPrayer(Prayer.imsak).effectiveTime;
+        final imsak = schedule._boundaryTime(Prayer.imsak);
         if (imsak != null) {
           events.add((
             prayer: Prayer.imsak,
@@ -855,13 +867,9 @@ class PrayerTimes {
         Prayer.maghrib,
         Prayer.isha,
       ]) {
-        final result = schedule.eventForPrayer(prayer);
-        if (result.effectiveTime == null) continue;
-        events.add((
-          prayer: prayer,
-          time: result.effectiveTime!,
-          ownerOffset: ownerOffset,
-        ));
+        final time = schedule._boundaryTime(prayer);
+        if (time == null) continue;
+        events.add((prayer: prayer, time: time, ownerOffset: ownerOffset));
       }
     }
 
@@ -925,6 +933,7 @@ class PrayerTimes {
       ramadanCalendar: _ramadanCalendar,
       civilDayWindow: _civilDayWindow,
       displayRounding: _displayRounding,
+      boundary: _boundary,
       fallbackPolicy: _fallbackPolicy,
       observerModel: _observerModel,
     );
@@ -1038,8 +1047,7 @@ class PrayerTimes {
     }
     var steps = 0;
     final maximumSteps = 2 * _timelineRadius + 6;
-    DateTime? previousIsha() =>
-        schedule.eventForPrayer(Prayer.ishaBefore).effectiveTime;
+    DateTime? previousIsha() => schedule._boundaryTime(Prayer.ishaBefore);
     while (previousIsha() != null && instant.isBefore(previousIsha()!)) {
       if (++steps > maximumSteps) {
         throw StateError('Unable to locate a schedule for this instant.');
@@ -1048,10 +1056,8 @@ class PrayerTimes {
         schedule._date.subtract(const Duration(days: 1)),
       );
     }
-    while (schedule.eventForPrayer(Prayer.fajrAfter).effectiveTime != null &&
-        !instant.isBefore(
-          schedule.eventForPrayer(Prayer.fajrAfter).effectiveTime!,
-        )) {
+    while (schedule._boundaryTime(Prayer.fajrAfter) != null &&
+        !instant.isBefore(schedule._boundaryTime(Prayer.fajrAfter)!)) {
       if (++steps > maximumSteps) {
         throw StateError('Unable to locate a schedule for this instant.');
       }

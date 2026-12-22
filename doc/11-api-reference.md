@@ -95,6 +95,7 @@ PrayerTimes({
   RamadanCalendar? ramadanCalendar,
   CivilDayWindowProvider? civilDayWindow,
   PrayerTimeRoundingPolicy? displayRounding,
+  PrayerTimeBoundary boundary = PrayerTimeBoundary.effective,
   PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
   SolarObserverModel observerModel = SolarObserverModel.topocentric,
 })
@@ -113,8 +114,11 @@ Ramadan-only next-Imsak policy for other presets.
 `precision: false` displays the nearest minute except LFNU, which uses nearest
 for sunrise and round-up for other events. `displayRounding` can override
 this per event with exact, nearest-minute or round-up. Raw astronomical,
-effective method-adjusted, and display times are distinct. Current/next and
-Sunnah calculations use effective times, regardless of display rounding.
+effective method-adjusted, and display times are distinct. Current/next use
+effective times by default; set `boundary: PrayerTimeBoundary.display` to use
+display times. Sunnah calculations use effective times.
+Rounding to nearest can place the displayed boundary before the effective
+time; select an appropriate rounding policy for the application's needs.
 Fractional resolution is not a claim of astronomical accuracy.
 
 LFNU also applies empirically selected effective-time corrections and uses
@@ -217,7 +221,7 @@ not built into this package. For global dates, provide the correct
 `civilDayWindow` from the application's IANA timezone data.
 
 `nextPrayerDetails` returns the next event's `prayer`, UTC `time`, and
-`isNextDay`, and `ownerDate`. Its time is effective, not display-rounded.
+`isNextDay`, and `ownerDate`. Its time follows the configured boundary policy.
 Pass `locationDate` with the target location's calendar date for
 the instant in `at` (for example, a date from the app's timezone package). Use
 this API when the actual next occurrence time matters; `nextPrayer` returns

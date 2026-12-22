@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0
+
+- Tambahkan `boundary: PrayerTimeBoundary.display` pada `PrayerTimes` untuk
+  menyelaraskan `currentPrayer`, `nextPrayer` dan `nextPrayerDetails` dengan
+  waktu tampilan. Default `PrayerTimeBoundary.effective` mempertahankan
+  perilaku 3.0.1. Saat memilih display, batas dapat bergeser; hitung ulang
+  alarm dan countdown. `SunnahTimes` tetap menggunakan waktu efektif.
+
 ## 3.0.1
 
 - Memperbaiki keterangan status publikasi 3.0.0 pada dokumentasi. Tidak ada

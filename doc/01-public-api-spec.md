@@ -106,6 +106,7 @@ PrayerTimes({
   RamadanCalendar? ramadanCalendar,
   CivilDayWindowProvider? civilDayWindow,
   PrayerTimeRoundingPolicy? displayRounding,
+  PrayerTimeBoundary boundary = PrayerTimeBoundary.effective,
   PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
   SolarObserverModel observerModel = SolarObserverModel.topocentric,
 })

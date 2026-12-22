@@ -3,6 +3,9 @@ import 'package:islamic_utility/src/models/prayer.dart';
 /// Presentation rounding applied to an effective prayer time.
 enum PrayerTimeRounding { exact, nearestMinute, upToMinute }
 
+/// Determines which schedule time controls current and next event selection.
+enum PrayerTimeBoundary { effective, display }
+
 /// Selects a presentation policy for a prayer event.
 typedef PrayerTimeRoundingPolicy = PrayerTimeRounding Function(Prayer prayer);
 

@@ -152,7 +152,7 @@ void main() {
     }
   });
 
-  test('current and next use effective LFNU Asr boundary on adjacent days', () {
+  test('current and next use displayed LFNU Asr boundary on adjacent days', () {
     final day = DateTime.utc(2027, 3, 15);
     CivilDayWindow window(DateTime d) => CivilDayWindow(
       start: d.subtract(const Duration(hours: 7)),
@@ -163,10 +163,11 @@ void main() {
       coordinates: const Coordinates(-6.58879, 110.674333, elevation: 26),
       calculationParameters: CalculationMethod.lfnu.parameters,
       civilDayWindow: window,
+      boundary: PrayerTimeBoundary.display,
     );
     final first = schedule(day);
     final tomorrow = schedule(day.add(const Duration(days: 1)));
-    final boundary = tomorrow.effectiveTimeForPrayer(Prayer.asr);
+    final boundary = tomorrow.asr;
     expect(
       first.currentPrayer(
         date: boundary.subtract(const Duration(microseconds: 1)),

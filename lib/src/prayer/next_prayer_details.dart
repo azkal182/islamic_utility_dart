@@ -2,7 +2,8 @@ import 'package:islamic_utility/src/models/prayer.dart';
 
 /// Describes the next scheduled prayer-time event relative to a local date.
 ///
-/// [time] is always expressed as a UTC [DateTime]. [isNextDay] identifies an
+/// [time] follows the configured boundary policy and is a UTC [DateTime].
+/// [isNextDay] identifies an
 /// event belonging to a schedule after the supplied location date, potentially
 /// more than one day later when large offsets are configured. A late
 /// event from the previous schedule has `isNextDay == false`, even when its

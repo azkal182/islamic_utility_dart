@@ -9,7 +9,8 @@ dibekukan.
 - Tanggal masukan adalah tanggal sipil lokasi. Output adalah UTC; untuk zona
   global/DST aplikasi menyediakan `civilDayWindow` berbasis IANA dan memakai
   `locationDate` saat lookup. [Kontrak tanggal](05-timezone-and-datetime-contract.md).
-- Current/next dan Sunnah memakai waktu efektif, bukan waktu display. Fallback
+- Current/next memakai waktu efektif secara default; opsi `boundary` dapat
+  memilih waktu tampilan. Sunnah memakai waktu efektif. Fallback
   dan event yang tidak tersedia dapat diperiksa dengan `eventForPrayer`.
 - LFNU memakai aturan yang dikalibrasi terhadap dataset NU, bukan rumus resmi
   yang telah diverifikasi. `precision: false` memakai nearest untuk terbit
