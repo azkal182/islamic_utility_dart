@@ -32,10 +32,10 @@ of being treated as a real event near solar transit.
 The Kemenag SIHAT comparison covers 517 Indonesian city/regency reference
 points across all 12 months of 2026 for the Indonesian preset: 188,705 daily
 observations. Its baseline metrics and reproducible comparison command are in
-[`2026-baseline.md`](../test/data/reference/kemenag/2026-baseline.md). This is
+[`2026-baseline.md`](https://github.com/azkal182/islamic_utility_dart/blob/main/test/data/reference/kemenag/2026-baseline.md). This is
 an official-schedule comparison, not an independent astronomical ephemeris.
 The first post-engine-update comparison is saved as
-[`2026-phase3-comparison.md`](../test/data/reference/kemenag/2026-phase3-comparison.md)
+[`2026-phase3-comparison.md`](https://github.com/azkal182/islamic_utility_dart/blob/main/test/data/reference/kemenag/2026-phase3-comparison.md)
 with machine-readable output in the same directory.
 
 Other calculation presets do not have a complete set of official reference

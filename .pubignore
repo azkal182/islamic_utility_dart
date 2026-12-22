@@ -7,3 +7,8 @@ build/
 MCP_PROJECT_GUIDE.md
 ISLAMIC_UTILITY_PRAYER_ENGINE_AUDIT_PROPOSAL.md
 doc/audit/
+
+# Development-only tests, benchmark scripts and source datasets remain in Git.
+test/
+scripts/
+example/cache_behavior_test.dart

@@ -39,8 +39,8 @@ dengan koordinat dan elevasi 64 m. Sumber, parameter, batas presisi, laporan,
 dan cara regenerasi tercatat di:
 
 - [Rencana fase dan hasil akurasi](doc/16-prayer-engine-accuracy-plan.md)
-- [Dataset pembanding Kemenag](test/data/reference/kemenag/README.md)
-- [Dataset LFNU Bangsri 2026](test/data/reference/lfnu/README.md)
+- [Dataset pembanding Kemenag di repositori](https://github.com/azkal182/islamic_utility_dart/tree/main/test/data/reference/kemenag)
+- [Dataset LFNU Bangsri 2026 di repositori](https://github.com/azkal182/islamic_utility_dart/tree/main/test/data/reference/lfnu)
 - [Kontrak parameter kalkulasi](doc/04-calculation-parameters.md)
 - [Referensi API dan presisi output](doc/11-api-reference.md)
 
@@ -357,6 +357,9 @@ Future<void> bootstrapHijri() async {
 ```
 
 ## Testing
+
+Tes, skrip audit, dan dataset referensi tersedia di repositori sumber dan tidak
+disertakan dalam paket pub.dev. Dari checkout repositori, jalankan:
 
 ```bash
 dart test

@@ -17,8 +17,11 @@ publikasi atau tag yang dibuat.
   PDF referensi, serta dokumentasi historis. Pastikan isi dan hak distribusi
   dataset memang sesuai sebelum mempublikasikan; jangan menghapus fixture
   tanpa mempertimbangkan reproduksi pengujian dan tautan dokumentasi.
-  Dry-run diulangi setelah versi disiapkan menjadi `3.0.0`; peringatan dan
-  ukuran arsip tetap sama.
+  Dry-run setelah mengecualikan `test/` dan `scripts/` menghasilkan arsip
+  sekitar 149 KB. Dataset dan PDF pengujian tidak lagi disertakan dalam arsip
+  pub, tetapi tetap tersedia di repositori; file yang tersisa tetap perlu
+  ditinjau sebelum publikasi. Perubahan saat itu belum di-commit, sehingga
+  dry-run masih melaporkan working tree termodifikasi.
 - Suite dan pengujian Flutter tidak dijalankan pada audit ini sesuai permintaan
   pengguna untuk melewati pengujian dan menguji sendiri. Hasil tes dari sesi
   sebelumnya tidak menggantikan validasi pada commit kandidat akhir.

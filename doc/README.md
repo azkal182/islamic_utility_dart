@@ -4,8 +4,10 @@ Versi 3.0.0 sedang disiapkan dan belum diterbitkan. Untuk perilaku API terkini, 
 `00`, `01`, `04`, `05`, `06`, `11`, dan `18`. Dokumen fase `16`–`22` dan
 subdokumen rumus historis menyimpan hasil pada saat pengujian; angka dan
 pernyataan statusnya tidak otomatis menggambarkan kandidat terbaru.
-Arsip hasil `doc/audit/` tersedia di repositori dan sengaja tidak disertakan
-dalam paket pub; laporan fase di bawah dapat merujuk ke arsip tersebut.
+Arsip hasil `doc/audit/`, `test/` (termasuk dataset), dan `scripts/` tersedia
+di [repositori sumber](https://github.com/azkal182/islamic_utility_dart) dan
+tidak disertakan dalam paket pub. Laporan fase di bawah dapat merujuk ke file
+tersebut; untuk mereproduksi pengujian gunakan checkout repositori.
 
 - `doc/00-overview.md`
 - `doc/01-public-api-spec.md`

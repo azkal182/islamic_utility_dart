@@ -68,6 +68,8 @@ terbuka. Angka perbandingan jadwal bukan jaminan kecocokan di seluruh dunia.
 - Referensi API, FAQ, panduan MCP dan integrasi Flutter diselaraskan dengan
   cache-first, refresh eksplisit dan metadata kesegaran; panduan kalender juga
   menjelaskan rentang Gregorian yang melintasi bulan Hijriah.
+- Arsip pub.dev tidak lagi menyertakan tes, skrip audit atau dataset referensi;
+  file tersebut tetap tersedia di repositori untuk reproduksi dan validasi.
 
 ## 2.0.0
 
