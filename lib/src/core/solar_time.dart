@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:islamic_utility/src/core/astronomy.dart';
 import 'package:islamic_utility/src/core/topocentric_solar.dart';
+import 'package:islamic_utility/src/core/vsop87_solar.dart';
 import 'package:islamic_utility/src/models/coordinates.dart';
 import 'package:islamic_utility/src/models/solar_observer_model.dart';
 
@@ -13,9 +14,15 @@ class SolarTime {
   }) : observer = coordinates,
        julianDayValue = julianDay(date.year, date.month, date.day, 0),
        date = DateTime.utc(date.year, date.month, date.day) {
-    solar = SolarCoordinates(julianDayValue);
-    prevSolar = SolarCoordinates(julianDayValue - 1);
-    nextSolar = SolarCoordinates(julianDayValue + 1);
+    if (observerModel == SolarObserverModel.topocentric) {
+      solar = vsop87SolarCoordinates(julianDayValue);
+      prevSolar = vsop87SolarCoordinates(julianDayValue - 1);
+      nextSolar = vsop87SolarCoordinates(julianDayValue + 1);
+    } else {
+      solar = SolarCoordinates(julianDayValue);
+      prevSolar = SolarCoordinates(julianDayValue - 1);
+      nextSolar = SolarCoordinates(julianDayValue + 1);
+    }
 
     approxTransit = approximateTransit(
       observer.longitude,

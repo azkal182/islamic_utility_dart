@@ -1,0 +1,994 @@
+{
+  "candidate_id": "f5-vsop87d-3pt-4term-nutation-espenak-dt-v3",
+  "active_git_branch": "exp/f5-vsop87-candidate",
+  "active_git_head": "1a8615f8227b649768613fd7497f42a3605d3f08",
+  "active_engine_source_sha256": "bd02d6ec071c71f63623e96c740b2b9b4e71491c8d46ab07153201dc28381f33",
+  "script_sha256": "7d63534476f586223291fc85712870b08dee7bb998850825344b0ed6cd68d6c6",
+  "model_description": {
+    "solar_ephemeris": "Compact VSOP87D Earth heliocentric longitude (29 terms: L0..L5) and latitude (6 terms: B0..B1), evaluated at 3 daily points (jd-1, jd, jd+1) with quadratic interpolation.",
+    "nutation": "4-term Meeus nutation approximation (dPsi, dEps).",
+    "aberration": "Distance-dependent aberration (-20.4898 arcsec / R).",
+    "time_scale": "UTC approximated as UT1 (|UT1 - UTC| <= 0.9s not tabulated); TT = UT1 + Delta T via piecewise Espenak & Meeus (2006) polynomial.",
+    "observer_correction": "NREL-style topocentric parallax and WGS84 ellipsoid flattening."
+  },
+  "delta_t_continuity": {
+    "1800.00": 13.72,
+    "1859.99": 7.566,
+    "1860.00": 7.62,
+    "1899.99": -2.716,
+    "1900.00": -2.79,
+    "1919.99": 21.185,
+    "1920.00": 21.2,
+    "1940.99": 24.768,
+    "1941.00": 24.773,
+    "1960.99": 33.546,
+    "1961.00": 33.58,
+    "1985.99": 54.863,
+    "1986.00": 54.878,
+    "2004.99": 64.718,
+    "2005.00": 64.671,
+    "2026.00": 75.075,
+    "2049.99": 92.992,
+    "2050.00": 93.0,
+    "2100.00": 202.74,
+    "2149.99": 328.453,
+    "2150.00": 328.48
+  },
+  "astronomical_fixtures": {
+    "f3_jpl_holdout": {
+      "path": "test/data/reference/astronomy/f3-jpl-holdout.json",
+      "sha256": "ecf620af55ef965ddd8e3dfc09a39363a44f3150e8274d623861f94e58e21f27",
+      "records": 32,
+      "required_events": [
+        "transit",
+        "sunrise",
+        "sunset",
+        "asr_shafii",
+        "fajr_18",
+        "isha_17",
+        "dhuha_4_5"
+      ],
+      "civil_window_misses": 0,
+      "events": {
+        "transit": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0065,
+          "mae_sec": 0.049,
+          "p95_sec": 0.0877,
+          "max_sec": 0.0883
+        },
+        "sunrise": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0267,
+          "mae_sec": 0.0596,
+          "p95_sec": 0.0889,
+          "max_sec": 0.0917
+        },
+        "sunset": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0279,
+          "mae_sec": 0.0588,
+          "p95_sec": 0.0904,
+          "max_sec": 0.0925
+        },
+        "asr_shafii": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0153,
+          "mae_sec": 0.0523,
+          "p95_sec": 0.0784,
+          "max_sec": 0.0812
+        },
+        "fajr_18": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.033,
+          "mae_sec": 0.0617,
+          "p95_sec": 0.0941,
+          "max_sec": 0.0971
+        },
+        "isha_17": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0338,
+          "mae_sec": 0.0627,
+          "p95_sec": 0.0978,
+          "max_sec": 0.1005
+        },
+        "dhuha_4_5": {
+          "total": 32,
+          "matched_available": 32,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0247,
+          "mae_sec": 0.0589,
+          "p95_sec": 0.0874,
+          "max_sec": 0.0902
+        }
+      }
+    },
+    "f4_topocentric_holdout": {
+      "path": "test/data/reference/astronomy/f4-topocentric-holdout.json",
+      "sha256": "4832511993347c1aa5d0b00f5314707e039ef964c5b8de6fd06a30b9bbd5d906",
+      "records": 24,
+      "required_events": [
+        "transit",
+        "sunrise",
+        "sunset",
+        "asr_shafii",
+        "fajr_18",
+        "isha_17",
+        "dhuha_4_5"
+      ],
+      "civil_window_misses": 0,
+      "events": {
+        "transit": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0562,
+          "mae_sec": 0.0659,
+          "p95_sec": 0.1521,
+          "max_sec": 0.1548
+        },
+        "sunrise": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0787,
+          "mae_sec": 0.0795,
+          "p95_sec": 0.1789,
+          "max_sec": 0.192
+        },
+        "sunset": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.076,
+          "mae_sec": 0.0761,
+          "p95_sec": 0.1726,
+          "max_sec": 0.1916
+        },
+        "asr_shafii": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0647,
+          "mae_sec": 0.0687,
+          "p95_sec": 0.1698,
+          "max_sec": 0.1747
+        },
+        "fajr_18": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0853,
+          "mae_sec": 0.0857,
+          "p95_sec": 0.187,
+          "max_sec": 0.2029
+        },
+        "isha_17": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0816,
+          "mae_sec": 0.0816,
+          "p95_sec": 0.1772,
+          "max_sec": 0.1964
+        },
+        "dhuha_4_5": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0766,
+          "mae_sec": 0.078,
+          "p95_sec": 0.1764,
+          "max_sec": 0.1893
+        }
+      }
+    },
+    "f5_unseen_jpl_holdout": {
+      "path": "test/data/reference/astronomy/f5-unseen-jpl-holdout.json",
+      "sha256": "cf77d36761d853bb61138d5f90648649cd1ef8133b87e5e959fcb082e647c883",
+      "records": 40,
+      "required_events": [
+        "transit",
+        "sunrise",
+        "sunset",
+        "asr_shafii",
+        "fajr_18",
+        "isha_17",
+        "dhuha_4_5"
+      ],
+      "civil_window_misses": 0,
+      "events": {
+        "transit": {
+          "total": 40,
+          "matched_available": 40,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.2145,
+          "mae_sec": 0.2537,
+          "p95_sec": 0.5179,
+          "max_sec": 0.5231
+        },
+        "sunrise": {
+          "total": 40,
+          "matched_available": 40,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.1962,
+          "mae_sec": 0.2589,
+          "p95_sec": 0.5291,
+          "max_sec": 0.5972
+        },
+        "sunset": {
+          "total": 40,
+          "matched_available": 40,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.191,
+          "mae_sec": 0.2427,
+          "p95_sec": 0.5024,
+          "max_sec": 0.5508
+        },
+        "asr_shafii": {
+          "total": 40,
+          "matched_available": 40,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.2062,
+          "mae_sec": 0.2476,
+          "p95_sec": 0.5097,
+          "max_sec": 0.537
+        },
+        "fajr_18": {
+          "total": 40,
+          "matched_available": 35,
+          "matched_unavailable": 5,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.1568,
+          "mae_sec": 0.2332,
+          "p95_sec": 0.4978,
+          "max_sec": 0.537
+        },
+        "isha_17": {
+          "total": 40,
+          "matched_available": 35,
+          "matched_unavailable": 5,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.1654,
+          "mae_sec": 0.2262,
+          "p95_sec": 0.4956,
+          "max_sec": 0.5367
+        },
+        "dhuha_4_5": {
+          "total": 40,
+          "matched_available": 39,
+          "matched_unavailable": 1,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": -0.202,
+          "mae_sec": 0.2635,
+          "p95_sec": 0.5676,
+          "max_sec": 0.5829
+        }
+      }
+    },
+    "f3_elevation_diagnostic": {
+      "path": "test/data/reference/astronomy/f3-jpl-elevation-diagnostic.json",
+      "sha256": "9bf77ea4bf1ad0e0641cfaed848c11ae19c9487c9ffc198e0ca8c52adf464666",
+      "records": 24,
+      "required_events": [
+        "transit",
+        "sunrise",
+        "sunset"
+      ],
+      "civil_window_misses": 0,
+      "events": {
+        "transit": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0345,
+          "mae_sec": 0.0345,
+          "p95_sec": 0.0621,
+          "max_sec": 0.0621
+        },
+        "sunrise": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0577,
+          "mae_sec": 0.0577,
+          "p95_sec": 0.0849,
+          "max_sec": 0.085
+        },
+        "sunset": {
+          "total": 24,
+          "matched_available": 24,
+          "matched_unavailable": 0,
+          "oracle_only_available": 0,
+          "candidate_only_available": 0,
+          "missing_required_keys": 0,
+          "solver_errors": 0,
+          "date_mismatches": 0,
+          "bias_sec": 0.0563,
+          "mae_sec": 0.0563,
+          "p95_sec": 0.0868,
+          "max_sec": 0.0869
+        }
+      }
+    },
+    "f1_civil_transits": {
+      "path": "test/data/reference/astronomy/f1-civil-transits.json",
+      "sha256": "e0453ba36dfab39fb7788b92c8c18e3ae05f9ce2953d72ee0a790d96d43acd96",
+      "records": 72,
+      "civil_window_misses": 0,
+      "transit": {
+        "total": 72,
+        "matched_available": 72,
+        "matched_unavailable": 0,
+        "oracle_only_available": 0,
+        "candidate_only_available": 0,
+        "missing_required_keys": 0,
+        "solver_errors": 0,
+        "date_mismatches": 0,
+        "bias_sec": 0.0107,
+        "mae_sec": 0.0588,
+        "p95_sec": 0.127,
+        "max_sec": 0.1327
+      }
+    },
+    "f4_polar_oracle": {
+      "path": "test/data/reference/astronomy/f4-polar-oracle.json",
+      "sha256": "a23851e6e33866f9d862d09c2fc36b6990986a9d9196d67ef456a7b269611d68",
+      "records": 32,
+      "summary": {
+        "total": 128,
+        "matched_available": 92,
+        "matched_unavailable": 36,
+        "oracle_only_available": 0,
+        "candidate_only_available": 0,
+        "missing_required_keys": 0,
+        "solver_errors": 0,
+        "date_mismatches": 0,
+        "bias_sec": 0.0618,
+        "mae_sec": 0.0905,
+        "p95_sec": 0.247,
+        "max_sec": 0.2861
+      }
+    },
+    "f4_near_grazing_oracle": {
+      "path": "test/data/reference/astronomy/f4-near-grazing-oracle.json",
+      "sha256": "11ec84b28784549300fac09db2cd80dbb3e564826abfb54c866c79dde6814764",
+      "records": 16,
+      "summary": {
+        "total": 64,
+        "matched_available": 28,
+        "matched_unavailable": 36,
+        "oracle_only_available": 0,
+        "candidate_only_available": 0,
+        "missing_required_keys": 0,
+        "solver_errors": 0,
+        "date_mismatches": 0,
+        "bias_sec": 0.0594,
+        "mae_sec": 0.255,
+        "p95_sec": 1.0039,
+        "max_sec": 2.1437
+      }
+    }
+  },
+  "lfnu_comparisons": {
+    "jepara": {
+      "path": "test/data/reference/lfnu/jepara-2026-2027/nu_jepara_prayer_times_2026-10_to_2027-12.json",
+      "sha256": "43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14",
+      "days": 457,
+      "variants": {
+        "F4_meeus_topo_reference": {
+          "B00_nearest": {
+            "total_mismatch": 1547,
+            "diagnostic_mismatch": 1035,
+            "holdout_mismatch": 512,
+            "non_asr_mismatch": 1331,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 208,
+              "fajr": 208,
+              "sunrise": 7,
+              "duha": 239,
+              "dhuhr": 217,
+              "asr": 216,
+              "maghrib": 243,
+              "isha": 209
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 337,
+            "diagnostic_mismatch": 207,
+            "holdout_mismatch": 130,
+            "non_asr_mismatch": 287,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 12,
+              "fajr": 12,
+              "sunrise": 235,
+              "duha": 16,
+              "dhuhr": 5,
+              "asr": 50,
+              "maghrib": 2,
+              "isha": 5
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 109,
+            "diagnostic_mismatch": 56,
+            "holdout_mismatch": 53,
+            "non_asr_mismatch": 59,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 12,
+              "fajr": 12,
+              "sunrise": 7,
+              "duha": 16,
+              "dhuhr": 5,
+              "asr": 50,
+              "maghrib": 2,
+              "isha": 5
+            }
+          }
+        },
+        "active_PrayerTimes_topo": {
+          "B00_nearest": {
+            "total_mismatch": 1570,
+            "diagnostic_mismatch": 1048,
+            "holdout_mismatch": 522,
+            "non_asr_mismatch": 1353,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 211,
+              "fajr": 211,
+              "sunrise": 5,
+              "duha": 242,
+              "dhuhr": 223,
+              "asr": 217,
+              "maghrib": 251,
+              "isha": 210
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 339,
+            "diagnostic_mismatch": 210,
+            "holdout_mismatch": 129,
+            "non_asr_mismatch": 289,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 11,
+              "fajr": 11,
+              "sunrise": 235,
+              "duha": 14,
+              "dhuhr": 4,
+              "asr": 50,
+              "maghrib": 7,
+              "isha": 7
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 109,
+            "diagnostic_mismatch": 57,
+            "holdout_mismatch": 52,
+            "non_asr_mismatch": 59,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 11,
+              "fajr": 11,
+              "sunrise": 5,
+              "duha": 14,
+              "dhuhr": 4,
+              "asr": 50,
+              "maghrib": 7,
+              "isha": 7
+            }
+          }
+        },
+        "F5_vsop87_3pt_topo": {
+          "B00_nearest": {
+            "total_mismatch": 1570,
+            "diagnostic_mismatch": 1048,
+            "holdout_mismatch": 522,
+            "non_asr_mismatch": 1353,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 211,
+              "fajr": 211,
+              "sunrise": 5,
+              "duha": 242,
+              "dhuhr": 223,
+              "asr": 217,
+              "maghrib": 251,
+              "isha": 210
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 339,
+            "diagnostic_mismatch": 210,
+            "holdout_mismatch": 129,
+            "non_asr_mismatch": 289,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 11,
+              "fajr": 11,
+              "sunrise": 235,
+              "duha": 14,
+              "dhuhr": 4,
+              "asr": 50,
+              "maghrib": 7,
+              "isha": 7
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 109,
+            "diagnostic_mismatch": 57,
+            "holdout_mismatch": 52,
+            "non_asr_mismatch": 59,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 11,
+              "fajr": 11,
+              "sunrise": 5,
+              "duha": 14,
+              "dhuhr": 4,
+              "asr": 50,
+              "maghrib": 7,
+              "isha": 7
+            }
+          }
+        },
+        "F5_vsop87_3pt_geo": {
+          "B00_nearest": {
+            "total_mismatch": 1562,
+            "diagnostic_mismatch": 1045,
+            "holdout_mismatch": 517,
+            "non_asr_mismatch": 1348,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 213,
+              "fajr": 213,
+              "sunrise": 5,
+              "duha": 245,
+              "dhuhr": 223,
+              "asr": 214,
+              "maghrib": 242,
+              "isha": 207
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 314,
+            "diagnostic_mismatch": 195,
+            "holdout_mismatch": 119,
+            "non_asr_mismatch": 263,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 3,
+              "fajr": 3,
+              "sunrise": 229,
+              "duha": 10,
+              "dhuhr": 4,
+              "asr": 51,
+              "maghrib": 8,
+              "isha": 6
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 90,
+            "diagnostic_mismatch": 49,
+            "holdout_mismatch": 41,
+            "non_asr_mismatch": 39,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 3,
+              "fajr": 3,
+              "sunrise": 5,
+              "duha": 10,
+              "dhuhr": 4,
+              "asr": 51,
+              "maghrib": 8,
+              "isha": 6
+            }
+          }
+        }
+      }
+    },
+    "bangsri": {
+      "path": "test/data/reference/lfnu/bangsri-2026.json",
+      "sha256": "01f39134d98c1195173c92990971b4f453e61cd690bbaf29e25dea9fa57bc648",
+      "days": 365,
+      "variants": {
+        "F4_meeus_topo_reference": {
+          "B00_nearest": {
+            "total_mismatch": 1195,
+            "diagnostic_mismatch": 1195,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 1015,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 159,
+              "fajr": 159,
+              "sunrise": 6,
+              "duha": 160,
+              "dhuhr": 181,
+              "asr": 180,
+              "maghrib": 181,
+              "isha": 169
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 256,
+            "diagnostic_mismatch": 256,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 225,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 7,
+              "fajr": 7,
+              "sunrise": 188,
+              "duha": 14,
+              "dhuhr": 5,
+              "asr": 31,
+              "maghrib": 2,
+              "isha": 2
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 74,
+            "diagnostic_mismatch": 74,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 43,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 7,
+              "fajr": 7,
+              "sunrise": 6,
+              "duha": 14,
+              "dhuhr": 5,
+              "asr": 31,
+              "maghrib": 2,
+              "isha": 2
+            }
+          }
+        },
+        "active_PrayerTimes_topo": {
+          "B00_nearest": {
+            "total_mismatch": 1232,
+            "diagnostic_mismatch": 1232,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 1045,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 166,
+              "fajr": 166,
+              "sunrise": 3,
+              "duha": 166,
+              "dhuhr": 183,
+              "asr": 187,
+              "maghrib": 186,
+              "isha": 175
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 234,
+            "diagnostic_mismatch": 234,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 203,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 185,
+              "duha": 5,
+              "dhuhr": 2,
+              "asr": 31,
+              "maghrib": 4,
+              "isha": 3
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 52,
+            "diagnostic_mismatch": 52,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 21,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 3,
+              "duha": 5,
+              "dhuhr": 2,
+              "asr": 31,
+              "maghrib": 4,
+              "isha": 3
+            }
+          }
+        },
+        "F5_vsop87_3pt_topo": {
+          "B00_nearest": {
+            "total_mismatch": 1232,
+            "diagnostic_mismatch": 1232,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 1045,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 166,
+              "fajr": 166,
+              "sunrise": 3,
+              "duha": 166,
+              "dhuhr": 183,
+              "asr": 187,
+              "maghrib": 186,
+              "isha": 175
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 234,
+            "diagnostic_mismatch": 234,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 203,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 185,
+              "duha": 5,
+              "dhuhr": 2,
+              "asr": 31,
+              "maghrib": 4,
+              "isha": 3
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 52,
+            "diagnostic_mismatch": 52,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 21,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 3,
+              "duha": 5,
+              "dhuhr": 2,
+              "asr": 31,
+              "maghrib": 4,
+              "isha": 3
+            }
+          }
+        },
+        "F5_vsop87_3pt_geo": {
+          "B00_nearest": {
+            "total_mismatch": 1225,
+            "diagnostic_mismatch": 1225,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 1045,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 170,
+              "fajr": 170,
+              "sunrise": 4,
+              "duha": 167,
+              "dhuhr": 183,
+              "asr": 180,
+              "maghrib": 180,
+              "isha": 171
+            }
+          },
+          "diagnostic_up": {
+            "total_mismatch": 227,
+            "diagnostic_mismatch": 227,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 198,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 180,
+              "duha": 3,
+              "dhuhr": 2,
+              "asr": 29,
+              "maghrib": 5,
+              "isha": 4
+            }
+          },
+          "diagnostic_mixed": {
+            "total_mismatch": 51,
+            "diagnostic_mismatch": 51,
+            "holdout_mismatch": 0,
+            "non_asr_mismatch": 22,
+            "date_mismatches": 0,
+            "unavailable": 0,
+            "per_event": {
+              "imsak": 2,
+              "fajr": 2,
+              "sunrise": 4,
+              "duha": 3,
+              "dhuhr": 2,
+              "asr": 29,
+              "maghrib": 5,
+              "isha": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "performance_benchmark": {
+    "note": "active_prayer_times and active_solar_core reflect the currently checked-out lib/ engine (see engine_source_sha256); use scripts/benchmark_engine.dart across commits/branches for full PrayerTimes comparisons.",
+    "active_prayer_times_365d": {
+      "median_ms": 67.573,
+      "runs_ms": [
+        64.882,
+        67.573,
+        81.682,
+        121.344,
+        61.772
+      ]
+    },
+    "active_solar_core_3day_equiv_365d": {
+      "median_ms": 57.948,
+      "runs_ms": [
+        49.741,
+        53.54,
+        58.502,
+        65.441,
+        57.948
+      ]
+    },
+    "f5_vsop87_solar_core_3day_equiv_365d": {
+      "median_ms": 33.109,
+      "runs_ms": [
+        38.062,
+        33.109,
+        32.591,
+        33.248,
+        32.528
+      ]
+    }
+  }
+}

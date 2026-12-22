@@ -9,7 +9,7 @@ double topocentricAltitude(SolarTime solar, double fraction) {
   final observer = solar.observer;
   final phi = degreesToRadians(observer.latitude);
   final theta = unwindAngle(
-    solar.solar.apparentSiderealTime + 360.985647 * fraction,
+    solar.solar.apparentSiderealTime + 360.98564736629 * fraction,
   );
   final ra = unwindAngle(
     interpolateAngles(
@@ -28,16 +28,28 @@ double topocentricAltitude(SolarTime solar, double fraction) {
     )!,
   );
   final hourAngle = degreesToRadians(theta + observer.longitude - ra);
-  final century = julianCentury(solar.julianDayValue + fraction);
-  final anomaly = meanSolarAnomaly(century);
-  final eccentricity =
-      0.016708634 - century * (0.000042037 + 0.0000001267 * century);
-  final trueAnomaly = degreesToRadians(
-    anomaly + solarEquationOfTheCenter(century, anomaly),
-  );
-  final radiusAu =
-      (1.000001018 * (1 - eccentricity * eccentricity)) /
-      (1 + eccentricity * math.cos(trueAnomaly));
+  final double radiusAu;
+  if (solar.solar.radiusAu != null &&
+      solar.prevSolar.radiusAu != null &&
+      solar.nextSolar.radiusAu != null) {
+    radiusAu = interpolate(
+      solar.solar.radiusAu!,
+      solar.prevSolar.radiusAu,
+      solar.nextSolar.radiusAu!,
+      fraction,
+    )!;
+  } else {
+    final century = julianCentury(solar.julianDayValue + fraction);
+    final anomaly = meanSolarAnomaly(century);
+    final eccentricity =
+        0.016708634 - century * (0.000042037 + 0.0000001267 * century);
+    final trueAnomaly = degreesToRadians(
+      anomaly + solarEquationOfTheCenter(century, anomaly),
+    );
+    radiusAu =
+        (1.000001018 * (1 - eccentricity * eccentricity)) /
+        (1 + eccentricity * math.cos(trueAnomaly));
+  }
   final parallax = degreesToRadians(8.794 / (3600 * radiusAu));
   final u = math.atan(0.99664719 * math.tan(phi));
   final x = math.cos(u) + observer.elevation / 6378140 * math.cos(phi);

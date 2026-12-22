@@ -268,11 +268,20 @@ class SolarCoordinates {
         ((dPsi * 3600) *
             math.cos(degreesToRadians(epsilon0 + dEpsilon)) /
             3600);
+    radiusAu = null;
   }
+
+  SolarCoordinates.fromValues({
+    required this.declination,
+    required this.rightAscension,
+    required this.apparentSiderealTime,
+    this.radiusAu,
+  });
 
   late double declination;
   late double rightAscension;
   late double apparentSiderealTime;
+  late double? radiusAu;
 }
 
 class TimeComponents {

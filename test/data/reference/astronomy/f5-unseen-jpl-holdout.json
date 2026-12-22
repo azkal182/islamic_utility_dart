@@ -1,0 +1,979 @@
+{
+  "fixture_role": "F5 unseen holdout: locations, years (1995-2040), and elevations (5-3640m) never used in F1-F4",
+  "source": "NASA/JPL DE421 planetary ephemeris, evaluated with Skyfield",
+  "skyfield_version": "1.55",
+  "tzdata_version": "2026.6",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "generator_sha256": "2c95f459d20a6f89063c12efa4596c46bbc245322e4fec4dfb52703e7fe7cc88",
+  "assumptions": {
+    "horizon_model": "Engine elevation-aware horizon -(50 + 1.76*sqrt(h))/60 deg used as matched target.",
+    "fajr_solar_center_altitude_degrees": -18.0,
+    "isha_solar_center_altitude_degrees": -17.0,
+    "dhuha_solar_center_altitude_degrees": 4.5,
+    "asr_shadow_factor": 1.0,
+    "atmospheric_refraction": "Zero-pressure topocentric apparent altitude; horizon target encodes standard refraction+semidiameter+dip.",
+    "rounding": "UTC microsecond ISO-8601; no minute rounding."
+  },
+  "records": [
+    {
+      "location": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "elevation_m": 2850.0,
+      "horizon_degrees": -2.399304810297926,
+      "civil_timezone": "America/Guayaquil",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T05:00:00.000000Z",
+        "start": "1995-03-21T05:00:00.000000Z",
+        "end": "1995-03-22T05:00:00.000000Z",
+        "next_end": "1995-03-23T05:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T17:21:08.052618Z",
+        "sunrise": "1995-03-21T11:11:37.489549Z",
+        "sunset": "1995-03-21T23:30:38.420432Z",
+        "asr_shafii": "1995-03-21T20:21:56.153461Z",
+        "fajr_18": "1995-03-21T10:09:14.027296Z",
+        "isha_17": "1995-03-22T00:29:01.947750Z",
+        "dhuha_4_5": "1995-03-21T11:39:13.001031Z"
+      }
+    },
+    {
+      "location": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "elevation_m": 2850.0,
+      "horizon_degrees": -2.399304810297926,
+      "civil_timezone": "America/Guayaquil",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T05:00:00.000000Z",
+        "start": "2003-06-21T05:00:00.000000Z",
+        "end": "2003-06-22T05:00:00.000000Z",
+        "next_end": "2003-06-23T05:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T17:15:35.586209Z",
+        "sunrise": "2003-06-21T11:05:23.995269Z",
+        "sunset": "2003-06-21T23:25:47.129167Z",
+        "asr_shafii": "2003-06-21T20:41:13.373300Z",
+        "fajr_18": "2003-06-21T09:57:08.291182Z",
+        "isha_17": "2003-06-22T00:29:38.855439Z",
+        "dhuha_4_5": "2003-06-21T11:35:29.353874Z"
+      }
+    },
+    {
+      "location": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "elevation_m": 2850.0,
+      "horizon_degrees": -2.399304810297926,
+      "civil_timezone": "America/Guayaquil",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T05:00:00.000000Z",
+        "start": "2021-09-22T05:00:00.000000Z",
+        "end": "2021-09-23T05:00:00.000000Z",
+        "next_end": "2021-09-24T05:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T17:06:25.473415Z",
+        "sunrise": "2021-09-22T10:56:55.738528Z",
+        "sunset": "2021-09-22T23:15:55.321691Z",
+        "asr_shafii": "2021-09-22T20:06:48.330560Z",
+        "fajr_18": "2021-09-22T09:54:32.441834Z",
+        "isha_17": "2021-09-23T00:14:18.687274Z",
+        "dhuha_4_5": "2021-09-22T11:24:31.173797Z"
+      }
+    },
+    {
+      "location": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "elevation_m": 2850.0,
+      "horizon_degrees": -2.399304810297926,
+      "civil_timezone": "America/Guayaquil",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T05:00:00.000000Z",
+        "start": "2031-12-21T05:00:00.000000Z",
+        "end": "2031-12-22T05:00:00.000000Z",
+        "next_end": "2031-12-23T05:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T17:11:55.767016Z",
+        "sunrise": "2031-12-21T11:01:02.273718Z",
+        "sunset": "2031-12-21T23:22:49.221726Z",
+        "asr_shafii": "2031-12-21T20:37:45.268178Z",
+        "fajr_18": "2031-12-21T09:52:43.741051Z",
+        "isha_17": "2031-12-22T00:26:43.522702Z",
+        "dhuha_4_5": "2031-12-21T11:31:07.775756Z"
+      }
+    },
+    {
+      "location": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "elevation_m": 2850.0,
+      "horizon_degrees": -2.399304810297926,
+      "civil_timezone": "America/Guayaquil",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T05:00:00.000000Z",
+        "start": "2040-05-01T05:00:00.000000Z",
+        "end": "2040-05-02T05:00:00.000000Z",
+        "next_end": "2040-05-03T05:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T17:10:53.328288Z",
+        "sunrise": "2040-05-01T11:01:10.430812Z",
+        "sunset": "2040-05-01T23:20:36.531099Z",
+        "asr_shafii": "2040-05-01T20:31:43.657172Z",
+        "fajr_18": "2040-05-01T09:56:23.441192Z",
+        "isha_17": "2040-05-02T00:21:17.130285Z",
+        "dhuha_4_5": "2040-05-01T11:29:47.438798Z"
+      }
+    },
+    {
+      "location": "La Paz",
+      "latitude": -16.4897,
+      "longitude": -68.1193,
+      "elevation_m": 3640.0,
+      "horizon_degrees": -2.6030841004691405,
+      "civil_timezone": "America/La_Paz",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T04:00:00.000000Z",
+        "start": "1995-03-21T04:00:00.000000Z",
+        "end": "1995-03-22T04:00:00.000000Z",
+        "next_end": "1995-03-23T04:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T16:39:44.927040Z",
+        "sunrise": "1995-03-21T10:29:08.228180Z",
+        "sunset": "1995-03-21T22:50:07.135845Z",
+        "asr_shafii": "1995-03-21T20:01:21.531635Z",
+        "fajr_18": "1995-03-21T09:24:47.663384Z",
+        "isha_17": "1995-03-21T23:50:13.218534Z",
+        "dhuha_4_5": "1995-03-21T10:58:46.451981Z"
+      }
+    },
+    {
+      "location": "La Paz",
+      "latitude": -16.4897,
+      "longitude": -68.1193,
+      "elevation_m": 3640.0,
+      "horizon_degrees": -2.6030841004691405,
+      "civil_timezone": "America/La_Paz",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T04:00:00.000000Z",
+        "start": "2003-06-21T04:00:00.000000Z",
+        "end": "2003-06-22T04:00:00.000000Z",
+        "next_end": "2003-06-23T04:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T16:34:11.570111Z",
+        "sunrise": "2003-06-21T10:51:45.054999Z",
+        "sunset": "2003-06-21T22:16:38.009034Z",
+        "asr_shafii": "2003-06-21T19:45:22.890390Z",
+        "fajr_18": "2003-06-21T09:42:37.118372Z",
+        "isha_17": "2003-06-21T23:21:19.577593Z",
+        "dhuha_4_5": "2003-06-21T11:24:24.697544Z"
+      }
+    },
+    {
+      "location": "La Paz",
+      "latitude": -16.4897,
+      "longitude": -68.1193,
+      "elevation_m": 3640.0,
+      "horizon_degrees": -2.6030841004691405,
+      "civil_timezone": "America/La_Paz",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T04:00:00.000000Z",
+        "start": "2021-09-22T04:00:00.000000Z",
+        "end": "2021-09-23T04:00:00.000000Z",
+        "next_end": "2021-09-24T04:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T16:25:02.441218Z",
+        "sunrise": "2021-09-22T10:14:27.416795Z",
+        "sunset": "2021-09-22T22:35:51.669906Z",
+        "asr_shafii": "2021-09-22T19:46:46.555114Z",
+        "fajr_18": "2021-09-22T09:10:09.663571Z",
+        "isha_17": "2021-09-22T23:36:01.342857Z",
+        "dhuha_4_5": "2021-09-22T10:44:04.425051Z"
+      }
+    },
+    {
+      "location": "La Paz",
+      "latitude": -16.4897,
+      "longitude": -68.1193,
+      "elevation_m": 3640.0,
+      "horizon_degrees": -2.6030841004691405,
+      "civil_timezone": "America/La_Paz",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T04:00:00.000000Z",
+        "start": "2031-12-21T04:00:00.000000Z",
+        "end": "2031-12-22T04:00:00.000000Z",
+        "next_end": "2031-12-23T04:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T16:30:31.268724Z",
+        "sunrise": "2031-12-21T09:48:56.098800Z",
+        "sunset": "2031-12-21T23:12:06.551637Z",
+        "asr_shafii": "2031-12-21T19:54:57.453705Z",
+        "fajr_18": "2031-12-21T08:35:45.071101Z",
+        "isha_17": "2031-12-22T00:20:22.818431Z",
+        "dhuha_4_5": "2031-12-21T10:21:26.299924Z"
+      }
+    },
+    {
+      "location": "La Paz",
+      "latitude": -16.4897,
+      "longitude": -68.1193,
+      "elevation_m": 3640.0,
+      "horizon_degrees": -2.6030841004691405,
+      "civil_timezone": "America/La_Paz",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T04:00:00.000000Z",
+        "start": "2040-05-01T04:00:00.000000Z",
+        "end": "2040-05-02T04:00:00.000000Z",
+        "next_end": "2040-05-03T04:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T16:29:29.878954Z",
+        "sunrise": "2040-05-01T10:36:52.761972Z",
+        "sunset": "2040-05-01T22:21:56.304625Z",
+        "asr_shafii": "2040-05-01T19:47:26.924754Z",
+        "fajr_18": "2040-05-01T09:30:54.235717Z",
+        "isha_17": "2040-05-01T23:23:40.468645Z",
+        "dhuha_4_5": "2040-05-01T11:07:45.721108Z"
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "elevation_m": 20.0,
+      "horizon_degrees": -0.9645159880133211,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T03:00:00.000000Z",
+        "start": "1995-03-21T03:00:00.000000Z",
+        "end": "1995-03-22T03:00:00.000000Z",
+        "next_end": "1995-03-23T03:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T16:40:28.997732Z",
+        "sunrise": "1995-03-21T10:34:39.652687Z",
+        "sunset": "1995-03-21T22:45:10.143577Z",
+        "asr_shafii": "1995-03-21T19:52:58.073321Z",
+        "fajr_18": "1995-03-21T08:31:37.209849Z",
+        "isha_17": "1995-03-22T00:39:51.946907Z",
+        "dhuha_4_5": "1995-03-21T11:12:42.433465Z"
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "elevation_m": 20.0,
+      "horizon_degrees": -0.9645159880133211,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T03:00:00.000000Z",
+        "start": "2003-06-21T03:00:00.000000Z",
+        "end": "2003-06-22T03:00:00.000000Z",
+        "next_end": "2003-06-23T03:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T16:34:55.655851Z",
+        "sunrise": "2003-06-21T12:57:30.878998Z",
+        "sunset": "2003-06-21T20:12:20.291044Z",
+        "asr_shafii": "2003-06-21T17:57:30.745583Z",
+        "fajr_18": "2003-06-21T10:41:50.415008Z",
+        "isha_17": "2003-06-21T22:20:47.355964Z",
+        "dhuha_4_5": "2003-06-21T13:53:51.287032Z"
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "elevation_m": 20.0,
+      "horizon_degrees": -0.9645159880133211,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T03:00:00.000000Z",
+        "start": "2021-09-22T03:00:00.000000Z",
+        "end": "2021-09-23T03:00:00.000000Z",
+        "next_end": "2021-09-24T03:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T16:25:46.510301Z",
+        "sunrise": "2021-09-22T10:20:00.957191Z",
+        "sunset": "2021-09-22T22:32:39.393545Z",
+        "asr_shafii": "2021-09-22T19:39:46.737931Z",
+        "fajr_18": "2021-09-22T08:17:26.176378Z",
+        "isha_17": "2021-09-23T00:28:06.287700Z",
+        "dhuha_4_5": "2021-09-22T10:57:56.573838Z"
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "elevation_m": 20.0,
+      "horizon_degrees": -0.9645159880133211,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T03:00:00.000000Z",
+        "start": "2031-12-21T03:00:00.000000Z",
+        "end": "2031-12-22T03:00:00.000000Z",
+        "next_end": "2031-12-23T03:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T16:31:15.362953Z",
+        "sunrise": "2031-12-21T07:50:04.198701Z",
+        "sunset": "2031-12-22T01:12:27.699616Z",
+        "asr_shafii": "2031-12-21T21:01:10.256624Z",
+        "fajr_18": null,
+        "isha_17": null,
+        "dhuha_4_5": "2031-12-21T08:40:00.056441Z"
+      }
+    },
+    {
+      "location": "Ushuaia",
+      "latitude": -54.8019,
+      "longitude": -68.303,
+      "elevation_m": 20.0,
+      "horizon_degrees": -0.9645159880133211,
+      "civil_timezone": "America/Argentina/Ushuaia",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T03:00:00.000000Z",
+        "start": "2040-05-01T03:00:00.000000Z",
+        "end": "2040-05-02T03:00:00.000000Z",
+        "next_end": "2040-05-03T03:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T16:30:13.955159Z",
+        "sunrise": "2040-05-01T11:54:22.546893Z",
+        "sunset": "2040-05-01T21:05:20.873877Z",
+        "asr_shafii": "2040-05-01T18:36:34.704651Z",
+        "fajr_18": "2040-05-01T09:51:42.969325Z",
+        "isha_17": "2040-05-01T23:00:53.763209Z",
+        "dhuha_4_5": "2040-05-01T12:38:25.220956Z"
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "elevation_m": 14.0,
+      "horizon_degrees": -0.9430886166787023,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T00:00:00.000000Z",
+        "start": "1995-03-21T00:00:00.000000Z",
+        "end": "1995-03-22T00:00:00.000000Z",
+        "next_end": "1995-03-23T00:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T13:35:04.805807Z",
+        "sunrise": "1995-03-21T07:25:49.200906Z",
+        "sunset": "1995-03-21T19:46:01.024740Z",
+        "asr_shafii": "1995-03-21T16:35:09.580823Z",
+        "fajr_18": "1995-03-21T04:34:16.355881Z",
+        "isha_17": "1995-03-21T22:27:05.246839Z",
+        "dhuha_4_5": "1995-03-21T08:15:47.858375Z"
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "elevation_m": 14.0,
+      "horizon_degrees": -0.9430886166787023,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T00:00:00.000000Z",
+        "start": "2003-06-21T00:00:00.000000Z",
+        "end": "2003-06-22T00:00:00.000000Z",
+        "next_end": "2003-06-23T00:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T13:29:27.475856Z",
+        "sunrise": "2003-06-21T02:51:59.312890Z",
+        "sunset": "2003-06-22T00:06:58.072853Z",
+        "asr_shafii": "2003-06-21T18:22:22.128371Z",
+        "fajr_18": null,
+        "isha_17": null,
+        "dhuha_4_5": "2003-06-21T04:32:09.334620Z"
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "elevation_m": 14.0,
+      "horizon_degrees": -0.9430886166787023,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T00:00:00.000000Z",
+        "start": "2021-09-22T00:00:00.000000Z",
+        "end": "2021-09-23T00:00:00.000000Z",
+        "next_end": "2021-09-24T00:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T13:20:22.739375Z",
+        "sunrise": "2021-09-22T07:10:12.570371Z",
+        "sunset": "2021-09-22T19:28:54.008421Z",
+        "asr_shafii": "2021-09-22T16:18:49.343195Z",
+        "fajr_18": "2021-09-22T04:17:10.086552Z",
+        "isha_17": "2021-09-22T22:08:07.936750Z",
+        "dhuha_4_5": "2021-09-22T08:00:24.019724Z"
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "elevation_m": 14.0,
+      "horizon_degrees": -0.9430886166787023,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T00:00:00.000000Z",
+        "start": "2031-12-21T00:00:00.000000Z",
+        "end": "2031-12-22T00:00:00.000000Z",
+        "next_end": "2031-12-23T00:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T13:25:45.023324Z",
+        "sunrise": "2031-12-21T11:20:01.492410Z",
+        "sunset": "2031-12-21T15:31:27.729691Z",
+        "asr_shafii": "2031-12-21T13:46:41.096835Z",
+        "fajr_18": "2031-12-21T07:53:41.765498Z",
+        "isha_17": "2031-12-21T18:48:09.016199Z",
+        "dhuha_4_5": null
+      }
+    },
+    {
+      "location": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "elevation_m": 14.0,
+      "horizon_degrees": -0.9430886166787023,
+      "civil_timezone": "Atlantic/Reykjavik",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T00:00:00.000000Z",
+        "start": "2040-05-01T00:00:00.000000Z",
+        "end": "2040-05-02T00:00:00.000000Z",
+        "next_end": "2040-05-03T00:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T13:24:48.320031Z",
+        "sunrise": "2040-05-01T04:56:47.127413Z",
+        "sunset": "2040-05-01T21:55:11.592462Z",
+        "asr_shafii": "2040-05-01T17:41:01.726325Z",
+        "fajr_18": null,
+        "isha_17": null,
+        "dhuha_4_5": "2040-05-01T05:56:16.848824Z"
+      }
+    },
+    {
+      "location": "Denver",
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "elevation_m": 1609.0,
+      "horizon_degrees": -2.0099620390477195,
+      "civil_timezone": "America/Denver",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T07:00:00.000000Z",
+        "start": "1995-03-21T07:00:00.000000Z",
+        "end": "1995-03-22T07:00:00.000000Z",
+        "next_end": "1995-03-23T07:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T19:07:12.126970Z",
+        "sunrise": "1995-03-21T12:56:14.886890Z",
+        "sunset": "1995-03-22T01:18:50.013785Z",
+        "asr_shafii": "1995-03-21T22:33:43.402068Z",
+        "fajr_18": "1995-03-21T11:31:58.423404Z",
+        "isha_17": "1995-03-22T02:37:55.887898Z",
+        "dhuha_4_5": "1995-03-21T13:30:05.384046Z"
+      }
+    },
+    {
+      "location": "Denver",
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "elevation_m": 1609.0,
+      "horizon_degrees": -2.0099620390477195,
+      "civil_timezone": "America/Denver",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T06:00:00.000000Z",
+        "start": "2003-06-21T06:00:00.000000Z",
+        "end": "2003-06-22T06:00:00.000000Z",
+        "next_end": "2003-06-23T06:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T19:01:41.942344Z",
+        "sunrise": "2003-06-21T11:24:47.078351Z",
+        "sunset": "2003-06-22T02:38:36.778083Z",
+        "asr_shafii": "2003-06-21T22:59:52.994696Z",
+        "fajr_18": "2003-06-21T09:29:42.185171Z",
+        "isha_17": "2003-06-22T04:24:55.970956Z",
+        "dhuha_4_5": "2003-06-21T12:03:55.170292Z"
+      }
+    },
+    {
+      "location": "Denver",
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "elevation_m": 1609.0,
+      "horizon_degrees": -2.0099620390477195,
+      "civil_timezone": "America/Denver",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T06:00:00.000000Z",
+        "start": "2021-09-22T06:00:00.000000Z",
+        "end": "2021-09-23T06:00:00.000000Z",
+        "next_end": "2021-09-24T06:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T18:52:29.309024Z",
+        "sunrise": "2021-09-22T12:41:46.567438Z",
+        "sunset": "2021-09-23T01:02:32.062569Z",
+        "asr_shafii": "2021-09-22T22:17:59.537298Z",
+        "fajr_18": "2021-09-22T11:17:21.543530Z",
+        "isha_17": "2021-09-23T02:21:20.734210Z",
+        "dhuha_4_5": "2021-09-22T13:15:40.730454Z"
+      }
+    },
+    {
+      "location": "Denver",
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "elevation_m": 1609.0,
+      "horizon_degrees": -2.0099620390477195,
+      "civil_timezone": "America/Denver",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T07:00:00.000000Z",
+        "start": "2031-12-21T07:00:00.000000Z",
+        "end": "2031-12-22T07:00:00.000000Z",
+        "next_end": "2031-12-23T07:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T18:58:03.358911Z",
+        "sunrise": "2031-12-21T14:10:21.325274Z",
+        "sunset": "2031-12-21T23:45:45.132182Z",
+        "asr_shafii": "2031-12-21T21:21:03.982746Z",
+        "fajr_18": "2031-12-21T12:40:07.243835Z",
+        "isha_17": "2031-12-22T01:10:33.946488Z",
+        "dhuha_4_5": "2031-12-21T14:50:31.198744Z"
+      }
+    },
+    {
+      "location": "Denver",
+      "latitude": 39.7392,
+      "longitude": -104.9903,
+      "elevation_m": 1609.0,
+      "horizon_degrees": -2.0099620390477195,
+      "civil_timezone": "America/Denver",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T06:00:00.000000Z",
+        "start": "2040-05-01T06:00:00.000000Z",
+        "end": "2040-05-02T06:00:00.000000Z",
+        "next_end": "2040-05-03T06:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T18:56:58.234179Z",
+        "sunrise": "2040-05-01T11:53:03.597687Z",
+        "sunset": "2040-05-02T02:01:32.620140Z",
+        "asr_shafii": "2040-05-01T22:47:29.876970Z",
+        "fajr_18": "2040-05-01T10:16:30.320363Z",
+        "isha_17": "2040-05-02T03:31:53.287263Z",
+        "dhuha_4_5": "2040-05-01T12:28:52.547173Z"
+      }
+    },
+    {
+      "location": "Nairobi",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "elevation_m": 1795.0,
+      "horizon_degrees": -2.0761115829731387,
+      "civil_timezone": "Africa/Nairobi",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-19T21:00:00.000000Z",
+        "start": "1995-03-20T21:00:00.000000Z",
+        "end": "1995-03-21T21:00:00.000000Z",
+        "next_end": "1995-03-22T21:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T09:40:04.259920Z",
+        "sunrise": "1995-03-21T03:31:51.121103Z",
+        "sunset": "1995-03-21T15:48:16.257539Z",
+        "asr_shafii": "1995-03-21T12:42:44.469741Z",
+        "fajr_18": "1995-03-21T02:28:09.040876Z",
+        "isha_17": "1995-03-21T16:47:58.095955Z",
+        "dhuha_4_5": "1995-03-21T03:58:09.504097Z"
+      }
+    },
+    {
+      "location": "Nairobi",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "elevation_m": 1795.0,
+      "horizon_degrees": -2.0761115829731387,
+      "civil_timezone": "Africa/Nairobi",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-19T21:00:00.000000Z",
+        "start": "2003-06-20T21:00:00.000000Z",
+        "end": "2003-06-21T21:00:00.000000Z",
+        "next_end": "2003-06-22T21:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T09:34:21.878337Z",
+        "sunrise": "2003-06-21T03:27:30.464947Z",
+        "sunset": "2003-06-21T15:41:13.239876Z",
+        "asr_shafii": "2003-06-21T12:59:27.572788Z",
+        "fajr_18": "2003-06-21T02:17:56.002178Z",
+        "isha_17": "2003-06-21T16:46:24.490865Z",
+        "dhuha_4_5": "2003-06-21T03:56:12.093768Z"
+      }
+    },
+    {
+      "location": "Nairobi",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "elevation_m": 1795.0,
+      "horizon_degrees": -2.0761115829731387,
+      "civil_timezone": "Africa/Nairobi",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-20T21:00:00.000000Z",
+        "start": "2021-09-21T21:00:00.000000Z",
+        "end": "2021-09-22T21:00:00.000000Z",
+        "next_end": "2021-09-23T21:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T09:25:22.732250Z",
+        "sunrise": "2021-09-22T03:17:11.733242Z",
+        "sunset": "2021-09-22T15:33:34.766488Z",
+        "asr_shafii": "2021-09-22T12:28:07.526624Z",
+        "fajr_18": "2021-09-22T02:13:30.018448Z",
+        "isha_17": "2021-09-22T16:33:16.661017Z",
+        "dhuha_4_5": "2021-09-22T03:43:29.995605Z"
+      }
+    },
+    {
+      "location": "Nairobi",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "elevation_m": 1795.0,
+      "horizon_degrees": -2.0761115829731387,
+      "civil_timezone": "Africa/Nairobi",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-19T21:00:00.000000Z",
+        "start": "2031-12-20T21:00:00.000000Z",
+        "end": "2031-12-21T21:00:00.000000Z",
+        "next_end": "2031-12-22T21:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T09:30:36.689187Z",
+        "sunrise": "2031-12-21T03:19:11.886908Z",
+        "sunset": "2031-12-21T15:42:01.474987Z",
+        "asr_shafii": "2031-12-21T12:56:52.673304Z",
+        "fajr_18": "2031-12-21T02:09:20.427368Z",
+        "isha_17": "2031-12-21T16:47:27.852989Z",
+        "dhuha_4_5": "2031-12-21T03:47:52.953087Z"
+      }
+    },
+    {
+      "location": "Nairobi",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "elevation_m": 1795.0,
+      "horizon_degrees": -2.0761115829731387,
+      "civil_timezone": "Africa/Nairobi",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-29T21:00:00.000000Z",
+        "start": "2040-04-30T21:00:00.000000Z",
+        "end": "2040-05-01T21:00:00.000000Z",
+        "next_end": "2040-05-02T21:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T09:29:45.961118Z",
+        "sunrise": "2040-05-01T03:22:36.285592Z",
+        "sunset": "2040-05-01T15:36:55.115354Z",
+        "asr_shafii": "2040-05-01T12:50:49.253633Z",
+        "fajr_18": "2040-05-01T02:16:33.560760Z",
+        "isha_17": "2040-05-01T16:38:51.816624Z",
+        "dhuha_4_5": "2040-05-01T03:49:52.774462Z"
+      }
+    },
+    {
+      "location": "Anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "elevation_m": 31.0,
+      "horizon_degrees": -0.9966544213096806,
+      "civil_timezone": "America/Anchorage",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-20T09:00:00.000000Z",
+        "start": "1995-03-21T09:00:00.000000Z",
+        "end": "1995-03-22T09:00:00.000000Z",
+        "next_end": "1995-03-23T09:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T22:06:48.283366Z",
+        "sunrise": "1995-03-21T15:56:58.522471Z",
+        "sunset": "1995-03-22T04:18:06.897613Z",
+        "asr_shafii": "1995-03-22T01:13:01.769565Z",
+        "fajr_18": "1995-03-21T13:25:28.413495Z",
+        "isha_17": "1995-03-22T06:40:33.660871Z",
+        "dhuha_4_5": "1995-03-21T16:42:38.959524Z"
+      }
+    },
+    {
+      "location": "Anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "elevation_m": 31.0,
+      "horizon_degrees": -0.9966544213096806,
+      "civil_timezone": "America/Anchorage",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-20T08:00:00.000000Z",
+        "start": "2003-06-21T08:00:00.000000Z",
+        "end": "2003-06-22T08:00:00.000000Z",
+        "next_end": "2003-06-23T08:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T22:01:21.963615Z",
+        "sunrise": "2003-06-21T12:17:29.534667Z",
+        "sunset": "2003-06-22T07:45:13.762371Z",
+        "asr_shafii": "2003-06-22T02:46:17.082567Z",
+        "fajr_18": null,
+        "isha_17": null,
+        "dhuha_4_5": "2003-06-21T13:30:29.268380Z"
+      }
+    },
+    {
+      "location": "Anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "elevation_m": 31.0,
+      "horizon_degrees": -0.9966544213096806,
+      "civil_timezone": "America/Anchorage",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-21T08:00:00.000000Z",
+        "start": "2021-09-22T08:00:00.000000Z",
+        "end": "2021-09-23T08:00:00.000000Z",
+        "next_end": "2021-09-24T08:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T21:52:05.063691Z",
+        "sunrise": "2021-09-22T15:43:29.158622Z",
+        "sunset": "2021-09-23T03:59:14.081819Z",
+        "asr_shafii": "2021-09-23T00:55:29.903340Z",
+        "fajr_18": "2021-09-22T13:11:34.751214Z",
+        "isha_17": "2021-09-23T06:19:52.216033Z",
+        "dhuha_4_5": "2021-09-22T16:29:21.367343Z"
+      }
+    },
+    {
+      "location": "Anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "elevation_m": 31.0,
+      "horizon_degrees": -0.9966544213096806,
+      "civil_timezone": "America/Anchorage",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-20T09:00:00.000000Z",
+        "start": "2031-12-21T09:00:00.000000Z",
+        "end": "2031-12-22T09:00:00.000000Z",
+        "next_end": "2031-12-23T09:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T21:57:45.473231Z",
+        "sunrise": "2031-12-21T19:11:57.508533Z",
+        "sunset": "2031-12-22T00:43:33.178851Z",
+        "asr_shafii": "2031-12-21T22:41:06.900953Z",
+        "fajr_18": "2031-12-21T16:18:11.535659Z",
+        "isha_17": "2031-12-22T03:28:37.676830Z",
+        "dhuha_4_5": "2031-12-21T20:58:24.650889Z"
+      }
+    },
+    {
+      "location": "Anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "elevation_m": 31.0,
+      "horizon_degrees": -0.9966544213096806,
+      "civil_timezone": "America/Anchorage",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-30T08:00:00.000000Z",
+        "start": "2040-05-01T08:00:00.000000Z",
+        "end": "2040-05-02T08:00:00.000000Z",
+        "next_end": "2040-05-03T08:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T21:56:35.806821Z",
+        "sunrise": "2040-05-01T13:46:30.714472Z",
+        "sunset": "2040-05-02T06:08:34.808081Z",
+        "asr_shafii": "2040-05-02T02:10:01.480695Z",
+        "fajr_18": null,
+        "isha_17": null,
+        "dhuha_4_5": "2040-05-01T14:39:09.284162Z"
+      }
+    },
+    {
+      "location": "Surabaya",
+      "latitude": -7.2575,
+      "longitude": 112.7521,
+      "elevation_m": 5.0,
+      "horizon_degrees": -0.8989246606733271,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "1995-03-21",
+      "civil_window_utc": {
+        "previous_start": "1995-03-19T17:00:00.000000Z",
+        "start": "1995-03-20T17:00:00.000000Z",
+        "end": "1995-03-21T17:00:00.000000Z",
+        "next_end": "1995-03-22T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "1995-03-21T04:36:24.783366Z",
+        "sunrise": "1995-03-20T22:32:50.524364Z",
+        "sunset": "1995-03-21T10:39:52.897567Z",
+        "asr_shafii": "1995-03-21T07:48:25.775003Z",
+        "fajr_18": "1995-03-20T21:23:52.018937Z",
+        "isha_17": "1995-03-21T11:44:47.841307Z",
+        "dhuha_4_5": "1995-03-20T22:54:36.658012Z"
+      }
+    },
+    {
+      "location": "Surabaya",
+      "latitude": -7.2575,
+      "longitude": 112.7521,
+      "elevation_m": 5.0,
+      "horizon_degrees": -0.8989246606733271,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2003-06-21",
+      "civil_window_utc": {
+        "previous_start": "2003-06-19T17:00:00.000000Z",
+        "start": "2003-06-20T17:00:00.000000Z",
+        "end": "2003-06-21T17:00:00.000000Z",
+        "next_end": "2003-06-22T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2003-06-21T04:30:35.876974Z",
+        "sunrise": "2003-06-20T22:39:15.555093Z",
+        "sunset": "2003-06-21T10:21:56.080651Z",
+        "asr_shafii": "2003-06-21T07:51:41.270993Z",
+        "fajr_18": "2003-06-20T21:24:28.248381Z",
+        "isha_17": "2003-06-21T11:32:21.806791Z",
+        "dhuha_4_5": "2003-06-20T23:03:04.630443Z"
+      }
+    },
+    {
+      "location": "Surabaya",
+      "latitude": -7.2575,
+      "longitude": 112.7521,
+      "elevation_m": 5.0,
+      "horizon_degrees": -0.8989246606733271,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2021-09-22",
+      "civil_window_utc": {
+        "previous_start": "2021-09-20T17:00:00.000000Z",
+        "start": "2021-09-21T17:00:00.000000Z",
+        "end": "2021-09-22T17:00:00.000000Z",
+        "next_end": "2021-09-23T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2021-09-22T04:21:43.960379Z",
+        "sunrise": "2021-09-21T22:18:22.822771Z",
+        "sunset": "2021-09-22T10:25:11.056815Z",
+        "asr_shafii": "2021-09-22T07:34:02.545126Z",
+        "fajr_18": "2021-09-21T21:09:26.247542Z",
+        "isha_17": "2021-09-22T11:30:06.967659Z",
+        "dhuha_4_5": "2021-09-21T22:40:08.600885Z"
+      }
+    },
+    {
+      "location": "Surabaya",
+      "latitude": -7.2575,
+      "longitude": 112.7521,
+      "elevation_m": 5.0,
+      "horizon_degrees": -0.8989246606733271,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2031-12-21",
+      "civil_window_utc": {
+        "previous_start": "2031-12-19T17:00:00.000000Z",
+        "start": "2031-12-20T17:00:00.000000Z",
+        "end": "2031-12-21T17:00:00.000000Z",
+        "next_end": "2031-12-22T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2031-12-21T04:26:47.153585Z",
+        "sunrise": "2031-12-20T22:10:03.292516Z",
+        "sunset": "2031-12-21T10:43:31.111373Z",
+        "asr_shafii": "2031-12-21T07:54:11.313244Z",
+        "fajr_18": "2031-12-20T20:53:39.341329Z",
+        "isha_17": "2031-12-21T11:55:22.604076Z",
+        "dhuha_4_5": "2031-12-20T22:33:47.051174Z"
+      }
+    },
+    {
+      "location": "Surabaya",
+      "latitude": -7.2575,
+      "longitude": 112.7521,
+      "elevation_m": 5.0,
+      "horizon_degrees": -0.8989246606733271,
+      "civil_timezone": "Asia/Jakarta",
+      "date": "2040-05-01",
+      "civil_window_utc": {
+        "previous_start": "2040-04-29T17:00:00.000000Z",
+        "start": "2040-04-30T17:00:00.000000Z",
+        "end": "2040-05-01T17:00:00.000000Z",
+        "next_end": "2040-05-02T17:00:00.000000Z"
+      },
+      "events_utc": {
+        "transit": "2040-05-01T04:26:04.167296Z",
+        "sunrise": "2040-04-30T22:30:16.260288Z",
+        "sunset": "2040-05-01T10:21:47.354275Z",
+        "asr_shafii": "2040-05-01T07:47:25.704703Z",
+        "fajr_18": "2040-04-30T21:19:06.223759Z",
+        "isha_17": "2040-05-01T11:28:50.764432Z",
+        "dhuha_4_5": "2040-04-30T22:52:52.221199Z"
+      }
+    }
+  ]
+}
