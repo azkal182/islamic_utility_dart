@@ -1,5 +1,12 @@
 # Documentation Index
 
+Versi 3.0.0 sedang disiapkan dan belum diterbitkan. Untuk perilaku API terkini, prioritaskan
+`00`, `01`, `04`, `05`, `06`, `11`, dan `18`. Dokumen fase `16`–`22` dan
+subdokumen rumus historis menyimpan hasil pada saat pengujian; angka dan
+pernyataan statusnya tidak otomatis menggambarkan kandidat terbaru.
+Arsip hasil `doc/audit/` tersedia di repositori dan sengaja tidak disertakan
+dalam paket pub; laporan fase di bawah dapat merujuk ke arsip tersebut.
+
 - `doc/00-overview.md`
 - `doc/01-public-api-spec.md`
 - `doc/02-calculation-core-spec.md`
@@ -22,6 +29,8 @@
 - `doc/11-api-reference.md` ← bilingual user implementation guide
 - `doc/12-faq-troubleshooting.md` ← bilingual FAQ and troubleshooting guide
 - `doc/13-hijri-integration-guide.md` ← bilingual Hijri integration guide
+- `doc/14-hijri-migration-package-plan.md` ← historical Hijri migration plan
+- `doc/15-prayer-parity-matrix.md` ← historical parity matrix
 - `doc/16-prayer-engine-accuracy-plan.md` ← prayer engine accuracy plan (Phases 1–5)
 - `doc/17-f1-migration.md` ← F1 prayer engine migration notes
 - `doc/18-f2-time-contract.md` ← F2 time & fallback contract
@@ -29,6 +38,9 @@
 - `doc/20-f4-experiments.md` ← F4 solver, topocentric model & migration
 - `doc/21-f5-investigation.md` ← F5 LFNU investigation & VSOP87D candidate validation
 - `doc/22-f6-nu-parity-investigation.md` ← NU schedule parity investigation on F5 baseline (not full global F6 audit)
+- `doc/23-rc-preparation.md` ← preparation for 3.0.0 and outstanding checks
+- `doc/24-hijri-cache-migration.md` ← Flutter cache usage and migration
+- `doc/25-pre-release-audit.md` ← audit kandidat dan pemeriksaan yang masih terbuka
 - `doc/backend/README.md` ← backend API spec (anchor-first Hijri service)
 
 Urutan baca yang direkomendasikan:

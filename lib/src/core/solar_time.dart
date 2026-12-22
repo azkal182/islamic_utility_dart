@@ -110,7 +110,10 @@ class SolarTime {
   }
 
   /// Solar-center altitude for [shadowLength] at Asr.
-  double afternoonAltitude(double shadowLength) {
+  double afternoonAltitude(
+    double shadowLength, {
+    bool useUtcMidnightDeclination = false,
+  }) {
     if (!shadowLength.isFinite || shadowLength <= 0) return double.nan;
     if (observerModel == SolarObserverModel.topocentric) {
       final transitAltitude = topocentricAltitude(this, transit / 24);
@@ -119,12 +122,14 @@ class SolarTime {
       }
       if (transitAltitude <= 0) return double.nan;
     }
-    final declinationAtTransit = interpolate(
-      solar.declination,
-      prevSolar.declination,
-      nextSolar.declination,
-      approxTransit,
-    )!;
+    final declinationAtTransit = useUtcMidnightDeclination
+        ? solar.declination
+        : interpolate(
+            solar.declination,
+            prevSolar.declination,
+            nextSolar.declination,
+            approxTransit,
+          )!;
     final tangent = (observer.latitude - declinationAtTransit).abs();
     final inverse = shadowLength + math.tan(degreesToRadians(tangent));
     return radiansToDegrees(math.atan(1.0 / inverse));

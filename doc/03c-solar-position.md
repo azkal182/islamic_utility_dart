@@ -1,5 +1,8 @@
 # 03c — Solar Position Pipeline
 
+> **Rujukan historis Meeus/geocentric.** Model topocentric default memakai
+> VSOP87D ringkas dan pendekatan ΔT; lihat [investigasi F5](21-f5-investigation.md).
+
 Dokumen ini menjelaskan pipeline lengkap untuk menghitung posisi matahari. Pipeline ini menghasilkan **declination**, **right ascension**, dan **apparent sidereal time** yang menjadi input utama perhitungan transit dan hour angle.
 
 ## Overview Pipeline

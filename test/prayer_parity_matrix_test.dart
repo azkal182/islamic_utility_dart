@@ -75,7 +75,7 @@ void main() {
       );
     });
 
-    test('minute precision stays within 30 seconds across the full matrix', () {
+    test('minute presentation follows each preset across the full matrix', () {
       var schedulesChecked = 0;
       for (final method in CalculationMethod.values) {
         for (final location in _locations) {
@@ -98,11 +98,14 @@ void main() {
             final label = '${method.name}, ${location.name}, $date';
 
             for (var i = 0; i < exactEvents.length; i++) {
-              final delta = exactEvents[i]
-                  .difference(roundedEvents[i])
-                  .inSeconds
-                  .abs();
-              expect(delta <= 30, isTrue, reason: '$label, event index $i');
+              final policy = method == CalculationMethod.lfnu && i != 2
+                  ? PrayerTimeRounding.upToMinute
+                  : PrayerTimeRounding.nearestMinute;
+              expect(
+                roundedEvents[i],
+                roundPrayerTime(exactEvents[i], policy),
+                reason: '$label, event index $i',
+              );
               expect(roundedEvents[i].second, 0, reason: label);
             }
             schedulesChecked++;

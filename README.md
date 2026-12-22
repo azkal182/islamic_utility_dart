@@ -4,15 +4,30 @@
 
 ID: `islamic_utility` adalah package Dart untuk kalkulasi waktu sholat, sunnah times, dan arah kiblat.
 
+**Status proyek:** versi 3.0.0 sedang disiapkan dan belum diterbitkan. Perilaku
+LFNU, Imsak dan kalender Ramadan versi ini dapat berbeda dari versi
+2.0.0 yang sudah terbit. Validasi lanjutan dan optimasi masih terbuka; lihat
+[CHANGELOG](CHANGELOG.md) dan [dokumentasi](doc/README.md).
+
+**Mulai dari sini:** [jadwal LFNU](#jadwal-lfnu-otomatis) ·
+[jadwal metode lain](#quick-start) · [kalender Hijriah](#hijri-quick-start) ·
+[cache Flutter](#flutter--hive-persistent-range-cache) ·
+[panduan migrasi](doc/24-hijri-cache-migration.md)
+
+Versi ini menyatakan kebutuhan Dart `>=3.11.5 <4.0.0`; kompatibilitas pada batas minimum
+dan integrasi Flutter masih perlu diverifikasi. Client HTTP official bawaan
+menggunakan `dart:io`; dukungan Flutter web belum diverifikasi.
+
 ## Features
 
 - Prayer schedule: `imsak`, `fajr`, `dhuha`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha`
-- Calculation presets include `CalculationMethod.lfnu` with elevation-aware horizon, altitude-based Dhuha, and optional Ramadan Maghrib ihtiyath
+- Calculation presets include an automatic dataset-calibrated `CalculationMethod.lfnu` with elevation-aware horizon and an estimated Ramadan adjustment
 - Cross-day boundaries: `ishaBefore`, `fajrAfter`
 - Utilities: `currentPrayer`, `nextPrayer`, `timeForPrayer`
 - Solar-event provenance and availability: `PrayerTimes.eventForPrayer(...)`
 - `SunnahTimes`: `middleOfTheNight`, `lastThirdOfTheNight`
 - `Qibla`: direction in degrees `0..360`
+- Hijri calendar: local and Umm al-Qura calculations, with an optional official backend
 - `JavaneseCalendar`: pasaran Jawa (`Legi`, `Pahing`, `Pon`, `Wage`, `Kliwon`)
 
 ## Validasi jadwal sholat
@@ -29,18 +44,35 @@ dan cara regenerasi tercatat di:
 - [Kontrak parameter kalkulasi](doc/04-calculation-parameters.md)
 - [Referensi API dan presisi output](doc/11-api-reference.md)
 
-### Tampilan menit untuk client LFNU
+### Jadwal LFNU otomatis
 
-Jika client ingin mencocokkan PDF LFNU Bangsri 2026, jangan menerapkan satu
-aturan pembulatan untuk semua event: tampilkan Terbit ke menit terdekat dan
-bulatkan event lain ke atas. Pada kandidat F4, pembulatan langsung atas waktu
-berpresisi subdetik menghasilkan 74 perbedaan event-harian; membulatkan semua
-event ke atas menghasilkan 256. Pada baseline F3 jumlahnya 64 dan 249;
-laporan historis 35 dan 216 memotong pecahan detik. Angka ini
-khusus parity terhadap PDF satu lokasi/tahun, bukan ukuran galat astronomi
-universal. Jika targetnya mengikuti keterangan FAQ aplikasi NU Online, gunakan
-round-up untuk seluruh event, termasuk Terbit; hasilnya dapat berbeda dari PDF
-yang diberikan.
+Pilih `CalculationMethod.lfnu`; engine otomatis menggunakan parameter dan
+pembulatan yang dikalibrasi pada dataset NU proyek. Tidak diperlukan pilihan
+Asar atau koreksi detik dari aplikasi:
+
+```dart
+final times = PrayerTimes(
+  date: DateTime(2027, 3, 15),
+  coordinates: const Coordinates(-6.58879, 110.674333, elevation: 26),
+  calculationParameters: CalculationMethod.lfnu.parameters,
+);
+// times.fajr dan getter lain adalah DateTime UTC.
+```
+
+Ramadan diperkirakan dengan kalender Hijriah lokal saat callback tidak
+disediakan. Perkiraan ini tidak menjamin tanggal resmi NU; aplikasi dapat
+memberikan `isRamadanOn` jika memiliki data otoritatif. Pada 10 dataset yang
+diuji, pilihan otomatis berbeda 328 dari 35.824 nilai; ketika flag Ramadan
+dataset digunakan, perbedaannya 326. Selisih maksimum satu menit pada sampel.
+Ini adalah kecocokan empiris, bukan klaim rumus internal NU atau jaminan semua
+lokasi/tanggal. Lihat [parameter LFNU](doc/04-calculation-parameters.md).
+
+Nilai Imsak selalu dapat dihitung, tetapi hanya muncul sebagai waktu berikutnya
+selama Ramadan secara default. Status Ramadan manual dapat diberikan melalui
+`isRamadanOn: (date) => ...`; tanggal yang diterima adalah tanggal sipil
+lokasi. Bila backend Hijriah dikonfigurasi, gunakan
+`await PrayerTimes.withOfficialHijri(...)`; [panduan API](doc/11-api-reference.md)
+menjelaskan cache, fallback dan rentang tanggalnya.
 
 ID: Semua output `PrayerTimes` disimpan dalam UTC `DateTime`.
 ID: `eventForPrayer` membedakan waktu astronomi, fallback lintang tinggi, dan
@@ -50,16 +82,19 @@ menandainya sebagai `highLatitudeFallback`; pilih
 
 ## Installation
 
+Setelah versi 3.0.0 diterbitkan di pub.dev, tambahkan dependensi berikut:
+
 ```yaml
 dependencies:
-  islamic_utility: ^2.0.0
+  islamic_utility: ^3.0.0
 ```
 
 ```bash
 dart pub get
 ```
 
-ID: Jika dipakai lokal dulu, Anda bisa gunakan `path:` dependency.
+Sebelum publikasi, gunakan checkout lokal melalui `path:` dependency. Untuk
+migrasi dari 2.0.0, lihat [catatan rilis 3.0.0](RELEASE_NOTES_v3.0.0.md).
 
 ## Quick Start
 
@@ -132,16 +167,17 @@ params.adjustments[Prayer.isha] = 2;
 - If the instant's UTC date differs from the target location's civil date,
   also pass `locationDate` to `currentPrayer` and `nextPrayer`.
 
-## Prayer Engine Accuracy
-
-Data pembanding, baseline, toleransi, hasil validasi JPL DE421, dan status
-fase pembaruan terdokumentasi di
-[`doc/16-prayer-engine-accuracy-plan.md`](doc/16-prayer-engine-accuracy-plan.md).
 - Convert UTC output to local timezone in presentation/UI layer.
 - Use `nextPrayerDetails` when displaying the actual next event time or its
   local day. `nextPrayer` returns only an enum, so `timeForPrayer` cannot
   distinguish a future-day occurrence (such as tomorrow's Imsak) from today's
   occurrence.
+
+## Prayer Engine Accuracy
+
+Data pembanding, baseline, toleransi, hasil validasi JPL DE421, dan status
+fase pembaruan terdokumentasi di
+[`doc/16-prayer-engine-accuracy-plan.md`](doc/16-prayer-engine-accuracy-plan.md).
 
 ```dart
 final nowUtc = DateTime.now().toUtc();
@@ -150,8 +186,9 @@ final next = prayerTimes.nextPrayer(date: nowUtc);
 
 ## Precision
 
-- `precision: true` keeps the computed fractional-second time for display;
-  `precision: false` displays the nearest minute.
+- `precision: true` keeps the effective fractional-second time for display.
+  With `precision: false`, LFNU rounds sunrise to nearest and other events up;
+  other presets use the nearest minute.
 - Current/next prayer and `SunnahTimes` use effective times before display
   rounding. `eventForPrayer` exposes raw, effective, and display times.
 - `displayRounding` can select exact, nearest-minute or round-up per event.
@@ -239,8 +276,9 @@ Range behavior:
   fallback and mark them provisional.
 - Reconcile the provisional segment when a later anchor is received; the new
   anchor always wins and affected cache entries must be refreshed.
-- Reject only an inconsistent sequence with `StateError`; missing future
-  anchors alone are not an error.
+- Explicit refresh reports inconsistent anchor sequences with `StateError`;
+  missing future anchors alone are not an error. Cache write failures can be
+  reported as `HijriCacheException`.
 
 ## Javanese Pasaran Quick Start
 
@@ -283,9 +321,15 @@ print(result.javanese); // optional, based on options
 
 ## Flutter + Hive (Persistent Range Cache)
 
+Perubahan cache pada versi ini, termasuk migrasi cache lama, sumber/TTL,
+offline dan penggunaan `cacheNamespace`, dijelaskan di
+[panduan cache Hijriah](doc/24-hijri-cache-migration.md).
+
 `islamic_utility` tetap package Dart murni. Untuk Flutter, lakukan inisialisasi
 `Hive.initFlutter()` di layer aplikasi, lalu berikan `Box` ke helper example:
-`example/hijri_official_range_hive_flutter_example.dart`.
+`example/hijri_official_range_hive_flutter_example.dart`. Salin helper tersebut
+ke aplikasi jika ingin menggunakan import contoh di bawah. Client HTTP bawaan
+memakai `dart:io`; dukungan Flutter web belum diverifikasi.
 
 ```dart
 import 'package:hive_flutter/hive_flutter.dart';
@@ -294,9 +338,9 @@ import 'package:your_app/hijri_official_range_hive_flutter_example.dart';
 
 Future<void> bootstrapHijri() async {
   await Hive.initFlutter();
-final anchorBox = await Hive.openBox<dynamic>(
-  'islamic_utility_anchor_cache',
-);
+  final anchorBox = await Hive.openBox<dynamic>(
+    'islamic_utility_anchor_cache',
+  );
 
   final results = await convertRangeWithFlutterHive(
     anchorBox: anchorBox,

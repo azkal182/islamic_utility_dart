@@ -75,7 +75,11 @@ void main() {
         final schedule = PrayerTimes(
           date: date,
           coordinates: coordinates,
-          calculationParameters: CalculationMethod.lfnu.parameters,
+          // Preserve the published F5 baseline prior to automatic LFNU
+          // compatibility, using identical angles and offsets.
+          calculationParameters: CalculationMethod.lfnu.parameters.copyWith(
+            method: CalculationMethod.other,
+          ),
           displayRounding: _webPdfRounding,
           isRamadanOn: (d) => ramadanDays[d] ?? false,
           civilDayWindow: _jakartaWindow,
@@ -164,7 +168,9 @@ void main() {
         final schedule = PrayerTimes(
           date: date,
           coordinates: coordinates,
-          calculationParameters: CalculationMethod.lfnu.parameters,
+          calculationParameters: CalculationMethod.lfnu.parameters.copyWith(
+            method: CalculationMethod.other,
+          ),
           displayRounding: _webPdfRounding,
           isRamadanOn: (d) => ramadanDays[d] ?? false,
           civilDayWindow: _jakartaWindow,

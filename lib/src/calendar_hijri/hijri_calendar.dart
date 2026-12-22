@@ -21,6 +21,7 @@ class HijriCalendar {
     String regionScope = 'national',
     Duration cacheTtl = const Duration(hours: 24),
     bool allowLegacyAdjustments = false,
+    String? cacheNamespace,
   }) : _local = LocalHijriProvider(),
        _ummAlQura = UmmAlQuraProvider(),
        _official = KemenagOfficialHijriProvider(
@@ -32,6 +33,7 @@ class HijriCalendar {
          regionScope: regionScope,
          cacheTtl: cacheTtl,
          allowLegacyAdjustments: allowLegacyAdjustments,
+         cacheNamespace: cacheNamespace,
        );
 
   final LocalHijriProvider _local;
@@ -85,6 +87,19 @@ class HijriCalendar {
       );
     }
     return _official.fromGregorianRangeAsync(from: from, to: to);
+  }
+
+  /// Returns a complete fresh official cache range without a network request.
+  List<HijriDate>? freshCachedOfficialRange({
+    required DateTime from,
+    required DateTime to,
+  }) {
+    if (_official == null) {
+      throw StateError(
+        'HijriCalendar.withOfficial(...) is required for official method',
+      );
+    }
+    return _official.freshCachedRange(from: from, to: to);
   }
 
   /// Forces an official range refresh and returns the best coherent range

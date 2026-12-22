@@ -1,5 +1,8 @@
 # F5 — Investigasi Selisih LFNU & Validasi Kandidat VSOP87D (Terisolasi)
 
+> Catatan fase historis. Angka di bawah merekam eksperimen F5 sebelum
+> kalibrasi otomatis LFNU dan integrasi Ramadan kandidat saat ini.
+
 Dokumen ini mencatat hasil investigasi F5 terhadap selisih antara engine F4
 (`SolarObserverModel.topocentric`, `CalculationMethod.lfnu`) dan dua dataset
 publikasi NU Online, serta validasi kandidat eksperimen VSOP87D yang dibekukan.

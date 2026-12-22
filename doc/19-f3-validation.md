@@ -1,5 +1,9 @@
 # F3 — Validasi, referensi, dan gate
 
+> Catatan fase historis: hasil, status persetujuan dan konfigurasi di bawah
+> adalah pada saat F3. Lihat [changelog](../CHANGELOG.md) dan
+> [API terkini](11-api-reference.md) untuk perilaku kandidat saat ini.
+
 F3 menambahkan pembanding dengan tanggal lengkap, fixture holdout independen,
 benchmark Jepara, pemeriksaan integritas, CI, serta baseline performa. Semua
 hasil adalah perbandingan pada sampel yang tercantum, bukan sertifikasi

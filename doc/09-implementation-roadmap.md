@@ -1,5 +1,8 @@
 # Implementation Roadmap
 
+> Roadmap historis. Status persiapan kandidat terkini ada di
+> [persiapan RC](23-rc-preparation.md); fase validasi global masih terbuka.
+
 Roadmap ini memandu tim dari parity hingga fitur lanjutan.
 
 ## Phase 1 - Parity Foundation

@@ -1,5 +1,8 @@
 # Investigasi Kesesuaian Jadwal NU pada Baseline F5 (`0133e93`)
 
+> Catatan eksperimen historis pada baseline yang disebut di judul; bukan
+> kontrak LFNU terkini atau penyelesaian seluruh validasi global F6.
+
 Dokumen ini mencatat **investigasi khusus kesesuaian jadwal NU Online** (Jepara
 457 hari & Bangsri 365 hari) menggunakan engine F5 yang sudah digabung ke
 `main` (`0133e93`) sebagai baseline baru.

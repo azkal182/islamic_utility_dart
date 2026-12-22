@@ -1,8 +1,7 @@
 # Kontrak waktu dan fallback F2
 
-Perubahan ini adalah kandidat di working tree, belum rilis. Kebijakan di bawah
-adalah kontrak perangkat lunak dan masih memerlukan review ahli falak untuk
-klaim metodologi atau keputusan fikih.
+Dokumen ini mencatat kontrak perangkat lunak F2 dan pembaruan setelahnya.
+Kandidat terkini belum dirilis; hasilnya bukan penetapan metodologi atau fikih.
 
 Angka perbandingan F2 merupakan baseline historis. Model observer default
 berubah pada F4; lihat [eksperimen dan migrasi F4](20-f4-experiments.md).
@@ -24,7 +23,8 @@ berubah pada F4; lihat [eksperimen dan migrasi F4](20-f4-experiments.md).
 `currentPrayer`, `nextPrayer`, dan `nextPrayerDetails.time` memakai waktu
 efektif. Gunakan waktu efektif untuk countdown atau notifikasi, bukan waktu
 yang sudah dibulatkan. `precision: true` menghasilkan tampilan tanpa pembulatan;
-`precision: false` menggunakan nearest minute. Keduanya tidak mengubah batas.
+`precision: false` menggunakan nearest minute, kecuali LFNU yang memakai
+nearest untuk terbit dan round-up untuk event lain. Keduanya tidak mengubah batas.
 
 `displayRounding` dapat memilih `PrayerTimeRounding.exact`, `nearestMinute`,
 atau `upToMinute` untuk tiap event. Callback harus deterministik untuk event
@@ -75,7 +75,8 @@ Committee untuk belahan selatan juga belum diubah tanpa spesifikasi sumber.
 berikutnya. Interval harus positif dan kedua dependency harus tersedia;
 sebaliknya constructor melempar `StateError`. `usesFallback` memberi tahu
 apakah dependency menggunakan fallback. Pembulatan opsional dilakukan sekali
-pada hasil, bukan pada dependency. Basis ini memerlukan review ahli falak.
+pada hasil, bukan pada dependency. Basis ini masih memerlukan validasi
+metodologis lebih lanjut; review ahli dapat digunakan bila tersedia.
 
 ## Dampak kompatibilitas
 

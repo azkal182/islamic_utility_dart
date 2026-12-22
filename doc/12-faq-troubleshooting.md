@@ -38,7 +38,8 @@ EN:
 ## 4) Kenapa `dhuha` berbeda dengan referensi lokal?
 
 ID:
-- Default `dhuha` adalah `sunrise + 20 menit`.
+- Sebagian besar preset default menggunakan `sunrise + 20 menit`; LFNU memakai
+  sudut Matahari +4,5°.
 - Sesuaikan dengan `dhuhaOffsetMinutes`:
 
 ```dart
@@ -48,16 +49,19 @@ final params = CalculationMethod.indonesian.parameters.copyWith(
 ```
 
 EN:
-- Default `dhuha` is `sunrise + 20 minutes`.
+- Most presets default to `sunrise + 20 minutes`; LFNU uses a +4.5° altitude.
 - Adjust it using `dhuhaOffsetMinutes`.
 
 ## 5) Bagaimana aturan `imsak` dihitung?
 
 ID:
-- Saat ini `imsak = fajr - 10 menit`.
+- Imsak dihitung 10 menit sebelum Subuh efektif; secara default ia hanya
+  menjadi kandidat `nextPrayer` pada Ramadan. `ImsakPolicy.always` memulihkan
+  pemilihan Imsak setiap hari.
 
 EN:
-- Currently `imsak = fajr - 10 minutes`.
+- Imsak is ten minutes before effective Fajr and is a next-event candidate
+  during Ramadan by default. `ImsakPolicy.always` includes it every day.
 
 ## 6) Kenapa ada `ishaBefore` dan `fajrAfter`?
 
@@ -136,21 +140,23 @@ EN:
 ## 12) Apa yang terjadi jika backend official down?
 
 ID:
-- Sistem fallback otomatis: remote -> cache -> local.
+- Lookup biasa memakai cache terlebih dahulu, lalu fallback lokal bila cache
+  tidak mencukupi; refresh dilakukan di latar belakang bila diperlukan.
 - Jika anchor tersedia, source akan `cache_anchor` atau `cache_anchor_provisional`.
 - Jika anchor belum cukup, source akan `local_fallback` dengan `meta.isProvisional == true`.
 - Untuk pemanggilan range, sistem melanjutkan bulan masa depan dari anchor
   terakhir sebagai provisional. Jika terjadi konflik anchor, tanggal duplikat,
-  atau tanggal lompat, method melempar `StateError`; client harus menangani
+  atau tanggal lompat, refresh eksplisit dapat melempar `StateError`; client harus menangani
   error tersebut dan tidak menampilkan hasil parsial sebagai data official.
 
 EN:
-- Fallback chain is automatic: remote -> cache -> local.
+- Normal lookups are cache-first, with local fallback when cache coverage is
+  insufficient; refresh runs in the background when needed.
 - If a valid anchor exists, source becomes `cache_anchor` or `cache_anchor_provisional`.
 - If anchors are incomplete, source becomes `local_fallback` with `meta.isProvisional == true`.
 - For range calls, future months continue from the last anchor as provisional.
   If anchor data conflicts or a duplicate/skipped Hijri date is detected, the
-  method throws `StateError`; the client must handle it and must not present
+  explicit refresh can throw `StateError`; the client must handle it and must not present
   partial output as official data.
 
 ## 13) Kenapa hasil Hijriyah bisa berbeda antar metode?

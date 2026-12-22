@@ -9,6 +9,8 @@ class HijriResultMeta {
     this.authority,
     this.revision,
     this.validationStatus = 'official',
+    this.cacheIsStale,
+    this.cacheUpdatedAt,
   });
 
   final String source;
@@ -25,4 +27,9 @@ class HijriResultMeta {
   /// Values currently used by the official provider are `official`,
   /// `inferred_validated`, and `provisional`.
   final String validationStatus;
+
+  /// Cache freshness is independent of whether an anchor is provisional.
+  /// Null when the value did not originate from an anchor cache.
+  final bool? cacheIsStale;
+  final DateTime? cacheUpdatedAt;
 }

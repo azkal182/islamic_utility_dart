@@ -1,4 +1,78 @@
-## 2.0.0 (draft)
+# Changelog
+
+## 3.0.0 — belum diterbitkan
+
+Perubahan berikut disiapkan untuk rilis stabil 3.0.0 dan belum diterbitkan;
+validasi global, CI jarak jauh, integrasi aplikasi dan optimasi lanjutan masih
+terbuka. Angka perbandingan jadwal bukan jaminan kecocokan di seluruh dunia.
+
+### Perubahan yang perlu diperhatikan saat migrasi dari 2.0.0
+
+- `PrayerTimes` memilih model observer topocentric sebagai default. Posisi
+  Matahari menggunakan model VSOP87D ringkas dengan perkiraan ΔT; hasil waktu,
+  menit tampilan dan ketersediaan dekat kondisi polar dapat berubah.
+  `SolarObserverModel.geocentricLegacy` menyediakan model geosentris historis,
+  tetapi tidak mereproduksi model topocentric F4.
+- Preset `CalculationMethod.lfnu` otomatis memakai konfigurasi yang dikalibrasi
+  pada dataset NU: Asar berdasarkan deklinasi 00 UTC tanggal matahari, koreksi
+  efektif detik tertentu, serta pembulatan terbit ke menit terdekat dan event
+  lain ke atas. Ini bukan klaim implementasi resmi NU; jadwal, batas current/
+  next, serta alarm tersimpan dapat berubah dan perlu dihitung ulang.
+- `precision: true` menampilkan waktu efektif tanpa pembulatan; current/next
+  dan Sunnah times memakai waktu efektif, bukan waktu tampilan.
+  `precision: false` menggunakan pembulatan LFNU di atas; preset lain tetap memakai menit
+  terdekat kecuali aplikasi mengatur `displayRounding`.
+- Imsak tetap dihitung setiap hari, tetapi hanya menjadi kandidat `nextPrayer`
+  selama Ramadan secara default. Gunakan `ImsakPolicy.always` jika aplikasi
+  membutuhkan perilaku sebelumnya.
+- Ramadan default diperkirakan dari kalender Hijriah lokal. Callback
+  `isRamadanOn` dapat menggantinya. `PrayerTimes.withOfficialHijri` dan
+  `RamadanCalendar` menyediakan snapshot backend/cache opsional dengan fallback
+  lokal; jadwal harus dibangun ulang setelah data resmi diperbarui.
+- Konfigurasi yang tidak valid dan beberapa hasil tidak tersedia kini dapat
+  menghasilkan `ArgumentError` atau `StateError`; periksa `eventForPrayer`
+  dan kebijakan `PrayerFallbackPolicy` saat mengintegrasikan kondisi ekstrem.
+- Untuk tanggal sipil global atau transisi zona waktu, gunakan
+  `civilDayWindow` dan `locationDate` sesuai kontrak zona lokasi.
+
+### Validasi dan keterbatasan
+
+- Menambahkan pengujian kalender sipil, referensi JPL, kondisi polar/grazing,
+  integritas fixture, serta perbandingan dataset NU lintas sepuluh lokasi.
+  Dengan input minimum, preset LFNU memiliki 328 perbedaan dari 35.824 waktu
+  pada dataset tersebut; maksimum selisih tampilan satu menit pada sampel.
+- Kalender lokal bersifat perkiraan; tanggal Ramadan resmi dan definisi internal
+  NU tidak ditentukan oleh dataset. Validasi global menyeluruh dan hasil CI
+  jarak jauh masih terbuka dan perlu dicatat sebelum publikasi.
+
+### Cache Hijriah official
+
+- Anchor terbaru menggantikan snapshot rentang sebelumnya sehingga revisi awal
+  bulan tidak menyisakan anchor lama yang dapat terbaca sebagai resmi.
+- Cache, TTL dan ETag diisolasi menurut sumber backend, authority dan wilayah.
+  Format anchor lama tidak dibaca otomatis; saat offline setelah upgrade,
+  fallback lokal provisional dapat digunakan sampai data baru diambil.
+- Penyimpanan cache kini memakai `Future<void>` dan dapat ditunggu. Implementasi
+  cache kustom harus diperbarui dan cache anchor kustom harus mendukung
+  `ScopedHijriAnchorCache`. Kegagalan penulisan pada refresh anchor eksplisit
+  dilaporkan melalui `HijriCacheException`.
+- Lookup tanggal dalam bulan yang sama menggunakan satu refresh bersama untuk
+  instance yang berbagi objek cache dan namespace. Snapshot Ramadan memakai
+  cache lengkap yang masih fresh sebelum menghubungi backend. Metadata
+  `cacheIsStale` dan `cacheUpdatedAt` membantu UI membedakan usia cache dari
+  status provisional Hijriah.
+- Setiap namespace menyimpan satu snapshot rentang terkini; permintaan di luar
+  rentang memerlukan refresh atau fallback. Tampilan dan alarm tetap perlu
+  dibangun ulang setelah data berubah. Flutter web dan backend produksi masih
+  perlu pengujian terpisah.
+- Referensi API, FAQ, panduan MCP dan integrasi Flutter diselaraskan dengan
+  cache-first, refresh eksplisit dan metadata kesegaran; panduan kalender juga
+  menjelaskan rentang Gregorian yang melintasi bulan Hijriah.
+
+## 2.0.0
+
+Catatan historis di bawah merekam versi 2.0.0; beberapa perilakunya telah
+digantikan oleh bagian Unreleased di atas.
 
 This release includes the changes accumulated since the `v1.6.0` tag. It has
 source compatibility changes; see `RELEASE_NOTES_v2.0.0.md` before upgrading.

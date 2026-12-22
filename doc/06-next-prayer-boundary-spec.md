@@ -16,7 +16,8 @@ Dokumen ini mengunci behavior lintas hari untuk `currentPrayer` dan `nextPrayer`
 
 - Window A:
   - `currentPrayer = ishaBefore`
-  - `nextPrayer = imsak` before Imsak, otherwise `fajr` (unless skipped)
+  - `nextPrayer = imsak` sebelum Imsak pada Ramadan; di luar Ramadan atau
+    setelah Imsak, event berikutnya `fajr` (kecuali di-skip).
 - Window B:
   - `currentPrayer = fajr`
   - `nextPrayer = sunrise` by default
@@ -36,7 +37,8 @@ Dokumen ini mengunci behavior lintas hari untuk `currentPrayer` dan `nextPrayer`
   - `nextPrayer = isha`
 - Window G:
   - `currentPrayer = isha`
-  - `nextPrayer = imsak` on the next local date by default
+  - Event berikutnya Imsak jika tanggal pemilik berikutnya Ramadan; selain itu
+    Fajr berikutnya (`fajrAfter` pada API enum lama), kecuali di-skip.
 
 ## Isu Referensi Saat Ini
 
@@ -57,8 +59,8 @@ di lokasi target untuk instant `at` (misalnya komponen tanggal dari
 UTC pada waktu hasil. Ini membedakan Fajr yang masih akan datang hari ini setelah
 tengah malam dari Fajr besok setelah Isya.
 
-`nextPrayer()` lama tetap tersedia. Ia menggunakan jadwal pada object, lalu
-beralih ke jadwal hari berikutnya setelah `fajrAfter` terlewati. Untuk hasil
+`nextPrayer()` lama tetap tersedia dan memilih event berdasarkan jadwal
+pemilik lintas tanggal. Untuk hasil
 yang akurat pada zona waktu lokasi yang berbeda dari perangkat, gunakan
 `nextPrayerDetails` dan isi `locationDate` dari timezone-aware date aplikasi.
 
@@ -66,10 +68,10 @@ Kandidat event default adalah Imsak, Fajr, Sunrise, Dhuha, Dhuhr, Asr,
 Maghrib, dan Isha. `NextPrayerOptions.skip` dapat melewati event tertentu:
 melewati Sunrise membuat Dhuha menjadi kandidat berikutnya; melewati Sunrise
 dan Dhuha membuat Dhuhr menjadi kandidat berikutnya. Imsak secara default
-berlaku setiap hari. `ImsakPolicy.ramadanOnly` membatasi Imsak ke tanggal yang
-ditandai Ramadan oleh callback `isRamadanOn`; `ImsakPolicy.never` menghilangkan
-Imsak sepenuhnya. Callback memeriksa tanggal lokasi hari ini dan besok sesuai
-kebutuhan.
+dibatasi ke Ramadan oleh resolver jadwal; `ImsakPolicy.always` memasukkannya
+setiap hari dan `ImsakPolicy.never` menghilangkannya. Resolver default memakai
+Hijriah lokal, atau status manual/snapshot yang diberikan pada `PrayerTimes`.
+Tanggal pemilik event diperiksa untuk tiap hari yang diperlukan.
 
 ## Test Cases Wajib
 
@@ -77,7 +79,7 @@ kebutuhan.
 - Tepat sebelum/tepat saat/tepat sesudah `isha`.
 - `23:59:59`, `00:00:00`, `00:30:00`.
 - Device timezone berbeda dengan timezone lokasi jadwal.
-- Setelah Isya: Imsak berikutnya `isNextDay == true` by default; skip Imsak to
-  select Fajr instead.
+- Setelah Isya: Imsak berikutnya pada Ramadan atau Fajr berikutnya di luar
+  Ramadan memiliki `isNextDay == true`.
 - Setelah tengah malam sebelum Fajr: Fajr berikutnya `isNextDay == false`.
 - Objek jadwal kemarin yang ditanya pada tanggal hari ini menghitung ulang jadwal.

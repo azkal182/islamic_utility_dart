@@ -1,46 +1,26 @@
-# Prayer Engine Docs Overview
+# Gambaran proyek
 
-## Tujuan
+`islamic_utility` menyediakan perhitungan jadwal salat, waktu Sunnah, arah
+kiblat, kalender Hijriah dan kalender Jawa. UI, penyelesaian zona waktu IANA,
+serta layanan backend merupakan tanggung jawab aplikasi atau layanan terpisah.
 
-Dokumen ini menjadi spesifikasi teknis untuk membangun package baru dengan hasil kalkulasi setara `adhan_dart`, namun dengan arsitektur lebih modular agar mudah ditambah fitur (Hijriyah, Pasaran Jawa, dan lainnya) tanpa mengubah hasil inti waktu sholat.
+Kondisi saat ini adalah **persiapan release candidate**, belum rilis baru.
+Beberapa metode, terutama LFNU, memiliki pilihan empiris untuk mendekati dataset
+publik. Kecocokan dataset menit tidak menjamin aturan internal sumber atau
+akurasi universal. Validasi global, integrasi dan optimasi masih terbuka.
 
-## Scope
+## Kontrak utama
 
-- Kalkulasi waktu sholat wajib (`fajr`, `dhuhr`, `asr`, `maghrib`, `isha`) dan `sunrise`.
-- Utilitas jadwal (`currentPrayer`, `nextPrayer`, `timeForPrayer`).
-- `SunnahTimes` (middle of night, last third of night).
-- Arah kiblat (`Qibla`).
-- Spesifikasi parameter dan method preset.
-- Strategi parity test agar output tidak berbeda dari package referensi.
+- Input tanggal adalah tanggal sipil lokasi; output jadwal berupa `DateTime`
+  UTC. Lihat [kontrak tanggal dan zona waktu](05-timezone-and-datetime-contract.md).
+- `eventForPrayer` membedakan waktu mentah, waktu efektif, tampilan, serta
+  fallback dan ketersediaan. Current/next dan Sunnah memakai waktu efektif.
+- `CalculationMethod.lfnu` otomatis menggunakan kalibrasi yang dijelaskan di
+  [parameter perhitungan](04-calculation-parameters.md). Imsak menjadi event
+  berikutnya hanya pada Ramadan secara default.
+- Ramadan dihitung lokal secara default; aplikasi dapat memasok status manual
+  atau menyiapkan snapshot Hijriah official/cache opsional.
+- Model topocentric default dan mode geosentris historis tidak menjamin hasil
+  identik dengan package lain. Rujuk laporan validasi dan keterbatasannya.
 
-## Non-Scope (sementara)
-
-- Implementasi kalender Hijriyah.
-- Implementasi kalender Jawa/Pasaran.
-- UI/Flutter component.
-
-Fitur di atas disiapkan pada desain modular v2 (lihat `docs/08-modular-architecture-for-v2.md`).
-
-## Prinsip Kompatibilitas Hasil
-
-- Hasil waktu harus setara dengan referensi pada input yang sama: `date`, `coordinates`, `calculationParameters`, dan mode `precision`.
-- Perbandingan hasil dilakukan pada UTC `DateTime` internal; display timezone adalah layer terpisah.
-- Semua aturan fallback lintang tinggi dan seasonal adjustment harus dipertahankan.
-
-## Definisi "Tidak Berbeda"
-
-- `precision: true`: selisih ideal 0 detik, toleransi implementasi maksimal 1 detik.
-- `precision: false`: hasil dibulatkan menit terdekat, toleransi maksimal 1 menit.
-- Khusus dataset tertentu (mis. adhan-js compatibility), ikuti toleransi uji per skenario.
-
-## Daftar Dokumen
-
-- `docs/01-public-api-spec.md`
-- `docs/02-calculation-core-spec.md`
-- `docs/03-astronomical-formulas.md`
-- `docs/04-calculation-parameters.md`
-- `docs/05-timezone-and-datetime-contract.md`
-- `docs/06-next-prayer-boundary-spec.md`
-- `docs/07-test-parity-strategy.md`
-- `docs/08-modular-architecture-for-v2.md`
-- `docs/09-implementation-roadmap.md`
+Mulai dari [indeks dokumentasi](README.md) dan [referensi API](11-api-reference.md).

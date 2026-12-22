@@ -1,5 +1,9 @@
 # Calculation Core Specification
 
+> Ringkasan alur historis. Untuk kontrak current/next, model observer, LFNU
+> dan fallback saat ini, lihat [referensi API](11-api-reference.md) dan
+> [parameter terkini](04-calculation-parameters.md).
+
 Dokumen ini menjelaskan urutan algoritma inti yang menghasilkan waktu sholat.
 
 ## Input Utama

@@ -1,9 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:islamic_utility/src/calendar_hijri/adjustment/anchor_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_client.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_record.dart';
+import 'package:islamic_utility/src/calendar_hijri/adjustment/http_hijri_adjustment_client.dart';
+import 'package:islamic_utility/src/calendar_hijri/adjustment/hive_anchor_cache.dart';
+import 'package:islamic_utility/src/calendar_hijri/adjustment/hive_adjustment_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/anchor_record.dart';
 import 'package:islamic_utility/src/calendar_hijri/models/hijri_date.dart';
 import 'package:islamic_utility/src/calendar_hijri/models/hijri_method.dart';
@@ -21,8 +25,24 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     this.regionScope = 'national',
     this.cacheTtl = const Duration(hours: 24),
     this.allowLegacyAdjustments = false,
+    String? cacheNamespace,
   }) : adjustmentCache = adjustmentCache ?? InMemoryHijriAdjustmentCache(),
-       anchorCache = anchorCache ?? InMemoryHijriAnchorCache();
+       anchorCache = anchorCache ?? InMemoryHijriAnchorCache(),
+       cacheNamespace = _buildNamespace(
+         adjustmentClient,
+         cacheNamespace,
+         authority,
+         regionScope,
+       ) {
+    if (adjustmentClient is! HttpHijriAdjustmentClient &&
+        (anchorCache is HiveHijriAnchorCache ||
+            adjustmentCache is HiveHijriAdjustmentCache) &&
+        cacheNamespace == null) {
+      throw ArgumentError(
+        'A stable cacheNamespace is required for custom clients with a persistent Hive cache.',
+      );
+    }
+  }
 
   final HijriProvider baseProvider;
   final HijriAdjustmentClient adjustmentClient;
@@ -32,10 +52,112 @@ class KemenagOfficialHijriProvider implements HijriProvider {
   final String regionScope;
   final Duration cacheTtl;
 
+  /// Namespaced backend, authority and region identifier; contains no API key.
+  final String cacheNamespace;
+
+  static final Expando<String> _customClientIds = Expando<String>();
+  static int _nextClientId = 0;
+  static String _buildNamespace(
+    HijriAdjustmentClient client,
+    String? explicit,
+    String authority,
+    String region,
+  ) {
+    String source;
+    if (explicit != null) {
+      if (explicit.trim().isEmpty) {
+        throw ArgumentError.value(
+          explicit,
+          'cacheNamespace',
+          'must not be empty',
+        );
+      }
+      source = explicit;
+    } else if (client is HttpHijriAdjustmentClient) {
+      final uri = Uri.parse(client.baseUrl);
+      source =
+          '${uri.scheme}://${uri.host}:${uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80)}${uri.path}|${client.country}';
+    } else {
+      source = _customClientIds[client] ??=
+          'custom-instance:${++_nextClientId}';
+    }
+    return jsonEncode([source, authority, region]);
+  }
+
+  AnchorCacheEntry? _getAnchor(DateTime day) {
+    final cache = anchorCache;
+    if (cache is ScopedHijriAnchorCache) {
+      return (cache as ScopedHijriAnchorCache).getScoped(day, cacheNamespace);
+    }
+    throw StateError('Official calendars require a ScopedHijriAnchorCache.');
+  }
+
+  AdjustmentCacheEntry? _getAdjustment(DateTime day) {
+    final cache = adjustmentCache;
+    if (cache is ScopedHijriAdjustmentCache) {
+      return (cache as ScopedHijriAdjustmentCache).getScoped(
+        day,
+        cacheNamespace,
+      );
+    }
+    final value = cache.get(day);
+    return value?.namespace == cacheNamespace ? value : null;
+  }
+
+  Future<void> _putAdjustment(DateTime day, AdjustmentCacheEntry entry) {
+    final cache = adjustmentCache;
+    final value = AdjustmentCacheEntry(
+      records: entry.records,
+      etag: entry.etag,
+      cachedAt: entry.cachedAt,
+      ttl: entry.ttl,
+      namespace: cacheNamespace,
+    );
+    return cache is ScopedHijriAdjustmentCache
+        ? (cache as ScopedHijriAdjustmentCache).putScoped(
+            day,
+            value,
+            cacheNamespace,
+          )
+        : cache.put(day, value);
+  }
+
+  Future<void> _putAnchorRange(
+    DateTime start,
+    DateTime end,
+    AnchorCacheEntry entry,
+  ) async {
+    final cache = anchorCache;
+    final value = AnchorCacheEntry(
+      records: List.unmodifiable(entry.records),
+      etag: entry.etag,
+      etagKey: entry.etagKey,
+      cachedAt: entry.cachedAt,
+      ttl: entry.ttl,
+      namespace: cacheNamespace,
+    );
+    try {
+      if (cache is ScopedHijriAnchorCache) {
+        await (cache as ScopedHijriAnchorCache).putRangeScoped(
+          start,
+          end,
+          value,
+          cacheNamespace,
+        );
+      } else {
+        throw StateError(
+          'Official calendars require a ScopedHijriAnchorCache.',
+        );
+      }
+    } catch (error) {
+      throw HijriCacheException(error);
+    }
+  }
+
   /// Legacy compatibility switch. New integrations should leave this false.
   final bool allowLegacyAdjustments;
   final AnchorResolver _anchorResolver = const AnchorResolver();
-  final Map<String, Future<void>> _refreshFlights = {};
+  static final Expando<Map<String, Future<void>>> _sharedFlights = Expando();
 
   @override
   bool supports(HijriMethod method) => method == HijriMethod.kemenagRiOfficial;
@@ -52,7 +174,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
 
     final day = _dateOnly(date);
     final cached = _resolveCachedAnchor(day);
-    final entry = anchorCache.get(day);
+    final entry = _getAnchor(day);
     if (entry == null || !entry.isFresh || cached == null) {
       _scheduleDateRefresh(day);
     }
@@ -98,7 +220,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       );
     }
 
-    final cached = adjustmentCache.get(date);
+    final cached = _getAdjustment(date);
     List<AdjustmentRecord> candidateRecords = cached?.records ?? const [];
     String source = cached == null ? 'local' : 'cache_adjusted';
 
@@ -116,7 +238,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
           etag: cached?.etag,
         );
         if (remote.statusCode == 200) {
-          adjustmentCache.put(
+          await _putAdjustment(
             date,
             AdjustmentCacheEntry(
               records: remote.records,
@@ -190,6 +312,19 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     return cached ?? _localFallbackRange(start: start, end: end);
   }
 
+  /// Return a complete fresh cache range without starting a network request.
+  List<HijriDate>? freshCachedRange({
+    required DateTime from,
+    required DateTime to,
+  }) {
+    final start = _dateOnly(from), end = _dateOnly(to);
+    if (end.isBefore(start)) {
+      throw ArgumentError.value(to, 'to', 'must be on or after from');
+    }
+    if (_rangeNeedsRefresh(start: start, end: end)) return null;
+    return _resolveRangeFromCache(start: start, end: end);
+  }
+
   /// Fetches a range now and returns a coherent refreshed range where possible.
   /// If the server is unavailable or cache coverage is incomplete, the result
   /// is a whole-range local provisional fallback.
@@ -211,7 +346,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
   }
 
   HijriDate? _resolveCachedAnchor(DateTime date) {
-    final cached = anchorCache.get(date);
+    final cached = _getAnchor(date);
     if (cached == null || cached.records.isEmpty) return null;
     final resolved = _anchorResolver.resolve(
       date: date,
@@ -220,27 +355,30 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       regionScope: regionScope,
     );
     if (resolved == null) return null;
-    return _withCacheSource(resolved);
+    return _withCacheSource(resolved, cached);
   }
 
-  HijriDate _withCacheSource(HijriDate value) => HijriDate(
-    year: value.year,
-    month: value.month,
-    day: value.day,
-    meta: HijriResultMeta(
-      source: value.meta.isProvisional
-          ? 'cache_anchor_provisional'
-          : 'cache_anchor',
-      isAdjusted: false,
-      adjustmentDays: value.meta.adjustmentDays,
-      isProvisional: value.meta.isProvisional,
-      anchorDate: value.meta.anchorDate,
-      nextAnchorDate: value.meta.nextAnchorDate,
-      authority: value.meta.authority,
-      revision: value.meta.revision,
-      validationStatus: value.meta.validationStatus,
-    ),
-  );
+  HijriDate _withCacheSource(HijriDate value, AnchorCacheEntry entry) =>
+      HijriDate(
+        year: value.year,
+        month: value.month,
+        day: value.day,
+        meta: HijriResultMeta(
+          source: value.meta.isProvisional
+              ? 'cache_anchor_provisional'
+              : 'cache_anchor',
+          isAdjusted: false,
+          adjustmentDays: value.meta.adjustmentDays,
+          isProvisional: value.meta.isProvisional,
+          anchorDate: value.meta.anchorDate,
+          nextAnchorDate: value.meta.nextAnchorDate,
+          authority: value.meta.authority,
+          revision: value.meta.revision,
+          validationStatus: value.meta.validationStatus,
+          cacheIsStale: !entry.isFresh,
+          cacheUpdatedAt: entry.cachedAt,
+        ),
+      );
 
   HijriDate _localFallback(DateTime date) {
     final base = baseProvider.fromGregorian(
@@ -298,7 +436,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       !day.isAfter(end);
       day = day.add(const Duration(days: 1))
     ) {
-      final entry = anchorCache.get(day);
+      final entry = _getAnchor(day);
       if (entry == null || !entry.isFresh) return true;
     }
     return false;
@@ -341,17 +479,19 @@ class KemenagOfficialHijriProvider implements HijriProvider {
   }
 
   Future<void> _singleFlight(String key, Future<void> Function() action) {
-    return _refreshFlights.putIfAbsent(key, () async {
+    final flights = _sharedFlights[anchorCache] ??= <String, Future<void>>{};
+    final scopedKey = '$cacheNamespace|$key';
+    return flights.putIfAbsent(scopedKey, () async {
       try {
         await action();
       } finally {
-        _refreshFlights.remove(key);
+        flights.remove(scopedKey);
       }
     });
   }
 
   String _dateRefreshKey(DateTime date) =>
-      'date:${_isoDate(date)}:$authority:$regionScope';
+      'month:${date.year}-${date.month}:$authority:$regionScope';
 
   String _rangeRefreshKey(DateTime start, DateTime end) =>
       'range:${_isoDate(start.subtract(const Duration(days: 35)))}:'
@@ -372,8 +512,16 @@ class KemenagOfficialHijriProvider implements HijriProvider {
   Future<void> _refreshDate(DateTime date) async {
     // Cache a small window around a single-date request so nearby Home,
     // schedule, and calendar lookups can all reuse the same persistent data.
-    final start = date.subtract(const Duration(days: 35));
-    final end = date.add(const Duration(days: 35));
+    final start = DateTime.utc(
+      date.year,
+      date.month,
+      1,
+    ).subtract(const Duration(days: 35));
+    final end = DateTime.utc(
+      date.year,
+      date.month + 1,
+      0,
+    ).add(const Duration(days: 35));
     await _refreshRange(start: start, end: end, queryStart: start);
   }
 
@@ -384,7 +532,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
   }) async {
     final queryFrom = queryStart ?? start.subtract(const Duration(days: 35));
     var etagKey = _rangeEtagKey(start, end, queryStart: queryFrom);
-    final cached = anchorCache.get(start);
+    final cached = _getAnchor(start);
     final remote = await adjustmentClient.fetchAnchorsRange(
       from: queryFrom,
       to: end,
@@ -406,7 +554,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
 
     if (records.isEmpty && remote.statusCode == 200) {
       final latestKey = 'anchors:latest:$authority:$regionScope';
-      final latestCached = anchorCache.get(start);
+      final latestCached = _getAnchor(start);
       final latest = await adjustmentClient.fetchLatestAnchors(
         etag: latestCached?.etagKey == latestKey ? latestCached?.etag : null,
       );
@@ -415,7 +563,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
         responseEtag = latest.etag;
         etagKey = latestKey;
       } else if (latest.statusCode == 304 && latestCached != null) {
-        _touchRange(start, end, latestCached, latestKey, latest.etag);
+        await _touchRange(start, end, latestCached, latestKey, latest.etag);
         return;
       } else {
         return;
@@ -450,40 +598,12 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       );
     }
 
-    for (
-      var day = start;
-      !day.isAfter(end);
-      day = day.add(const Duration(days: 1))
-    ) {
-      _putAnchorRecords(day, records, etag: responseEtag, etagKey: etagKey);
-    }
-  }
-
-  void _putAnchorRecords(
-    DateTime date,
-    List<HijriAnchorRecord> records, {
-    String? etag,
-    required String etagKey,
-  }) {
-    final existing = anchorCache.get(date);
-    final merged = <String, HijriAnchorRecord>{};
-    for (final record in [...?existing?.records, ...records]) {
-      final key =
-          '${record.authority}|${record.regionScope}|'
-          '${_isoDate(record.officialGregorianDate)}';
-      final previous = merged[key];
-      if (previous == null ||
-          record.revision > previous.revision ||
-          (record.revision == previous.revision &&
-              record.publishedAt.isAfter(previous.publishedAt))) {
-        merged[key] = record;
-      }
-    }
-    anchorCache.put(
-      date,
+    await _putAnchorRange(
+      start,
+      end,
       AnchorCacheEntry(
-        records: merged.values.toList(),
-        etag: etag,
+        records: records,
+        etag: responseEtag,
         etagKey: etagKey,
         cachedAt: DateTime.now().toUtc(),
         ttl: cacheTtl,
@@ -491,14 +611,16 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     );
   }
 
-  void _touchEntry(
-    DateTime date,
-    AnchorCacheEntry entry, {
-    required String etagKey,
+  Future<void> _touchRange(
+    DateTime start,
+    DateTime end,
+    AnchorCacheEntry entry,
+    String etagKey,
     String? etag,
-  }) {
-    anchorCache.put(
-      date,
+  ) async {
+    await _putAnchorRange(
+      start,
+      end,
       AnchorCacheEntry(
         records: entry.records,
         etag: etag ?? entry.etag,
@@ -507,22 +629,6 @@ class KemenagOfficialHijriProvider implements HijriProvider {
         ttl: cacheTtl,
       ),
     );
-  }
-
-  void _touchRange(
-    DateTime start,
-    DateTime end,
-    AnchorCacheEntry entry,
-    String etagKey,
-    String? etag,
-  ) {
-    for (
-      var day = start;
-      !day.isAfter(end);
-      day = day.add(const Duration(days: 1))
-    ) {
-      _touchEntry(day, entry, etagKey: etagKey, etag: etag);
-    }
   }
 
   void _validateOfficialContinuity(
@@ -577,7 +683,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     try {
       // Entries are stored by requested range day, so use [start] rather
       // than [anchorQueryStart] to retrieve the cached ETag.
-      final existingAnchorEntry = anchorCache.get(start);
+      final existingAnchorEntry = _getAnchor(start);
       List<HijriAnchorRecord> anchorRecords = const [];
       String? anchorEtag;
       final remoteAnchors = await adjustmentClient.fetchAnchorsRange(
@@ -608,21 +714,16 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       }
 
       if (anchorRecords.isNotEmpty) {
-        for (
-          var day = start;
-          !day.isAfter(end);
-          day = day.add(const Duration(days: 1))
-        ) {
-          anchorCache.put(
-            day,
-            AnchorCacheEntry(
-              records: anchorRecords,
-              etag: anchorEtag,
-              cachedAt: now,
-              ttl: cacheTtl,
-            ),
-          );
-        }
+        await _putAnchorRange(
+          start,
+          end,
+          AnchorCacheEntry(
+            records: anchorRecords,
+            etag: anchorEtag,
+            cachedAt: now,
+            ttl: cacheTtl,
+          ),
+        );
       }
     } catch (_) {
       // Fallback to the existing cache/per-day flow in fromGregorianAsync.
@@ -632,7 +733,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     final adjustmentMissing = _anyDayMissingAdjustment(start: start, end: end);
     if (allowLegacyAdjustments && adjustmentMissing) {
       try {
-        final existingAdjEntry = adjustmentCache.get(start);
+        final existingAdjEntry = _getAdjustment(start);
         final remoteAdjustments = await adjustmentClient.fetchRange(
           from: start,
           to: end,
@@ -644,7 +745,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
             !day.isAfter(end);
             day = day.add(const Duration(days: 1))
           ) {
-            adjustmentCache.put(
+            await _putAdjustment(
               day,
               AdjustmentCacheEntry(
                 records: remoteAdjustments.records,
@@ -662,7 +763,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
             !day.isAfter(end);
             day = day.add(const Duration(days: 1))
           ) {
-            adjustmentCache.put(
+            await _putAdjustment(
               day,
               AdjustmentCacheEntry(
                 records: existingAdjEntry.records,
@@ -689,7 +790,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
       !day.isAfter(end);
       day = day.add(const Duration(days: 1))
     ) {
-      final entry = adjustmentCache.get(day);
+      final entry = _getAdjustment(day);
       if (entry == null || !entry.isFresh) return true;
     }
     return false;
@@ -699,7 +800,7 @@ class KemenagOfficialHijriProvider implements HijriProvider {
     DateTime date, {
     required bool allowRemote,
   }) async {
-    final cachedAnchor = anchorCache.get(date);
+    final cachedAnchor = _getAnchor(date);
     if (cachedAnchor != null && cachedAnchor.isFresh) {
       final resolved = _anchorResolver.resolve(
         date: date,
@@ -740,7 +841,8 @@ class KemenagOfficialHijriProvider implements HijriProvider {
         // Only cache non-empty records to avoid storing a miss that would
         // prevent fetchLatestAnchors fallback from caching its own result.
         if (remote.records.isNotEmpty) {
-          anchorCache.put(
+          await _putAnchorRange(
+            date,
             date,
             AnchorCacheEntry(
               records: remote.records,
@@ -786,7 +888,8 @@ class KemenagOfficialHijriProvider implements HijriProvider {
           etag: remote.etag,
         );
         if (historical.statusCode == 200 && historical.records.isNotEmpty) {
-          anchorCache.put(
+          await _putAnchorRange(
+            date,
             date,
             AnchorCacheEntry(
               records: historical.records,
@@ -832,7 +935,8 @@ class KemenagOfficialHijriProvider implements HijriProvider {
         if (latest.statusCode == 200 && latest.records.isNotEmpty) {
           // Persist the response for this queried calendar date. The resolver
           // still filters the record set by target date.
-          anchorCache.put(
+          await _putAnchorRange(
+            date,
             date,
             AnchorCacheEntry(
               records: latest.records,

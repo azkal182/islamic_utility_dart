@@ -48,7 +48,11 @@ void main() {
         final schedule = PrayerTimes(
           date: date,
           coordinates: coordinates,
-          calculationParameters: CalculationMethod.lfnu.parameters,
+          // Keep the pre-compatibility historical fixture independently of
+          // the new automatic LFNU preset.
+          calculationParameters: CalculationMethod.lfnu.parameters.copyWith(
+            method: CalculationMethod.other,
+          ),
           precision: true,
           observerModel: SolarObserverModel.geocentricLegacy,
           isRamadanOn: (_) => record['is_ramadan'] as bool,

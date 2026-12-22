@@ -20,6 +20,7 @@ class UnifiedCalendar {
     String authority = 'kemenag_ri',
     String regionScope = 'national',
     Duration cacheTtl = const Duration(hours: 24),
+    String? cacheNamespace,
   }) : _hijri = HijriCalendar.withOfficial(
          adjustmentClient: adjustmentClient,
          cache: cache,
@@ -27,6 +28,7 @@ class UnifiedCalendar {
          authority: authority,
          regionScope: regionScope,
          cacheTtl: cacheTtl,
+         cacheNamespace: cacheNamespace,
        ),
        _javanese = const JavaneseCalendar();
 

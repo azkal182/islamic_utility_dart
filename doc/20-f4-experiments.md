@@ -1,5 +1,8 @@
 # F4 — Solver, topocentric model, dan migrasi
 
+> Catatan fase historis. Model dan metrik di bawah merekam F4, bukan seluruh
+> perilaku LFNU pada kandidat terkini.
+
 F4 menerapkan model observer topocentric untuk crossing altitude sebagai default, dengan `SolarObserverModel.geocentricLegacy` tersedia untuk reproduksi hasil historis. Ini perubahan perilaku; tinjau SemVer, jadwal tersimpan, alarm, dan migrasi aplikasi sebelum rilis. Belum ada publikasi, CI GitHub, atau persetujuan ahli falak.
 
 ## Model dan solver

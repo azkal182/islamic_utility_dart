@@ -2,10 +2,10 @@ import 'package:islamic_utility/src/models/prayer.dart';
 
 /// Controls which prayer-time events can be returned as the next event.
 enum ImsakPolicy {
-  /// Include Imsak on every date. This is the default.
+  /// Include Imsak on every date.
   always,
 
-  /// Include Imsak only when [NextPrayerOptions.isRamadanOn] returns true.
+  /// Include Imsak only during Ramadan. This is the default.
   ramadanOnly,
 
   /// Never include Imsak as a next event.
@@ -16,7 +16,7 @@ enum ImsakPolicy {
 class NextPrayerOptions {
   const NextPrayerOptions({
     this.skip = const {},
-    this.imsakPolicy = ImsakPolicy.always,
+    this.imsakPolicy = ImsakPolicy.ramadanOnly,
     this.isRamadanOn,
   });
 
@@ -30,19 +30,22 @@ class NextPrayerOptions {
   final ImsakPolicy imsakPolicy;
 
   /// Returns whether the supplied target-location calendar date is in Ramadan.
-  /// Required when [imsakPolicy] is [ImsakPolicy.ramadanOnly].
+  /// Overrides the schedule's Ramadan resolver when provided.
   ///
   /// The date is normalized to UTC midnight, but its year, month, and day are
   /// the target location's civil date. The callback can be checked for several
   /// owner dates around today, including dates before and after it.
   final bool Function(DateTime locationDate)? isRamadanOn;
 
-  bool includesImsak(DateTime locationDate) {
+  bool includesImsak(
+    DateTime locationDate, {
+    bool Function(DateTime)? fallback,
+  }) {
     switch (imsakPolicy) {
       case ImsakPolicy.always:
         return true;
       case ImsakPolicy.ramadanOnly:
-        final predicate = isRamadanOn;
+        final predicate = isRamadanOn ?? fallback;
         if (predicate == null) {
           throw ArgumentError(
             'isRamadanOn is required when imsakPolicy is ramadanOnly',

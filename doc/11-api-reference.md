@@ -27,11 +27,12 @@ import 'package:islamic_utility/islamic_utility.dart';
 ### Coordinates
 
 ```dart
-const Coordinates(double latitude, double longitude)
+const Coordinates(double latitude, double longitude, {double elevation = 0})
 ```
 
 - `latitude`: `-90..90`
 - `longitude`: `-180..180`
+- `elevation`: meters above mean sea level; defaults to `0`
 
 ### CalculationMethod
 
@@ -80,6 +81,10 @@ Map<Prayer, double> nightPortions()
 
 ### PrayerTimes
 
+For official Hijri cache configuration and migration, including cache source,
+staleness, offline behavior and custom implementations, see
+[Hijri cache migration](24-hijri-cache-migration.md).
+
 ```dart
 PrayerTimes({
   required DateTime date,
@@ -87,6 +92,7 @@ PrayerTimes({
   required CalculationParameters calculationParameters,
   bool precision = false,
   bool Function(DateTime date)? isRamadanOn,
+  RamadanCalendar? ramadanCalendar,
   CivilDayWindowProvider? civilDayWindow,
   PrayerTimeRoundingPolicy? displayRounding,
   PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
@@ -98,25 +104,23 @@ PrayerTimes({
 meters. It adjusts sunrise/sunset horizon altitude; zero preserves the
 sea-level convention. `CalculationMethod.lfnu` uses Fajr −20°, Isha −18°,
 Dhuha +4.5°, Shafi Asr, Dhuhr +1 minute, Imsak 10 minutes before Fajr, and
-one-minute Maghrib ihtiyath only when the supplied `isRamadanOn` callback
-returns true for that UTC calendar date.
+one-minute Maghrib ihtiyath when Ramadan applies. Without a callback, LFNU
+uses the package's calculated local Hijri calendar as an estimate; an explicit
+`isRamadanOn` overrides it. The same default resolver also controls the
+Ramadan-only next-Imsak policy for other presets.
 
 `precision: true` displays the computed time with fractional seconds;
-`precision: false` displays the nearest minute. `displayRounding` can override
+`precision: false` displays the nearest minute except LFNU, which uses nearest
+for sunrise and round-up for other events. `displayRounding` can override
 this per event with exact, nearest-minute or round-up. Raw astronomical,
 effective method-adjusted, and display times are distinct. Current/next and
 Sunnah calculations use effective times, regardless of display rounding.
 Fractional resolution is not a claim of astronomical accuracy.
 
-For a client comparing against the supplied LFNU Bangsri 2026 PDFs, the
-diagnostic display policy is nearest-minute for Terbit and round-up for other
-events. Keep `precision: true`, apply that policy in the client presentation
-layer, and retain the unrounded event for calculations and boundaries. This
-policy produces 74 mismatches in 2,920 event values for F4 when rounding the
-current fractional-second results directly; the F3 baseline was 64 and the
-historical whole-second export reported 35.
-This applies only to that PDF reference. NU Online's FAQ describes round-up for
-all events, so clients targeting that app should use its stated policy instead.
+LFNU also applies empirically selected effective-time corrections and uses
+solar-date UTC-midnight declination for Asr. These are schedule-fitting
+choices, not verified NU internals; see [calculation parameters](04-calculation-parameters.md)
+for their limitations and migration impact.
 
 Outputs (UTC):
 - `imsak`, `fajr`, `dhuha`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha`, `ishaBefore`, `fajrAfter`
@@ -136,11 +140,11 @@ DateTime effectiveTimeForPrayer(Prayer prayer)
 PrayerEventResult eventForPrayer(Prayer prayer)
 ```
 
-By default, next-event candidates are Imsak, Fajr, sunrise, Dhuha, Dhuhr, Asr,
-Maghrib, and Isha. Use `NextPrayerOptions.skip` to omit one or more candidates.
-Imsak is included on every date by default; `ImsakPolicy.ramadanOnly` includes
-it only when `isRamadanOn(localDate)` returns true, and `ImsakPolicy.never`
-omits it.
+By default, Imsak is included as a next event only in Ramadan. Fajr, sunrise,
+Dhuha, Dhuhr, Asr, Maghrib and Isha remain candidates. `ImsakPolicy.always`
+restores the former every-day behavior; `ImsakPolicy.never` omits it. Use
+`NextPrayerOptions.skip` to omit other events. The Imsak getter itself is
+available every day and remains ten minutes before effective Fajr.
 
 `eventForPrayer` reports the event time and its `PrayerEventSource`:
 `astronomical`, `calculationInterval`, `derivedOffset`,
@@ -161,10 +165,56 @@ a strict policy suppresses its effective time.
 Imsak and Dhuha apply their own adjustment entries after their base event and
 offset.
 
-The `isRamadanOn` callback is required for `ramadanOnly`. It receives the
-target location's calendar date at UTC midnight. It can be called for several
-owner dates around the target date. The application should
-resolve Ramadan using its selected Hijri method.
+The schedule's Ramadan resolver is used by default, including for adjacent
+owner dates. An optional `NextPrayerOptions.isRamadanOn` overrides it for
+next-event selection. Prefer the same `PrayerTimes.isRamadanOn` resolver for
+both Imsak and Maghrib so their Ramadan decisions stay consistent.
+
+By default `PrayerTimes` uses the local calculated Hijri calendar, with no
+backend request. `isRamadanOn: (date) => ...` overrides it manually. For an
+optional official backend, pass a reusable `HijriCalendar.withOfficial(...)`
+to `await PrayerTimes.withOfficialHijri(...)`. The resulting immutable
+`ramadanCalendar` holds official/cache results or provisional local fallback;
+inspect `times.ramadanCalendar!.hijriFor(date).meta` for the source and
+provisional status. This factory prepares dates ±10 days around the schedule;
+outside that range it uses local fallback. For a wider range, prepare
+`RamadanCalendar.prepare(from: ..., to: ..., officialCalendar: ...)` and pass
+it as `ramadanCalendar` to `PrayerTimes`. Do not supply that and `isRamadanOn`
+at the same time. Rebuild schedules and alarms after refreshing official data;
+existing snapshots do not update themselves. Backend results are Kemenag data
+under the configured authority, not automatically an NU determination.
+
+`PrayerTimes.withOfficialHijri` accepts the same schedule parameters as the
+constructor except `isRamadanOn` and `ramadanCalendar`, plus the optional
+`HijriCalendar? officialCalendar`. Omitting it uses local fallback. Explicit
+anchor-cache write failures are propagated as `HijriCacheException`.
+
+```dart
+// Supply every relevant local civil date, including adjacent days.
+final ramadanDates = <DateTime>{/* dates supplied by the application */};
+final manual = PrayerTimes(
+  date: DateTime.utc(2027, 3, 15),
+  coordinates: const Coordinates(-6.58879, 110.674333, elevation: 26),
+  calculationParameters: CalculationMethod.lfnu.parameters,
+  isRamadanOn: (date) => ramadanDates.contains(date),
+);
+
+// Optional: configure this client once with application-provided values.
+final client = HttpHijriAdjustmentClient(baseUrl: backendUrl, apiKey: apiKey);
+final hijri = HijriCalendar.withOfficial(adjustmentClient: client);
+final withBackend = await PrayerTimes.withOfficialHijri(
+  date: DateTime.utc(2027, 3, 15),
+  coordinates: const Coordinates(-6.58879, 110.674333, elevation: 26),
+  calculationParameters: CalculationMethod.lfnu.parameters,
+  officialCalendar: hijri,
+);
+final source = withBackend.ramadanCalendar!
+    .hijriFor(DateTime.utc(2027, 3, 15)).meta.source;
+```
+
+`backendUrl` and `apiKey` in the example come from the application; they are
+not built into this package. For global dates, provide the correct
+`civilDayWindow` from the application's IANA timezone data.
 
 `nextPrayerDetails` returns the next event's `prayer`, UTC `time`, and
 `isNextDay`, and `ownerDate`. Its time is effective, not display-rounded.
@@ -255,6 +305,8 @@ class HijriResultMeta {
   final String? authority;
   final int? revision;
   final String validationStatus;
+  final bool? cacheIsStale;
+  final DateTime? cacheUpdatedAt;
 }
 ```
 
@@ -275,6 +327,7 @@ HijriCalendar.withOfficial({
   String regionScope = 'national',
   Duration cacheTtl = const Duration(hours: 24),
   bool allowLegacyAdjustments = false,
+  String? cacheNamespace,
 })
 ```
 
@@ -300,6 +353,10 @@ Future<List<HijriDate>> fromGregorianOfficialRange({
 
 ```dart
 Future<HijriDate> refreshGregorianOfficial(DateTime date)
+List<HijriDate>? freshCachedOfficialRange({
+  required DateTime from,
+  required DateTime to,
+})
 Future<List<HijriDate>> refreshGregorianOfficialRange({
   required DateTime from,
   required DateTime to,
@@ -313,6 +370,10 @@ Notes:
   `local_fallback` with `meta.isProvisional == true` and starts a background fetch.
 - `refreshGregorianOfficial` and `refreshGregorianOfficialRange` let callers
   await the refresh and replace the currently displayed value.
+- An explicit anchor refresh reports cache write failures as
+  `HijriCacheException`; check connectivity and storage separately.
+- `freshCachedOfficialRange` returns a complete fresh cached range or `null`,
+  without making a network request.
 - `fromGregorianOfficialRange` returns a complete continuous cached range
   immediately. If cache coverage is incomplete or inconsistent, it returns
   one whole-range local provisional result rather than mixing sources.
@@ -413,14 +474,14 @@ Supports:
 ```dart
 abstract class HijriAdjustmentCache {
   AdjustmentCacheEntry? get(DateTime date);
-  void put(DateTime date, AdjustmentCacheEntry entry);
+  Future<void> put(DateTime date, AdjustmentCacheEntry entry);
 }
 ```
 
 ```dart
 abstract class HijriAnchorCache {
   AnchorCacheEntry? get(DateTime date);
-  void put(DateTime date, AnchorCacheEntry entry);
+  Future<void> put(DateTime date, AnchorCacheEntry entry);
 }
 ```
 
@@ -428,10 +489,12 @@ Implementations:
 - In-memory: `InMemoryHijriAdjustmentCache`, `InMemoryHijriAnchorCache`
 - Persistent (Hive): `HiveHijriAdjustmentCache`, `HiveHijriAnchorCache`
 
-Anchor cache keys are based on the supplied Gregorian calendar date, not on
-`DateTime.toUtc()`. This avoids shifting a local midnight into the previous
-calendar date. The cache stores the anchor dataset associated with each queried
-date; the resolver still filters out future anchors.
+Cache inputs use the supplied Gregorian calendar date components, not
+`DateTime.toUtc()`. The official provider uses `ScopedHijriAnchorCache` and
+stores one bounded snapshot per backend/authority/region namespace; it does
+not import legacy unscoped entries automatically. Custom anchor cache implementations
+must support the scoped anchor interface and await writes. The resolver still filters
+out future anchors. See [cache migration](24-hijri-cache-migration.md).
 
 Official anchor contract:
 
@@ -546,6 +609,7 @@ UnifiedCalendar.withOfficialHijri({
   String authority = 'kemenag_ri',
   String regionScope = 'national',
   Duration cacheTtl = const Duration(hours: 24),
+  String? cacheNamespace,
 })
 ```
 

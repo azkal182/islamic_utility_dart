@@ -1,0 +1,1273 @@
+{
+  "input_sha256": "773ee9e7e59fe19425fe4d342200ed8de01ca99bc789a1e34b1b7af5c04788da",
+  "script_sha256": "b87b0422116d197d7d9a34681b2c1b9527572f909108976a2c4015e1ff9deb5a",
+  "alternative_asr_sha256": "1d79074c7176f6600df1e40b67347b58c175455adf2fd5a56e0e12eae4ebae99",
+  "split": {
+    "explore_locations": [
+      "kab-tegal",
+      "kab-wonosobo",
+      "kota-pontianak",
+      "kota-sabang"
+    ],
+    "validation_locations": [
+      "kab-jayawijaya",
+      "kota-jayapura",
+      "kota-kupang",
+      "kota-makassar"
+    ],
+    "limitation": "Split defined after baseline results inspected; not blind holdout."
+  },
+  "calibration": {
+    "grid_seconds": [
+      -30,
+      30
+    ],
+    "step_seconds": 1,
+    "selection": "minimise mismatches on exploration locations only; ties prefer smaller absolute shift",
+    "imsak_and_fajr_share_shift": true,
+    "diagnostic_only": true,
+    "parameters": {
+      "imsak+fajr": {
+        "shift_seconds": -1,
+        "explore_mismatches": 12
+      },
+      "sunrise": {
+        "shift_seconds": 0,
+        "explore_mismatches": 8
+      },
+      "duha": {
+        "shift_seconds": -2,
+        "explore_mismatches": 14
+      },
+      "dhuhr": {
+        "shift_seconds": -1,
+        "explore_mismatches": 12
+      },
+      "asr": {
+        "shift_seconds": -1,
+        "explore_mismatches": 190
+      },
+      "maghrib": {
+        "shift_seconds": 0,
+        "explore_mismatches": 5
+      },
+      "isha": {
+        "shift_seconds": 0,
+        "explore_mismatches": 14
+      }
+    }
+  },
+  "scenarios": {
+    "all_up": {
+      "all": {
+        "samples": 29248,
+        "different": 2496,
+        "early": 156,
+        "late": 2340,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 332,
+        "early": 27,
+        "late": 305,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 1273,
+        "early": 88,
+        "late": 1185,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 1852,
+        "early": 0,
+        "late": 1852,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 77,
+        "early": 0,
+        "late": 77,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 38,
+        "early": 0,
+        "late": 38,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 336,
+        "early": 134,
+        "late": 202,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 312,
+        "early": 16,
+        "late": 296,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 310,
+        "early": 20,
+        "late": 290,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 319,
+        "early": 25,
+        "late": 294,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 334,
+        "early": 23,
+        "late": 311,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 1223,
+        "early": 68,
+        "late": 1155,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 300,
+        "early": 17,
+        "late": 283,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 304,
+        "early": 20,
+        "late": 284,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 285,
+        "early": 8,
+        "late": 277,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "mixed_full_precision": {
+      "all": {
+        "samples": 29248,
+        "different": 669,
+        "early": 161,
+        "late": 508,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 95,
+        "early": 28,
+        "late": 67,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 356,
+        "early": 91,
+        "late": 265,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 25,
+        "early": 5,
+        "late": 20,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 77,
+        "early": 0,
+        "late": 77,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 38,
+        "early": 0,
+        "late": 38,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 336,
+        "early": 134,
+        "late": 202,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 83,
+        "early": 17,
+        "late": 66,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 83,
+        "early": 20,
+        "late": 63,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 95,
+        "early": 26,
+        "late": 69,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 87,
+        "early": 24,
+        "late": 63,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 313,
+        "early": 70,
+        "late": 243,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 76,
+        "early": 18,
+        "late": 58,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 89,
+        "early": 20,
+        "late": 69,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 61,
+        "early": 8,
+        "late": 53,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "mixed_whole_second_truncation": {
+      "all": {
+        "samples": 29248,
+        "different": 559,
+        "early": 318,
+        "late": 241,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 82,
+        "early": 43,
+        "late": 39,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 293,
+        "early": 168,
+        "late": 125,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 25,
+        "early": 5,
+        "late": 20,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 27,
+        "early": 3,
+        "late": 24,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 24,
+        "early": 24,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 334,
+        "early": 170,
+        "late": 164,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 52,
+        "early": 52,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 61,
+        "early": 60,
+        "late": 1,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 64,
+        "early": 38,
+        "late": 26,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 67,
+        "early": 42,
+        "late": 25,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 80,
+        "early": 45,
+        "late": 35,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 75,
+        "early": 40,
+        "late": 35,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 266,
+        "early": 150,
+        "late": 116,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 67,
+        "early": 41,
+        "late": 26,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 59,
+        "early": 35,
+        "late": 24,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 65,
+        "early": 34,
+        "late": 31,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "mixed_empirical_offsets_fit_explore": {
+      "all": {
+        "samples": 29248,
+        "different": 503,
+        "early": 264,
+        "late": 239,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 67,
+        "early": 35,
+        "late": 32,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 255,
+        "early": 134,
+        "late": 121,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 25,
+        "early": 5,
+        "late": 20,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 39,
+        "early": 39,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 24,
+        "early": 24,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 334,
+        "early": 170,
+        "late": 164,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 57,
+        "early": 30,
+        "late": 27,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 60,
+        "early": 31,
+        "late": 29,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 71,
+        "early": 38,
+        "late": 33,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 74,
+        "early": 39,
+        "late": 35,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 248,
+        "early": 130,
+        "late": 118,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 66,
+        "early": 35,
+        "late": 31,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 57,
+        "early": 32,
+        "late": 25,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 51,
+        "early": 24,
+        "late": 27,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "all_up_midnight_asr": {
+      "all": {
+        "samples": 29248,
+        "different": 2246,
+        "early": 53,
+        "late": 2193,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 286,
+        "early": 4,
+        "late": 282,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 1124,
+        "early": 23,
+        "late": 1101,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 74,
+        "early": 0,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 1852,
+        "early": 0,
+        "late": 1852,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 77,
+        "early": 0,
+        "late": 77,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 38,
+        "early": 0,
+        "late": 38,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 86,
+        "early": 31,
+        "late": 55,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 282,
+        "early": 3,
+        "late": 279,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 277,
+        "early": 7,
+        "late": 270,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 279,
+        "early": 9,
+        "late": 270,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 297,
+        "early": 11,
+        "late": 286,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 1122,
+        "early": 30,
+        "late": 1092,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 273,
+        "early": 6,
+        "late": 267,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 278,
+        "early": 10,
+        "late": 268,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 274,
+        "early": 3,
+        "late": 271,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "all_up_midnight_asr_and_empirical_offsets": {
+      "all": {
+        "samples": 29248,
+        "different": 2082,
+        "early": 120,
+        "late": 1962,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 264,
+        "early": 9,
+        "late": 255,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 1027,
+        "early": 51,
+        "late": 976,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 1852,
+        "early": 0,
+        "late": 1852,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 39,
+        "early": 39,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 24,
+        "early": 24,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 86,
+        "early": 31,
+        "late": 55,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 258,
+        "early": 14,
+        "late": 244,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 253,
+        "early": 14,
+        "late": 239,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 252,
+        "early": 14,
+        "late": 238,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 285,
+        "early": 21,
+        "late": 264,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 1055,
+        "early": 69,
+        "late": 986,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 257,
+        "early": 15,
+        "late": 242,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 252,
+        "early": 20,
+        "late": 232,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 261,
+        "early": 13,
+        "late": 248,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    },
+    "mixed_midnight_asr_and_empirical_offsets": {
+      "all": {
+        "samples": 29248,
+        "different": 255,
+        "early": 125,
+        "late": 130,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-sabang": {
+        "samples": 3656,
+        "different": 27,
+        "early": 10,
+        "late": 17,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:imsak": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:explore": {
+        "samples": 14624,
+        "different": 110,
+        "early": 54,
+        "late": 56,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:fajr": {
+        "samples": 3656,
+        "different": 18,
+        "early": 2,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:sunrise": {
+        "samples": 3656,
+        "different": 25,
+        "early": 5,
+        "late": 20,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:duha": {
+        "samples": 3656,
+        "different": 39,
+        "early": 39,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:dhuhr": {
+        "samples": 3656,
+        "different": 24,
+        "early": 24,
+        "late": 0,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:asr": {
+        "samples": 3656,
+        "different": 86,
+        "early": 31,
+        "late": 55,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:maghrib": {
+        "samples": 3656,
+        "different": 14,
+        "early": 6,
+        "late": 8,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "event:isha": {
+        "samples": 3656,
+        "different": 31,
+        "early": 16,
+        "late": 15,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-pontianak": {
+        "samples": 3656,
+        "different": 29,
+        "early": 15,
+        "late": 14,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-tegal": {
+        "samples": 3656,
+        "different": 26,
+        "early": 14,
+        "late": 12,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-wonosobo": {
+        "samples": 3656,
+        "different": 28,
+        "early": 15,
+        "late": 13,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-makassar": {
+        "samples": 3656,
+        "different": 38,
+        "early": 22,
+        "late": 16,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "partition:validation": {
+        "samples": 14624,
+        "different": 145,
+        "early": 71,
+        "late": 74,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-kupang": {
+        "samples": 3656,
+        "different": 33,
+        "early": 16,
+        "late": 17,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kota-jayapura": {
+        "samples": 3656,
+        "different": 37,
+        "early": 20,
+        "late": 17,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      },
+      "kab-jayawijaya": {
+        "samples": 3656,
+        "different": 37,
+        "early": 13,
+        "late": 24,
+        "missing": 0,
+        "date_mismatches": 0,
+        "max_abs_minutes": 1
+      }
+    }
+  }
+}

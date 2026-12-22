@@ -1,4 +1,5 @@
 import 'package:islamic_utility/src/core/astronomy.dart';
+import 'package:islamic_utility/src/calendar_hijri/hijri_calendar.dart';
 import 'package:islamic_utility/src/core/solar_time.dart';
 import 'package:islamic_utility/src/models/calculation_method.dart';
 import 'package:islamic_utility/src/models/calculation_parameters.dart';
@@ -11,12 +12,14 @@ import 'package:islamic_utility/src/models/prayer.dart';
 import 'package:islamic_utility/src/models/shafaq.dart';
 import 'package:islamic_utility/src/prayer/next_prayer_details.dart';
 import 'package:islamic_utility/src/prayer/prayer_event_result.dart';
+import 'package:islamic_utility/src/prayer/ramadan_calendar.dart';
 import 'package:islamic_utility/src/prayer/prayer_time_rounding.dart';
 import 'package:islamic_utility/src/prayer/prayer_fallback_policy.dart';
 import 'package:islamic_utility/src/prayer/next_prayer_options.dart';
 import 'dart:math' as math;
 
-bool _neverRamadan(DateTime _) => false;
+bool _estimatedRamadan(DateTime date) =>
+    HijriCalendar().fromGregorian(date).month == 9;
 
 T Function(DateTime) _memoizeDates<T>(T Function(DateTime) resolver) {
   final dates = <DateTime, T>{};
@@ -39,13 +42,56 @@ PrayerTimeRoundingPolicy _memoizeRounding(PrayerTimeRoundingPolicy policy) {
 /// Calculation parameter maps are copied on construction. Callbacks supplied
 /// for Ramadan and civil-day windows must be deterministic for each civil date
 /// throughout the lifetime of this schedule and its adjacent-day lookups.
+///
+/// The LFNU preset automatically applies its dataset-calibrated adjustments and
+/// display rounding. Without a Ramadan resolver, all presets estimate Ramadan
+/// using the calculated local Hijri calendar; this is not an official ruling.
 class PrayerTimes {
+  /// Builds a schedule after resolving official/cache-backed Hijri data.
+  ///
+  /// Supply a reusable [officialCalendar] configured with a backend to use
+  /// official anchors. A fresh cache is used without a request. When the
+  /// backend is omitted or unavailable, local calculation is
+  /// used. Source metadata is available through [ramadanCalendar].
+  /// The snapshot covers ten days either side of [date]; other dates use local
+  /// fallback. Prepare and pass a wider [RamadanCalendar] for longer ranges.
+  static Future<PrayerTimes> withOfficialHijri({
+    required DateTime date,
+    required Coordinates coordinates,
+    required CalculationParameters calculationParameters,
+    HijriCalendar? officialCalendar,
+    bool precision = false,
+    CivilDayWindowProvider? civilDayWindow,
+    PrayerTimeRoundingPolicy? displayRounding,
+    PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
+    SolarObserverModel observerModel = SolarObserverModel.topocentric,
+  }) async {
+    final day = DateTime.utc(date.year, date.month, date.day);
+    final calendar = await RamadanCalendar.prepare(
+      from: day.subtract(const Duration(days: 10)),
+      to: day.add(const Duration(days: 10)),
+      officialCalendar: officialCalendar,
+    );
+    return PrayerTimes(
+      date: day,
+      coordinates: coordinates,
+      calculationParameters: calculationParameters,
+      precision: precision,
+      civilDayWindow: civilDayWindow,
+      displayRounding: displayRounding,
+      fallbackPolicy: fallbackPolicy,
+      observerModel: observerModel,
+      ramadanCalendar: calendar,
+    );
+  }
+
   PrayerTimes({
     required DateTime date,
     required Coordinates coordinates,
     required CalculationParameters calculationParameters,
     bool precision = false,
     bool Function(DateTime date)? isRamadanOn,
+    RamadanCalendar? ramadanCalendar,
     CivilDayWindowProvider? civilDayWindow,
     PrayerTimeRoundingPolicy? displayRounding,
     PrayerFallbackPolicy fallbackPolicy = PrayerFallbackPolicy.legacyEstimate,
@@ -62,7 +108,13 @@ class PrayerTimes {
        _civilDayWindow = civilDayWindow == null
            ? null
            : _memoizeDates(civilDayWindow),
-       _isRamadanOn = _memoizeDates(isRamadanOn ?? _neverRamadan) {
+       _ramadanCalendar = ramadanCalendar,
+       _isRamadanOn = _memoizeDates(
+         isRamadanOn ?? ramadanCalendar?.isRamadanOn ?? _estimatedRamadan,
+       ) {
+    if (isRamadanOn != null && ramadanCalendar != null) {
+      throw ArgumentError('Provide isRamadanOn or ramadanCalendar, not both.');
+    }
     if (!coordinates.latitude.isFinite ||
         coordinates.latitude.abs() > 90 ||
         !coordinates.longitude.isFinite ||
@@ -217,6 +269,7 @@ class PrayerTimes {
     final madhab = _parameters.madhab ?? Madhab.shafi;
     final asrAltitude = solarTime.afternoonAltitude(
       madhab.shadowLength.toDouble(),
+      useUtcMidnightDeclination: _parameters.method == CalculationMethod.lfnu,
     );
     final asrAvailable =
         asrAltitude.isFinite &&
@@ -238,7 +291,7 @@ class PrayerTimes {
     _dhuhaUsesSunrise = dhuhaTime == null;
     final asrTime = asrAvailable
         ? TimeComponents(
-            solarTime.afternoon(madhab.shadowLength.toDouble()),
+            solarTime.hourAngle(asrAltitude, true),
           ).utcDate(solarDate.year, solarDate.month, solarDate.day)
         : asrFallbackTime;
 
@@ -529,6 +582,9 @@ class PrayerTimes {
           _displayRounding?.call(prayer) ??
               (_precision
                   ? PrayerTimeRounding.exact
+                  : _parameters.method == CalculationMethod.lfnu &&
+                        prayer != Prayer.sunrise
+                  ? PrayerTimeRounding.upToMinute
                   : PrayerTimeRounding.nearestMinute),
         ),
       ),
@@ -545,6 +601,10 @@ class PrayerTimes {
   final CivilDayWindowProvider? _civilDayWindow;
   late final int _timelineRadius;
   final bool Function(DateTime date) _isRamadanOn;
+  final RamadanCalendar? _ramadanCalendar;
+
+  /// Prepared Ramadan data and source metadata, when supplied.
+  RamadanCalendar? get ramadanCalendar => _ramadanCalendar;
   final Map<DateTime, PrayerTimes> _adjacentSchedules = {};
   late final Map<Prayer, PrayerEventSource> _eventSources;
   late final Map<Prayer, DateTime> _times;
@@ -734,9 +794,8 @@ class PrayerTimes {
   /// select the local schedule date. This explicit local date is needed because
   /// this package does not resolve timezone identifiers from coordinates.
   ///
-  /// The default event sequence includes Imsak, Fajr, sunrise, Dhuha, Dhuhr,
-  /// Asr, Maghrib, and Isha. [options] can skip events or make Imsak
-  /// conditional on Ramadan.
+  /// Imsak is included only during Ramadan by default. [options] can change
+  /// this policy and skip other events.
   NextPrayerDetails nextPrayerDetails({
     required DateTime at,
     required DateTime locationDate,
@@ -777,7 +836,7 @@ class PrayerTimes {
     ) {
       if (options.imsakPolicy != ImsakPolicy.never &&
           !options.skip.contains(Prayer.imsak) &&
-          options.includesImsak(localDate)) {
+          options.includesImsak(localDate, fallback: schedule._isRamadanOn)) {
         final imsak = schedule.eventForPrayer(Prayer.imsak).effectiveTime;
         if (imsak != null) {
           events.add((
@@ -862,7 +921,8 @@ class PrayerTimes {
       coordinates: _coordinates,
       calculationParameters: _parameters,
       precision: _precision,
-      isRamadanOn: _isRamadanOn,
+      isRamadanOn: _ramadanCalendar == null ? _isRamadanOn : null,
+      ramadanCalendar: _ramadanCalendar,
       civilDayWindow: _civilDayWindow,
       displayRounding: _displayRounding,
       fallbackPolicy: _fallbackPolicy,
@@ -1060,7 +1120,19 @@ class PrayerTimes {
   DateTime _apply(Prayer prayer, DateTime value, {int extraMinutes = 0}) {
     final user = _parameters.adjustments[prayer] ?? 0;
     final method = _parameters.methodAdjustments[prayer] ?? 0;
-    final adjusted = dateByAddingMinutes(value, user + method + extraMinutes);
+    // LFNU compatibility is empirically fitted to published minute schedules.
+    // Imsak already derives from adjusted Fajr and must not be shifted twice.
+    final seconds = _parameters.method == CalculationMethod.lfnu
+        ? switch (prayer) {
+            Prayer.fajr || Prayer.dhuhr => -1,
+            Prayer.dhuha => -2,
+            _ => 0,
+          }
+        : 0;
+    final adjusted = dateByAddingMinutes(
+      value,
+      user + method + extraMinutes,
+    ).add(Duration(seconds: seconds));
     return adjusted.toUtc();
   }
 }

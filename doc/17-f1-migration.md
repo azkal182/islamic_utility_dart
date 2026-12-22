@@ -1,6 +1,6 @@
 # Migrasi perubahan F1 prayer engine
 
-Perubahan berikut adalah kandidat pada working tree, belum merupakan rilis.
+Perubahan berikut adalah bagian kandidat yang belum merupakan rilis baru.
 Tinjau SemVer sebelum merilis karena beberapa konfigurasi yang diterima pada
 2.0.0 sekarang ditolak, dan hasil event dapat berubah pada kondisi ekstrem.
 
@@ -35,4 +35,4 @@ Tinjau SemVer sebelum merilis karena beberapa konfigurasi yang diterima pada
 
 Tidak ada klaim bahwa oracle yang tersedia membuktikan akurasi untuk semua
 tahun, elevasi atau lokasi. Kebijakan polar dan metodologi preset memerlukan
-validasi lebih lanjut dan review ahli sebagaimana roadmap audit.
+validasi lebih lanjut; review ahli dapat digunakan bila tersedia.

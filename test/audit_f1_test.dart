@@ -415,6 +415,7 @@ void main() {
     final next = tied.nextPrayerDetails(
       at: tied.fajr.subtract(const Duration(seconds: 1)),
       locationDate: day,
+      options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
     );
     expect(next.prayer, Prayer.imsak);
   });

@@ -20,6 +20,7 @@ void main() {
       final details = times.nextPrayerDetails(
         at: afterIsha,
         locationDate: DateTime.utc(2026, 5, 1),
+        options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
       );
 
       expect(details.prayer, Prayer.imsak);
@@ -63,10 +64,12 @@ void main() {
       final before = mayFirst.nextPrayerDetails(
         at: beforeLocalMidnight,
         locationDate: DateTime.utc(2026, 5, 1),
+        options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
       );
       final after = maySecond.nextPrayerDetails(
         at: afterLocalMidnight,
         locationDate: DateTime.utc(2026, 5, 2),
+        options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
       );
 
       expect(before.prayer, Prayer.imsak);
@@ -110,7 +113,7 @@ void main() {
       expect(stale.currentPrayer(date: afterFajr), Prayer.fajr);
     });
 
-    test('Imsak is included by default and can be skipped', () {
+    test('Imsak defaults to Ramadan only and can be explicitly included', () {
       final times = schedule(DateTime.utc(2026, 5, 1));
       final beforeImsak = times.imsak.subtract(const Duration(minutes: 1));
 
@@ -123,9 +126,15 @@ void main() {
         locationDate: DateTime.utc(2026, 5, 1),
         options: const NextPrayerOptions(skip: {Prayer.imsak}),
       );
+      final alwaysResult = times.nextPrayerDetails(
+        at: beforeImsak,
+        locationDate: DateTime.utc(2026, 5, 1),
+        options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
+      );
 
-      expect(defaultResult.prayer, Prayer.imsak);
+      expect(defaultResult.prayer, Prayer.fajr);
       expect(skippedResult.prayer, Prayer.fajr);
+      expect(alwaysResult.prayer, Prayer.imsak);
     });
 
     test('Ramadan-only Imsak checks the event date, including tomorrow', () {
@@ -150,18 +159,18 @@ void main() {
       expect(checkedDates, contains(DateTime.utc(2026, 5, 2)));
     });
 
-    test('ramadanOnly requires a Ramadan callback', () {
+    test('ramadanOnly uses the schedule Ramadan resolver by default', () {
       final times = schedule(DateTime.utc(2026, 5, 1));
 
       expect(
-        () => times.nextPrayerDetails(
+        times.nextPrayerDetails(
           at: times.isha,
           locationDate: DateTime.utc(2026, 5, 1),
           options: const NextPrayerOptions(
             imsakPolicy: ImsakPolicy.ramadanOnly,
           ),
         ),
-        throwsArgumentError,
+        isA<NextPrayerDetails>(),
       );
     });
 

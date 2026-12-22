@@ -1,5 +1,8 @@
 # Prayer engine parity and regression matrix
 
+> Historical report for its recorded baseline. Current defaults and test results
+> are described in the [API](11-api-reference.md) and [RC preparation](23-rc-preparation.md).
+
 This report records the repeatable engine matrix used for Phase 3. The matrix
 checks schedule ordering and numerical precision over all calculation presets,
 representative locations, and seasonal dates. It is a regression and stability

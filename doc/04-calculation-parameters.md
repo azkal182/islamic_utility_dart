@@ -35,8 +35,8 @@ Dokumen ini mendefinisikan semua parameter yang memengaruhi hasil kalkulasi.
 - `muslimWorldLeague`: fajr 18, isha 17, dhuhr +1
 - `egyptian`: fajr 19.5, isha 17.5, dhuhr +1
 - `indonesian`: fajr 20, isha 18, dhuhr +1
-- `lfnu`: fajr 20, isha 18, dhuha at +4.5°, Shafi Asr, dhuhr +1,
-  Ramadan Maghrib ihtiyath +1 when enabled by the caller
+- `lfnu`: fajr 20, isha 18, dhuha +4.5°, Shafi Asr, dhuhr +1,
+  Maghrib Ramadan +1 dan kalibrasi empiris otomatis; lihat penjelasan di bawah.
 - `karachi`: fajr 18, isha 18, dhuhr +1
 - `ummAlQura`: fajr 18.5, ishaInterval 90
 - `qatar`: fajr 18, ishaInterval 90
@@ -66,9 +66,21 @@ semi-diameter Matahari dan refraksi. Untuk elevasi 64 m, sudutnya sekitar
 1°4′ di bawah ufuk, sesuai konfigurasi LFNU yang diberikan.
 
 Preset `lfnu` menghitung Dhuha saat pusat Matahari mencapai +4.5°, bukan
-sebagai offset menit dari terbit. `PrayerTimes.isRamadanOn` menerima callback
-tanggal (UTC midnight) agar penambahan Maghrib satu menit hanya berlaku pada
-hari yang ditandai Ramadan. Tanpa callback, tambahan Ramadan tidak diterapkan.
+sebagai offset menit dari terbit. Tanpa callback `isRamadanOn`, Ramadan
+diperkirakan otomatis dengan `HijriCalendar` metode `calculatedLocal`. Ini
+perkiraan, bukan kalender resmi NU. Callback yang diberikan aplikasi tetap
+dipakai sebagai sumber tanggal Ramadan dan menggantikan perkiraan. Pada
+dataset Bangsri 2026, perkiraan berbeda pada 18 Februari dan 20 Maret; memakai
+flag dataset menghasilkan dua selisih jadwal lebih sedikit.
+
+Untuk kesesuaian empiris dengan dataset, Asar memakai deklinasi pada 00 UTC
+tanggal matahari terpilih; koreksi efektif Subuh −1 detik (diwariskan Imsak),
+Dhuha −2 detik dan Zuhur −1 detik diterapkan sebelum pembulatan.
+`precision: false` menggunakan terbit ke menit terdekat dan event lain ke
+atas; `precision: true` mempertahankan detik/subdetik setelah koreksi. `currentPrayer`,
+`nextPrayer` dan waktu Sunnah memakai waktu efektif yang sudah dikoreksi.
+Ini berbeda dari preset sebelum perubahan ini dan bukan klaim metode internal
+NU. Data tidak membuktikan kecocokan atau akurasi untuk semua lokasi dan tahun.
 
 Preset ini merekam parameter LFNU yang diberikan untuk acuan Bangsri pada
 proyek ini; preset tersebut tidak menyatakan bahwa semua jadwal LFNU selalu
@@ -81,15 +93,11 @@ setiap aplikasi atau jadwal LFNU.
 
 ### Kebijakan tampilan menit di client
 
-`precision: false` membulatkan semua event ke menit terdekat. Untuk mengurangi
-selisih terhadap PDF Bangsri 2026, pengujian reference dataset memakai Terbit
-ke menit terdekat dan event lain `round up`; hasilnya 35 perbedaan event-harian
-dari 2.920 nilai (365 hari × 8 event). Round-up untuk semua event menghasilkan
-216 perbedaan; nearest-minute untuk semua event menghasilkan 1.191. Ini hanya
-aturan tampilan yang cocok terhadap PDF pembanding ini, bukan perubahan rumus
-astronomi atau kebijakan umum LFNU. FAQ NU Online menyebut round-up pada semua
-event; jika target client adalah perilaku aplikasi tersebut, ikuti round-up
-untuk semua event, termasuk Terbit: <https://app.nu.or.id/faq/jadwal-shalat/seberapa-akurat-jadwal-shalat-di-aplikasi-nu-online>.
+Pada `precision: false`, preset selain LFNU memakai menit terdekat. LFNU
+otomatis memakai kebijakan campuran yang dijelaskan di atas. FAQ aplikasi NU
+Online menyebut round-up pada semua event; sumber dataset situs dapat memiliki
+perilaku berbeda yang belum terverifikasi. `displayRounding` tetap tersedia
+sebagai override untuk pengguna yang memang membutuhkannya.
 
 ## `HighLatitudeRule`
 

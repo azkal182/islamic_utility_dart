@@ -1,0 +1,764 @@
+{
+  "profile_script_sha256": "51ee462b11b6d81fda766b0d41f46256f8a84fcf1d33d72f7e0d90e1a6119683",
+  "evaluator_script_sha256": "b0b9b9a4e399744d25640384ceed6211807f03e29f1d3cf0b49affe023a53ad1",
+  "sources": {
+    "test/data/reference/lfnu/jepara-2026-2027/nu_jepara_prayer_times_2026-10_to_2027-12.json": "43979ba5636762b665747051f4587b24f50143bf4f63501e449a5f4467f15f14",
+    "test/data/reference/lfnu/bangsri-2026.json": "01f39134d98c1195173c92990971b4f453e61cd690bbaf29e25dea9fa57bc648"
+  },
+  "limitations": [
+    "No production schedule modified; this profile is for benchmark only.",
+    "These datasets were analyzed previously and are not unseen holdouts.",
+    "Source dates assumed to be local occurrence dates.",
+    "Midnight Asr and empirical offsets are unverified NU methodology."
+  ],
+  "locations": {
+    "jepara": {
+      "days": 457,
+      "profiles": {
+        "mixed": {
+          "all": {
+            "total": 3656,
+            "exact": 3547,
+            "different": 109,
+            "early": 36,
+            "late": 73,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.029814004376367616,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 457,
+            "exact": 446,
+            "different": 11,
+            "early": 0,
+            "late": 11,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024070021881838075,
+            "max_abs_minutes": 1.0
+          },
+          "event:fajr": {
+            "total": 457,
+            "exact": 446,
+            "different": 11,
+            "early": 0,
+            "late": 11,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024070021881838075,
+            "max_abs_minutes": 1.0
+          },
+          "event:sunrise": {
+            "total": 457,
+            "exact": 452,
+            "different": 5,
+            "early": 0,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010940919037199124,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 457,
+            "exact": 443,
+            "different": 14,
+            "early": 0,
+            "late": 14,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.030634573304157548,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 457,
+            "exact": 453,
+            "different": 4,
+            "early": 0,
+            "late": 4,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0087527352297593,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 457,
+            "exact": 407,
+            "different": 50,
+            "early": 28,
+            "late": 22,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.10940919037199125,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 5,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 3,
+            "late": 4,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 231,
+            "different": 9,
+            "early": 3,
+            "late": 6,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0375,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 30,
+            "different": 0,
+            "early": 0,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0,
+            "max_abs_minutes": 0.0
+          }
+        },
+        "midnightAsr": {
+          "all": {
+            "total": 3656,
+            "exact": 3582,
+            "different": 74,
+            "early": 20,
+            "late": 54,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.02024070021881838,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 457,
+            "exact": 446,
+            "different": 11,
+            "early": 0,
+            "late": 11,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024070021881838075,
+            "max_abs_minutes": 1.0
+          },
+          "event:fajr": {
+            "total": 457,
+            "exact": 446,
+            "different": 11,
+            "early": 0,
+            "late": 11,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024070021881838075,
+            "max_abs_minutes": 1.0
+          },
+          "event:sunrise": {
+            "total": 457,
+            "exact": 452,
+            "different": 5,
+            "early": 0,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010940919037199124,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 457,
+            "exact": 443,
+            "different": 14,
+            "early": 0,
+            "late": 14,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.030634573304157548,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 457,
+            "exact": 453,
+            "different": 4,
+            "early": 0,
+            "late": 4,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0087527352297593,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 457,
+            "exact": 442,
+            "different": 15,
+            "early": 12,
+            "late": 3,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03282275711159737,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 5,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 3,
+            "late": 4,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 234,
+            "different": 6,
+            "early": 0,
+            "late": 6,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.025,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 30,
+            "different": 0,
+            "early": 0,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0,
+            "max_abs_minutes": 0.0
+          }
+        },
+        "midnightAsrEmpirical": {
+          "all": {
+            "total": 3656,
+            "exact": 3613,
+            "different": 43,
+            "early": 27,
+            "late": 16,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.011761487964989058,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 457,
+            "exact": 456,
+            "different": 1,
+            "early": 0,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.002188183807439825,
+            "max_abs_minutes": 1.0
+          },
+          "event:fajr": {
+            "total": 457,
+            "exact": 456,
+            "different": 1,
+            "early": 0,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.002188183807439825,
+            "max_abs_minutes": 1.0
+          },
+          "event:sunrise": {
+            "total": 457,
+            "exact": 452,
+            "different": 5,
+            "early": 0,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010940919037199124,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 457,
+            "exact": 454,
+            "different": 3,
+            "early": 3,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.006564551422319475,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 457,
+            "exact": 453,
+            "different": 4,
+            "early": 4,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0087527352297593,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 457,
+            "exact": 442,
+            "different": 15,
+            "early": 12,
+            "late": 3,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03282275711159737,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 5,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 457,
+            "exact": 450,
+            "different": 7,
+            "early": 3,
+            "late": 4,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.015317286652078774,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 238,
+            "different": 2,
+            "early": 0,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.008333333333333333,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 30,
+            "different": 0,
+            "early": 0,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0,
+            "max_abs_minutes": 0.0
+          }
+        }
+      }
+    },
+    "bangsri": {
+      "days": 365,
+      "profiles": {
+        "mixed": {
+          "all": {
+            "total": 2920,
+            "exact": 2868,
+            "different": 52,
+            "early": 22,
+            "late": 30,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.01780821917808219,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 0,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:fajr": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 0,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:sunrise": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 1,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 365,
+            "exact": 360,
+            "different": 5,
+            "early": 0,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0136986301369863,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 1,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 365,
+            "exact": 334,
+            "different": 31,
+            "early": 15,
+            "late": 16,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.08493150684931507,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 365,
+            "exact": 361,
+            "different": 4,
+            "early": 3,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010958904109589041,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 2,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 231,
+            "different": 9,
+            "early": 3,
+            "late": 6,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0375,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 29,
+            "different": 1,
+            "early": 1,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03333333333333333,
+            "max_abs_minutes": 1.0
+          }
+        },
+        "midnightAsr": {
+          "all": {
+            "total": 2920,
+            "exact": 2890,
+            "different": 30,
+            "early": 11,
+            "late": 19,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010273972602739725,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 0,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:fajr": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 0,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:sunrise": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 1,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 365,
+            "exact": 360,
+            "different": 5,
+            "early": 0,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0136986301369863,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 365,
+            "exact": 363,
+            "different": 2,
+            "early": 1,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.005479452054794521,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 365,
+            "exact": 356,
+            "different": 9,
+            "early": 4,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024657534246575342,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 365,
+            "exact": 361,
+            "different": 4,
+            "early": 3,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010958904109589041,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 2,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 235,
+            "different": 5,
+            "early": 2,
+            "late": 3,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.020833333333333332,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 29,
+            "different": 1,
+            "early": 1,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03333333333333333,
+            "max_abs_minutes": 1.0
+          }
+        },
+        "midnightAsrEmpirical": {
+          "all": {
+            "total": 2920,
+            "exact": 2892,
+            "different": 28,
+            "early": 19,
+            "late": 9,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.009589041095890411,
+            "max_abs_minutes": 1.0
+          },
+          "event:imsak": {
+            "total": 365,
+            "exact": 365,
+            "different": 0,
+            "early": 0,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0,
+            "max_abs_minutes": 0.0
+          },
+          "event:fajr": {
+            "total": 365,
+            "exact": 365,
+            "different": 0,
+            "early": 0,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.0,
+            "max_abs_minutes": 0.0
+          },
+          "event:sunrise": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 1,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "event:duha": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 3,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "event:dhuhr": {
+            "total": 365,
+            "exact": 359,
+            "different": 6,
+            "early": 6,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.01643835616438356,
+            "max_abs_minutes": 1.0
+          },
+          "event:asr": {
+            "total": 365,
+            "exact": 356,
+            "different": 9,
+            "early": 4,
+            "late": 5,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.024657534246575342,
+            "max_abs_minutes": 1.0
+          },
+          "event:maghrib": {
+            "total": 365,
+            "exact": 361,
+            "different": 4,
+            "early": 3,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.010958904109589041,
+            "max_abs_minutes": 1.0
+          },
+          "event:isha": {
+            "total": 365,
+            "exact": 362,
+            "different": 3,
+            "early": 2,
+            "late": 1,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.00821917808219178,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan": {
+            "total": 240,
+            "exact": 232,
+            "different": 8,
+            "early": 6,
+            "late": 2,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03333333333333333,
+            "max_abs_minutes": 1.0
+          },
+          "ramadan_maghrib": {
+            "total": 30,
+            "exact": 29,
+            "different": 1,
+            "early": 1,
+            "late": 0,
+            "unavailable": 0,
+            "date_mismatches_assuming_same_day": 0,
+            "mae_minutes": 0.03333333333333333,
+            "max_abs_minutes": 1.0
+          }
+        }
+      }
+    }
+  }
+}

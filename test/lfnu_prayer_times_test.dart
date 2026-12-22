@@ -43,7 +43,7 @@ void main() {
       );
       expect(
         atJeparaElevation.dhuhr,
-        transitOnly.dhuhr.add(const Duration(minutes: 1)),
+        transitOnly.dhuhr.add(const Duration(seconds: 59)),
       );
     });
 

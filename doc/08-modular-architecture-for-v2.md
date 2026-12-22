@@ -1,5 +1,8 @@
 # Modular Architecture for V2
 
+> Rencana arsitektur historis. Untuk struktur dan perilaku kandidat saat ini,
+> gunakan [referensi API](11-api-reference.md) dan kode `lib/`.
+
 Target: menjaga parity engine inti, sambil membuka jalan untuk fitur baru.
 
 ## Prinsip Arsitektur

@@ -1,5 +1,8 @@
 # 03e — Transit & Hour Angle
 
+> **Rujukan rumus historis.** Solver topocentric default kini memakai pencarian
+> crossing dan fallback eksplisit; lihat [eksperimen F4](20-f4-experiments.md).
+
 Dokumen ini menjelaskan algoritma untuk menghitung **transit** (kulminasi matahari / dhuhr), **sunrise/sunset**, dan **hour angle** untuk sudut arbitrary (fajr, isha, asr).
 
 Semua fungsi ini berasal dari **Astronomical Algorithms halaman 102**.

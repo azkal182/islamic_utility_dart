@@ -3,6 +3,11 @@
 EN: This guide explains practical Hijri integration in `islamic_utility`.
 ID: Panduan ini menjelaskan integrasi praktis fitur Hijriyah di `islamic_utility`.
 
+For Ramadan-dependent prayer schedules, see the optional `RamadanCalendar`
+and `PrayerTimes.withOfficialHijri` integration in the
+[API reference](11-api-reference.md). Prayer schedules use local Hijri by
+default and do not contact a backend unless explicitly configured.
+
 ## 1) Choose the Mode / Pilih Mode
 
 - `HijriMethod.calculatedLocal`
@@ -103,6 +108,20 @@ Behavior:
   lokal. Method refresh eksplisit tetap melaporkan error data server yang invalid.
 - EN: A single-date lookup may return `local_fallback` when no official anchor is available; this is different from range behavior and must be treated as provisional.
 - ID: Lookup satu tanggal dapat mengembalikan `local_fallback` ketika anchor official belum tersedia; ini berbeda dari perilaku range dan wajib diperlakukan sebagai provisional.
+
+### Kalender Gregorian yang mencakup dua bulan Hijriah
+
+Minta seluruh rentang tanggal yang tampil melalui
+`fromGregorianOfficialRange(from: ..., to: ...)`, lalu gunakan `year`, `month`,
+dan `day` pada **setiap** `HijriDate` untuk mengisi sel kalender. Jangan
+menetapkan satu bulan Hijriah untuk seluruh halaman Gregorian. Rentang yang
+memiliki anchor dan kontinuitas memadai dapat melewati pergantian bulan; bila
+cache belum mencakup seluruh rentang, API mengembalikan satu rentang lokal
+provisional dan menjadwalkan refresh. Untuk menampilkan hasil refresh, panggil
+`refreshGregorianOfficialRange` dan perbarui state layar. Periksa metadata
+sebelum memberi label resmi; cache yang stale dan hasil provisional adalah
+dua status berbeda. Perilaku pada perangkat Flutter masih perlu diuji dalam
+aplikasi pengguna.
 
 The anchor response can contain a `predecessor` outside the requested range.
 The HTTP client merges it into the resolver dataset, so a range beginning in

@@ -68,7 +68,11 @@ void main() {
           Prayer.ishaBefore,
         );
         expect(
-          stale.nextPrayer(date: instant, locationDate: localDate),
+          stale.nextPrayer(
+            date: instant,
+            locationDate: localDate,
+            options: const NextPrayerOptions(imsakPolicy: ImsakPolicy.always),
+          ),
           Prayer.imsak,
         );
       },

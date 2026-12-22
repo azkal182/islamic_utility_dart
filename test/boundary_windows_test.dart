@@ -49,7 +49,7 @@ void main() {
     test('window G: after isha', () {
       final at = times.isha.add(const Duration(minutes: 1));
       expect(times.currentPrayer(date: at), Prayer.isha);
-      expect(times.nextPrayer(date: at), Prayer.imsak);
+      expect(times.nextPrayer(date: at), Prayer.fajrAfter);
     });
 
     test('exact event instants enter the new current-prayer window', () {
@@ -59,7 +59,7 @@ void main() {
         (at: times.dhuhr, current: Prayer.dhuhr, next: Prayer.asr),
         (at: times.asr, current: Prayer.asr, next: Prayer.maghrib),
         (at: times.maghrib, current: Prayer.maghrib, next: Prayer.isha),
-        (at: times.isha, current: Prayer.isha, next: Prayer.imsak),
+        (at: times.isha, current: Prayer.isha, next: Prayer.fajrAfter),
       ];
 
       for (final boundary in boundaries) {

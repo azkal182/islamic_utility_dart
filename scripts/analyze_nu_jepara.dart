@@ -273,15 +273,15 @@ void main(List<String> args) {
         'assumed equal to schedule date; rollover not independently specified',
     'ramadan': 'dataset flags; future dates provisional',
     'method':
-        'CalculationMethod.lfnu; dynamic horizon; no empirical correction',
+        'CalculationMethod.lfnu; dynamic horizon; empirical compatibility corrections',
     'horizon_degrees_computed':
         -(50 + 1.76 * math.sqrt((metadata['elevation_m'] as num).toDouble())) /
         60,
     'fixed_effective_horizon_override': 'unsupported by public API; not used',
     'holdout_definition':
-        '2027 January-April and September, frozen before experiments',
+        '2027 January-April and September; historical split, no longer blind',
     'rounding': {
-      'B00_nearest': 'package default nearest-minute presentation',
+      'B00_nearest': 'nearest-minute diagnostic, not the LFNU default',
       'diagnostic_mixed': 'nearest sunrise, round up others; diagnostic only',
       'diagnostic_up': 'round up all events; diagnostic only',
     },
@@ -294,7 +294,7 @@ void main(List<String> args) {
   File('$out/accuracy_report.json').writeAsStringSync(
     '${const JsonEncoder.withIndent('  ').convert(report)}\n',
   );
-  final md = StringBuffer('# NU Online Jepara baseline B00\n\n')
+  final md = StringBuffer('# NU Online Jepara comparison\n\n')
     ..writeln('- Dataset SHA-256: `${report['dataset_sha256']}`')
     ..writeln('- Engine source SHA-256: `${report['engine_source_sha256']}`')
     ..writeln(
@@ -307,7 +307,7 @@ void main(List<String> args) {
       '- Source values are published computed schedules, not independent astronomical observations.',
     )
     ..writeln(
-      '- Holdout: January–April and September 2027, defined before experiments. Results below are baseline only; no tuning was performed.',
+      '- Historical split: January–April and September 2027. Results have been inspected and are not a blind holdout; LFNU uses empirical compatibility calibration.',
     )
     ..writeln()
     ..writeln(

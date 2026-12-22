@@ -2,14 +2,33 @@ import 'package:hive/hive.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/anchor_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/anchor_record.dart';
 
-class HiveHijriAnchorCache implements HijriAnchorCache {
+class HiveHijriAnchorCache implements HijriAnchorCache, ScopedHijriAnchorCache {
   HiveHijriAnchorCache(this.box);
 
   final Box<dynamic> box;
 
   @override
   AnchorCacheEntry? get(DateTime date) {
-    final raw = box.get(_key(date));
+    return _decode(box.get(_key(date)));
+  }
+
+  @override
+  AnchorCacheEntry? getScoped(DateTime date, String namespace) {
+    final key = 'v3:${scopedAnchorPrefix(namespace)}:snapshot';
+    final raw = box.get(key);
+    if (raw is! Map || raw['from'] is! String || raw['to'] is! String) {
+      return null;
+    }
+    final day = DateTime.utc(date.year, date.month, date.day);
+    final from = DateTime.tryParse(raw['from'] as String);
+    final to = DateTime.tryParse(raw['to'] as String);
+    if (from == null || to == null || day.isBefore(from) || day.isAfter(to)) {
+      return null;
+    }
+    return _decode(raw['entry']);
+  }
+
+  AnchorCacheEntry? _decode(dynamic raw) {
     if (raw is! Map) return null;
     try {
       final map = Map<String, dynamic>.from(raw);
@@ -55,6 +74,7 @@ class HiveHijriAnchorCache implements HijriAnchorCache {
         etagKey: map['etag_key'] as String?,
         cachedAt: cachedAt,
         ttl: Duration(milliseconds: ttlMs),
+        namespace: map['namespace'] as String?,
       );
     } catch (_) {
       return null;
@@ -62,29 +82,45 @@ class HiveHijriAnchorCache implements HijriAnchorCache {
   }
 
   @override
-  void put(DateTime date, AnchorCacheEntry entry) {
-    box.put(_key(date), {
-      'etag': entry.etag,
-      'etag_key': entry.etagKey,
-      'cached_at': entry.cachedAt.toUtc().toIso8601String(),
-      'ttl_ms': entry.ttl.inMilliseconds,
-      'records': entry.records
-          .map(
-            (r) => {
-              'official_gregorian_date': r.officialGregorianDate
-                  .toUtc()
-                  .toIso8601String(),
-              'hijri_year': r.hijriYear,
-              'hijri_month': r.hijriMonth,
-              'hijri_day': r.hijriDay,
-              'revision': r.revision,
-              'published_at': r.publishedAt.toUtc().toIso8601String(),
-              'authority': r.authority,
-              'region_scope': r.regionScope,
-              'notes': r.notes,
-            },
-          )
-          .toList(),
+  Future<void> put(DateTime date, AnchorCacheEntry entry) =>
+      box.put(_key(date), _encode(entry));
+
+  Map<String, dynamic> _encode(AnchorCacheEntry entry) => {
+    'etag': entry.etag,
+    'etag_key': entry.etagKey,
+    'cached_at': entry.cachedAt.toUtc().toIso8601String(),
+    'ttl_ms': entry.ttl.inMilliseconds,
+    'namespace': entry.namespace,
+    'records': entry.records
+        .map(
+          (r) => {
+            'official_gregorian_date': r.officialGregorianDate
+                .toUtc()
+                .toIso8601String(),
+            'hijri_year': r.hijriYear,
+            'hijri_month': r.hijriMonth,
+            'hijri_day': r.hijriDay,
+            'revision': r.revision,
+            'published_at': r.publishedAt.toUtc().toIso8601String(),
+            'authority': r.authority,
+            'region_scope': r.regionScope,
+            'notes': r.notes,
+          },
+        )
+        .toList(),
+  };
+
+  @override
+  Future<void> putRangeScoped(
+    DateTime from,
+    DateTime to,
+    AnchorCacheEntry entry,
+    String namespace,
+  ) {
+    return box.put('v3:${scopedAnchorPrefix(namespace)}:snapshot', {
+      'from': from.toIso8601String(),
+      'to': to.toIso8601String(),
+      'entry': _encode(entry),
     });
   }
 

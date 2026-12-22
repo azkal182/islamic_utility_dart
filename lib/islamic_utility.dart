@@ -28,6 +28,7 @@ export 'src/models/madhab.dart';
 export 'src/models/prayer.dart';
 export 'src/models/shafaq.dart';
 export 'src/prayer/prayer_times.dart';
+export 'src/prayer/ramadan_calendar.dart';
 export 'src/prayer/next_prayer_details.dart';
 export 'src/prayer/next_prayer_options.dart';
 export 'src/prayer/prayer_event_result.dart';

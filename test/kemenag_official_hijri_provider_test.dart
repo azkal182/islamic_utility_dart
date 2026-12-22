@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_client.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_record.dart';
@@ -100,6 +101,7 @@ void main() {
 
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: client,
         adjustmentCache: InMemoryHijriAdjustmentCache(),
         allowLegacyAdjustments: true,
@@ -113,7 +115,7 @@ void main() {
 
     test('uses cache on 304', () async {
       final cache = InMemoryHijriAdjustmentCache();
-      cache.put(
+      await cache.putScoped(
         date,
         AdjustmentCacheEntry(
           etag: 'v1',
@@ -129,10 +131,12 @@ void main() {
             ),
           ],
         ),
+        jsonEncode(['test', 'kemenag_ri', 'national']),
       );
 
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: _MockClient(
           const AdjustmentFetchResult(statusCode: 304),
         ),
@@ -149,6 +153,7 @@ void main() {
     test('falls back to local on error without cache', () async {
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: _MockClient(
           const AdjustmentFetchResult(statusCode: 500),
           throwError: true,
@@ -164,7 +169,7 @@ void main() {
 
     test('uses fresh cache without remote call', () async {
       final cache = InMemoryHijriAdjustmentCache();
-      cache.put(
+      await cache.putScoped(
         date,
         AdjustmentCacheEntry(
           etag: 'v1',
@@ -180,10 +185,12 @@ void main() {
             ),
           ],
         ),
+        jsonEncode(['test', 'kemenag_ri', 'national']),
       );
       final client = _MockClient(const AdjustmentFetchResult(statusCode: 500));
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: client,
         adjustmentCache: cache,
         allowLegacyAdjustments: true,
@@ -226,6 +233,7 @@ void main() {
       );
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: client,
         adjustmentCache: InMemoryHijriAdjustmentCache(),
         allowLegacyAdjustments: true,
@@ -268,6 +276,7 @@ void main() {
 
         final provider = KemenagOfficialHijriProvider(
           baseProvider: LocalHijriProvider(),
+          cacheNamespace: 'test',
           adjustmentClient: client,
           adjustmentCache: InMemoryHijriAdjustmentCache(),
           allowLegacyAdjustments: true,
@@ -310,6 +319,7 @@ void main() {
 
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: client,
         adjustmentCache: InMemoryHijriAdjustmentCache(),
       );
@@ -354,6 +364,7 @@ void main() {
 
         final provider = KemenagOfficialHijriProvider(
           baseProvider: LocalHijriProvider(),
+          cacheNamespace: 'test',
           adjustmentClient: client,
           anchorCache: InMemoryHijriAnchorCache(),
         );
@@ -379,7 +390,8 @@ void main() {
       () async {
         final cache = InMemoryHijriAnchorCache();
         final target = DateTime.utc(2026, 6, 1);
-        cache.put(
+        await cache.putRangeScoped(
+          target,
           target,
           AnchorCacheEntry(
             records: [
@@ -401,9 +413,11 @@ void main() {
             cachedAt: DateTime.now().toUtc().subtract(const Duration(days: 3)),
             ttl: const Duration(hours: 24),
           ),
+          jsonEncode(['test', 'kemenag_ri', 'national']),
         );
         final provider = KemenagOfficialHijriProvider(
           baseProvider: LocalHijriProvider(),
+          cacheNamespace: 'test',
           adjustmentClient: _MockClient(
             const AdjustmentFetchResult(statusCode: 500),
             anchorRangeResult: const AnchorFetchResult(statusCode: 500),
@@ -443,15 +457,19 @@ void main() {
         cachedAt: DateTime.now().toUtc(),
         ttl: const Duration(hours: 24),
       );
-      for (var day = 1; day <= 3; day++) {
-        cache.put(DateTime.utc(2026, 6, day), entry);
-      }
+      await cache.putRangeScoped(
+        DateTime.utc(2026, 6, 1),
+        DateTime.utc(2026, 6, 3),
+        entry,
+        jsonEncode(['test', 'kemenag_ri', 'national']),
+      );
       final client = _MockClient(
         const AdjustmentFetchResult(statusCode: 200),
         anchorRangeResult: const AnchorFetchResult(statusCode: 500),
       );
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: client,
         anchorCache: cache,
       );
@@ -472,7 +490,8 @@ void main() {
       'partial cached range falls back locally as one coherent range',
       () async {
         final cache = InMemoryHijriAnchorCache();
-        cache.put(
+        await cache.putRangeScoped(
+          DateTime.utc(2026, 6, 1),
           DateTime.utc(2026, 6, 1),
           AnchorCacheEntry(
             records: [
@@ -487,9 +506,11 @@ void main() {
             cachedAt: DateTime.now().toUtc(),
             ttl: const Duration(hours: 24),
           ),
+          jsonEncode(['test', 'kemenag_ri', 'national']),
         );
         final provider = KemenagOfficialHijriProvider(
           baseProvider: LocalHijriProvider(),
+          cacheNamespace: 'test',
           adjustmentClient: _MockClient(
             const AdjustmentFetchResult(statusCode: 200),
           ),
@@ -528,7 +549,8 @@ void main() {
         ),
       ];
       const etagKey = 'anchors:2026-04-27:2026-06-03:kemenag_ri:national';
-      cache.put(
+      await cache.putRangeScoped(
+        start,
         start,
         AnchorCacheEntry(
           records: records,
@@ -537,9 +559,11 @@ void main() {
           cachedAt: DateTime.now().toUtc().subtract(const Duration(days: 3)),
           ttl: const Duration(hours: 24),
         ),
+        jsonEncode(['test', 'kemenag_ri', 'national']),
       );
       final provider = KemenagOfficialHijriProvider(
         baseProvider: LocalHijriProvider(),
+        cacheNamespace: 'test',
         adjustmentClient: _MockClient(
           const AdjustmentFetchResult(statusCode: 200),
           anchorRangeResult: const AnchorFetchResult(statusCode: 304),
@@ -553,8 +577,13 @@ void main() {
       );
 
       expect(results.length, 3);
-      expect(cache.get(start)!.isFresh, isTrue);
-      expect(cache.get(DateTime.utc(2026, 6, 2))!.etagKey, etagKey);
+      expect(cache.getScoped(start, provider.cacheNamespace)!.isFresh, isTrue);
+      expect(
+        cache
+            .getScoped(DateTime.utc(2026, 6, 2), provider.cacheNamespace)!
+            .etagKey,
+        etagKey,
+      );
     });
   });
 }

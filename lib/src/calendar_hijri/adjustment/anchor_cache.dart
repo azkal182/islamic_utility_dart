@@ -1,4 +1,17 @@
+import 'dart:convert';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/anchor_record.dart';
+
+/// Encodes a namespace so separators in backend identifiers cannot collide.
+String scopedAnchorPrefix(String namespace) =>
+    base64Url.encode(utf8.encode(namespace));
+
+/// A persistent cache operation failed.
+class HijriCacheException implements Exception {
+  const HijriCacheException(this.cause);
+  final Object cause;
+  @override
+  String toString() => 'HijriCacheException: $cause';
+}
 
 class AnchorCacheEntry {
   const AnchorCacheEntry({
@@ -7,6 +20,7 @@ class AnchorCacheEntry {
     this.etagKey,
     required this.cachedAt,
     required this.ttl,
+    this.namespace,
   });
 
   final List<HijriAnchorRecord> records;
@@ -18,24 +32,62 @@ class AnchorCacheEntry {
   final DateTime cachedAt;
   final Duration ttl;
 
+  /// Scope marker for legacy custom caches that do not support scoped keys.
+  final String? namespace;
+
   bool get isFresh => DateTime.now().toUtc().isBefore(cachedAt.add(ttl));
 }
 
 abstract class HijriAnchorCache {
   AnchorCacheEntry? get(DateTime date);
 
-  void put(DateTime date, AnchorCacheEntry entry);
+  Future<void> put(DateTime date, AnchorCacheEntry entry);
 }
 
-class InMemoryHijriAnchorCache implements HijriAnchorCache {
+/// Optional scoped and batched cache operations used by official providers.
+abstract interface class ScopedHijriAnchorCache {
+  AnchorCacheEntry? getScoped(DateTime date, String namespace);
+  Future<void> putRangeScoped(
+    DateTime from,
+    DateTime to,
+    AnchorCacheEntry entry,
+    String namespace,
+  );
+}
+
+class InMemoryHijriAnchorCache
+    implements HijriAnchorCache, ScopedHijriAnchorCache {
   final Map<String, AnchorCacheEntry> _store = {};
+  final Map<String, (DateTime, DateTime, AnchorCacheEntry)> _snapshots = {};
 
   @override
   AnchorCacheEntry? get(DateTime date) => _store[_key(date)];
 
   @override
-  void put(DateTime date, AnchorCacheEntry entry) {
+  Future<void> put(DateTime date, AnchorCacheEntry entry) async {
     _store[_key(date)] = entry;
+  }
+
+  @override
+  AnchorCacheEntry? getScoped(DateTime date, String namespace) {
+    final snapshot = _snapshots[namespace];
+    final day = DateTime.utc(date.year, date.month, date.day);
+    if (snapshot == null ||
+        day.isBefore(snapshot.$1) ||
+        day.isAfter(snapshot.$2)) {
+      return null;
+    }
+    return snapshot.$3;
+  }
+
+  @override
+  Future<void> putRangeScoped(
+    DateTime from,
+    DateTime to,
+    AnchorCacheEntry entry,
+    String namespace,
+  ) async {
+    _snapshots[namespace] = (from, to, entry);
   }
 
   /// The key represents the calendar date supplied by the caller.

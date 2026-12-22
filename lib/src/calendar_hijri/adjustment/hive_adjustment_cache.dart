@@ -1,15 +1,27 @@
+import 'dart:convert';
 import 'package:hive/hive.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_cache.dart';
 import 'package:islamic_utility/src/calendar_hijri/adjustment/adjustment_record.dart';
 
-class HiveHijriAdjustmentCache implements HijriAdjustmentCache {
+class HiveHijriAdjustmentCache
+    implements HijriAdjustmentCache, ScopedHijriAdjustmentCache {
   HiveHijriAdjustmentCache(this.box);
 
   final Box<dynamic> box;
 
   @override
   AdjustmentCacheEntry? get(DateTime date) {
-    final raw = box.get(_key(date));
+    return _decode(box.get(_key(date)));
+  }
+
+  String _scopedKey(DateTime date, String namespace) =>
+      'v2:${base64Url.encode(utf8.encode(namespace))}:d:${_key(date)}';
+
+  @override
+  AdjustmentCacheEntry? getScoped(DateTime date, String namespace) =>
+      _decode(box.get(_scopedKey(date, namespace)));
+
+  AdjustmentCacheEntry? _decode(dynamic raw) {
     if (raw is! Map) return null;
     try {
       final map = Map<String, dynamic>.from(raw);
@@ -52,6 +64,7 @@ class HiveHijriAdjustmentCache implements HijriAdjustmentCache {
         etag: map['etag'] as String?,
         cachedAt: cachedAt,
         ttl: Duration(milliseconds: ttlMs),
+        namespace: map['namespace'] as String?,
       );
     } catch (_) {
       return null;
@@ -59,26 +72,35 @@ class HiveHijriAdjustmentCache implements HijriAdjustmentCache {
   }
 
   @override
-  void put(DateTime date, AdjustmentCacheEntry entry) {
-    box.put(_key(date), {
-      'etag': entry.etag,
-      'cached_at': entry.cachedAt.toUtc().toIso8601String(),
-      'ttl_ms': entry.ttl.inMilliseconds,
-      'records': entry.records
-          .map(
-            (r) => {
-              'effective_from': r.effectiveFrom.toUtc().toIso8601String(),
-              'effective_to': r.effectiveTo?.toUtc().toIso8601String(),
-              'adjustment_days': r.adjustmentDays,
-              'revision': r.revision,
-              'published_at': r.publishedAt.toUtc().toIso8601String(),
-              'authority': r.authority,
-              'region_scope': r.regionScope,
-            },
-          )
-          .toList(),
-    });
-  }
+  Future<void> put(DateTime date, AdjustmentCacheEntry entry) =>
+      box.put(_key(date), _encode(entry));
+
+  @override
+  Future<void> putScoped(
+    DateTime date,
+    AdjustmentCacheEntry entry,
+    String namespace,
+  ) => box.put(_scopedKey(date, namespace), _encode(entry));
+
+  Map<String, dynamic> _encode(AdjustmentCacheEntry entry) => {
+    'etag': entry.etag,
+    'cached_at': entry.cachedAt.toUtc().toIso8601String(),
+    'ttl_ms': entry.ttl.inMilliseconds,
+    'namespace': entry.namespace,
+    'records': entry.records
+        .map(
+          (r) => {
+            'effective_from': r.effectiveFrom.toUtc().toIso8601String(),
+            'effective_to': r.effectiveTo?.toUtc().toIso8601String(),
+            'adjustment_days': r.adjustmentDays,
+            'revision': r.revision,
+            'published_at': r.publishedAt.toUtc().toIso8601String(),
+            'authority': r.authority,
+            'region_scope': r.regionScope,
+          },
+        )
+        .toList(),
+  };
 
   /// Use the supplied calendar date components. Converting a local midnight
   /// to UTC first can move it to the previous calendar date.

@@ -312,7 +312,9 @@ void main() {
       schedules[r] = PrayerTimes(
         date: r.date,
         coordinates: ds.coordinates,
-        calculationParameters: CalculationMethod.lfnu.parameters,
+        calculationParameters: CalculationMethod.lfnu.parameters.copyWith(
+          method: CalculationMethod.other,
+        ),
         precision: true,
         isRamadanOn: (d) => ramadanMap[d] ?? false,
         civilDayWindow: jakartaWindow,

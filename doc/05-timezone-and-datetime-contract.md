@@ -65,7 +65,9 @@ urutan `Prayer`; current mengambil kandidat terakhir pada urutan tersebut.
 ## Rounding Contract
 
 - `precision: true` -> waktu tampilan tidak dibulatkan dan dapat memiliki pecahan detik.
-- `precision: false` -> tampilan dibulatkan ke menit terdekat; `displayRounding` dapat memilih kebijakan per event.
+- `precision: false` -> menit terdekat, kecuali LFNU menggunakan menit terdekat
+  untuk terbit dan round-up untuk event lainnya; `displayRounding` dapat
+  memilih kebijakan per event.
 - `currentPrayer`, `nextPrayerDetails` dan `SunnahTimes` memakai waktu efektif sebelum pembulatan tampilan. Resolusi subdetik bukan klaim akurasi pengamatan subdetik.
 
 ## Checklist Integrasi Aplikasi

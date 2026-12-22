@@ -1,5 +1,9 @@
 # 03f — SolarTime Class & Afternoon Shadow
 
+> **Rujukan historis.** Konstruktor dan Asar default telah berkembang; LFNU
+> menggunakan varian empirisnya. Lihat [parameter saat ini](04-calculation-parameters.md)
+> dan [model F5](21-f5-investigation.md).
+
 Class `SolarTime` menggabungkan semua perhitungan astronomi menjadi satu objek per tanggal. Ini adalah class yang langsung digunakan oleh `PrayerTimes`.
 
 ## Constructor: `SolarTime(date, coordinates)`

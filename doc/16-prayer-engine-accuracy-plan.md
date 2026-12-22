@@ -1,7 +1,11 @@
 # Prayer engine accuracy plan — evidence and phase gates
 
-This document is the active plan for prayer-engine accuracy work. Each phase
-must satisfy its gate before the next phase begins. The older roadmap in
+> This plan and its recorded decisions are historical snapshots. Current
+> candidate status, outstanding global validation and release checks are in
+> [RC preparation](23-rc-preparation.md).
+
+This document records the original prayer-engine accuracy plan. Each phase
+was intended to satisfy its gate before the next began. The older roadmap in
 `09-implementation-roadmap.md` tracks a different set of package features and
 does not establish completion of these accuracy phases.
 

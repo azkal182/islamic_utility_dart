@@ -25,7 +25,8 @@ def collect():
             # Git normalizes text on different OS checkouts. Preserve binary
             # files and the three supplied files exactly; canonicalize other
             # textual fixtures to LF so a valid Windows checkout matches CI.
-            if relative not in RAW_FILES and path.suffix.lower() not in {".pdf", ".gz"}:
+            regional = relative.startswith("test/data/reference/lfnu/indonesia-regional-2026-2027/")
+            if relative not in RAW_FILES and not regional and path.suffix.lower() not in {".pdf", ".gz"}:
                 contents = contents.replace(b"\r\n", b"\n")
             result[relative] = hashlib.sha256(contents).hexdigest()
     return result
@@ -37,7 +38,7 @@ def main():
     args = parser.parse_args()
     actual = collect()
     if args.write:
-        MANIFEST.write_text(json.dumps({"algorithm": "sha256", "convention": "Raw bytes for PDF, gzip and the three supplied Jepara files; CRLF normalized to LF for other text.", "files": actual}, indent=2) + "\n", encoding="utf-8")
+        MANIFEST.write_text(json.dumps({"algorithm": "sha256", "convention": "Raw bytes for PDF, gzip, the three supplied Jepara files and the regional Indonesia dataset; CRLF normalized to LF for other text.", "files": actual}, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote manifest for {len(actual)} reference files")
         return
     expected = json.loads(MANIFEST.read_text(encoding="utf-8"))

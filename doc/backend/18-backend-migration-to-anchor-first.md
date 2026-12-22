@@ -160,7 +160,10 @@ Validasi untuk anchor:
 
 ## 11. Flow Runtime Final (Expected)
 
-Pada mode official, client package akan menjalankan urutan:
+Bagian ini adalah rencana migrasi historis. Perilaku kandidat saat ini
+memprioritaskan cache; kontrak terkini ada di
+[panduan cache Hijriah](../24-hijri-cache-migration.md). Urutan yang pernah
+direncanakan adalah:
 
 1. fetch anchor remote
 2. pakai anchor cache jika 304/offline

@@ -2,6 +2,14 @@
 
 Dokumen di folder ini adalah spesifikasi backend untuk fitur kalender Hijriyah dengan model **anchor-first API**. Endpoint adjustment lama tetap didokumentasikan untuk masa transisi dan kompatibilitas client lama.
 
+Repositori ini berisi kontrak dan client Dart, bukan implementasi backend
+TypeScript yang siap dideploy. Ketersediaan layanan, domain, kredensial, dan
+keabsahan data resmi harus diverifikasi pada backend yang digunakan. Pengujian
+integrasi lokal memakai backend tiruan; live backend belum diuji di kandidat ini.
+Rencana migrasi backend lama dapat menggambarkan alur client historis; untuk
+perilaku client terkini gunakan [panduan cache](../24-hijri-cache-migration.md)
+dan [referensi API](../11-api-reference.md).
+
 Tujuan:
 - Engine Hijriyah lokal di package tetap menjadi perhitungan dasar (offline-first).
 - Backend mengirim anchor awal bulan Hijriah resmi sebagai sumber utama.

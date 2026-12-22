@@ -1,5 +1,9 @@
 # 03h — PrayerTimes Pipeline (Detail Lengkap)
 
+> **Alur historis sebelum audit.** Jangan gunakan bagian di bawah sebagai
+> kontrak terkini untuk pembulatan, pemilihan hari, LFNU atau fallback. Rujuk
+> [API](11-api-reference.md) dan [kontrak waktu](18-f2-time-contract.md).
+
 Dokumen ini menjelaskan urutan lengkap perhitungan di `PrayerTimes` constructor — dari input hingga output akhir. Setiap langkah harus diimplementasikan **persis** sesuai urutan ini untuk hasil identik.
 
 ## Input
