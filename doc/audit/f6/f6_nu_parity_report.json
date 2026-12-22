@@ -1,0 +1,1337 @@
+{
+  "jepara": {
+    "days": 457,
+    "horizon_experiments": {
+      "H02_dynamic_1.76 (F5)": {
+        "angle_deg": -0.9829045723987216,
+        "sunrise_up": {
+          "total": 235,
+          "diag": 155,
+          "holdout": 80
+        },
+        "sunrise_mixed": {
+          "total": 5,
+          "diag": 2,
+          "holdout": 3
+        },
+        "maghrib_up_and_mixed": {
+          "total": 7,
+          "diag": 7,
+          "holdout": 0,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -29.865,
+          "p05": -27.137,
+          "p50": 0.637,
+          "p95": 28.063,
+          "max": 30.861,
+          "mean": 1.205
+        },
+        "maghrib_residual_sec": {
+          "min": -60.513,
+          "p05": -57.183,
+          "p50": -32.076,
+          "p95": -2.439,
+          "max": 0.544,
+          "mean": -31.089
+        }
+      },
+      "H01_fixed_display": {
+        "angle_deg": -0.9833333333333333,
+        "sunrise_up": {
+          "total": 234,
+          "diag": 154,
+          "holdout": 80
+        },
+        "sunrise_mixed": {
+          "total": 1,
+          "diag": 1,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 7,
+          "diag": 7,
+          "holdout": 0,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -29.975,
+          "p05": -27.241,
+          "p50": 0.533,
+          "p95": 27.951,
+          "max": 30.756,
+          "mean": 1.097
+        },
+        "maghrib_residual_sec": {
+          "min": -60.4,
+          "p05": -57.079,
+          "p50": -31.963,
+          "p95": -2.326,
+          "max": 0.649,
+          "mean": -30.98
+        }
+      },
+      "H03_zero_elev": {
+        "angle_deg": -0.8333333333333334,
+        "sunrise_up": {
+          "total": 457,
+          "diag": 307,
+          "holdout": 150
+        },
+        "sunrise_mixed": {
+          "total": 298,
+          "diag": 196,
+          "holdout": 102
+        },
+        "maghrib_up_and_mixed": {
+          "total": 311,
+          "diag": 218,
+          "holdout": 93,
+          "ramadan_mismatch": 20
+        },
+        "sunrise_residual_sec": {
+          "min": 6.964,
+          "p05": 10.266,
+          "p50": 38.569,
+          "p95": 65.67,
+          "max": 69.282,
+          "mean": 38.998
+        },
+        "maghrib_residual_sec": {
+          "min": -99.988,
+          "p05": -95.542,
+          "p50": -69.996,
+          "p95": -40.503,
+          "max": -36.135,
+          "mean": -68.887
+        }
+      },
+      "H04_display_low (-0.5m)": {
+        "angle_deg": -0.9916666666666666,
+        "sunrise_up": {
+          "total": 217,
+          "diag": 145,
+          "holdout": 72
+        },
+        "sunrise_mixed": {
+          "total": 18,
+          "diag": 11,
+          "holdout": 7
+        },
+        "maghrib_up_and_mixed": {
+          "total": 22,
+          "diag": 16,
+          "holdout": 6,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -32.122,
+          "p05": -29.333,
+          "p50": -1.613,
+          "p95": 25.855,
+          "max": 28.716,
+          "mean": -1.009
+        },
+        "maghrib_residual_sec": {
+          "min": -58.2,
+          "p05": -54.917,
+          "p50": -29.782,
+          "p95": -0.129,
+          "max": 2.693,
+          "mean": -28.874
+        }
+      },
+      "H04_display_high (+0.5m)": {
+        "angle_deg": -0.975,
+        "sunrise_up": {
+          "total": 249,
+          "diag": 161,
+          "holdout": 88
+        },
+        "sunrise_mixed": {
+          "total": 25,
+          "diag": 16,
+          "holdout": 9
+        },
+        "maghrib_up_and_mixed": {
+          "total": 19,
+          "diag": 14,
+          "holdout": 5,
+          "ramadan_mismatch": 2
+        },
+        "sunrise_residual_sec": {
+          "min": -27.828,
+          "p05": -25.21,
+          "p50": 2.597,
+          "p95": 30.123,
+          "max": 32.795,
+          "mean": 3.202
+        },
+        "maghrib_residual_sec": {
+          "min": -62.599,
+          "p05": -59.143,
+          "p50": -34.069,
+          "p95": -4.524,
+          "max": -1.395,
+          "mean": -33.086
+        }
+      },
+      "H05_dip_1.92": {
+        "angle_deg": -0.9965019577683024,
+        "sunrise_up": {
+          "total": 206,
+          "diag": 138,
+          "holdout": 68
+        },
+        "sunrise_mixed": {
+          "total": 30,
+          "diag": 19,
+          "holdout": 11
+        },
+        "maghrib_up_and_mixed": {
+          "total": 32,
+          "diag": 24,
+          "holdout": 8,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -33.368,
+          "p05": -30.529,
+          "p50": -2.868,
+          "p95": 24.681,
+          "max": 27.532,
+          "mean": -2.231
+        },
+        "maghrib_residual_sec": {
+          "min": -56.936,
+          "p05": -53.719,
+          "p50": -28.567,
+          "p95": 1.145,
+          "max": 3.878,
+          "mean": -27.652
+        }
+      },
+      "H06_base50.5_dip1.76": {
+        "angle_deg": -0.991237905732055,
+        "sunrise_up": {
+          "total": 217,
+          "diag": 145,
+          "holdout": 72
+        },
+        "sunrise_mixed": {
+          "total": 17,
+          "diag": 10,
+          "holdout": 7
+        },
+        "maghrib_up_and_mixed": {
+          "total": 21,
+          "diag": 15,
+          "holdout": 6,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -32.012,
+          "p05": -29.227,
+          "p50": -1.507,
+          "p95": 25.959,
+          "max": 28.821,
+          "mean": -0.901
+        },
+        "maghrib_residual_sec": {
+          "min": -58.314,
+          "p05": -55.023,
+          "p50": -29.89,
+          "p95": -0.242,
+          "max": 2.588,
+          "mean": -28.983
+        }
+      }
+    },
+    "asr_investigation": {
+      "f5_minus_f4_raw_seconds": {
+        "min": -1.106,
+        "p05": -0.95,
+        "p50": -0.327,
+        "p95": 0.29,
+        "max": 0.742,
+        "mean": -0.33
+      },
+      "F5_transit_decl": {
+        "mismatch_up_and_mixed": 50,
+        "diag": 21,
+        "holdout": 29,
+        "early": 28,
+        "late": 22,
+        "residual_sec": {
+          "min": -66.938,
+          "p05": -61.986,
+          "p50": -27.436,
+          "p95": -0.315,
+          "max": 11.159,
+          "mean": -28.777
+        }
+      },
+      "F5_topo_transit_alt": {
+        "mismatch_up_and_mixed": 51,
+        "diag": 21,
+        "holdout": 30,
+        "early": 28,
+        "late": 23,
+        "residual_sec": {
+          "min": -66.914,
+          "p05": -61.908,
+          "p50": -27.427,
+          "p95": -0.265,
+          "max": 11.166,
+          "mean": -28.712
+        }
+      },
+      "F5_iter_decl": {
+        "mismatch_up_and_mixed": 82,
+        "diag": 39,
+        "holdout": 43,
+        "early": 36,
+        "late": 46,
+        "residual_sec": {
+          "min": -72.421,
+          "p05": -65.39,
+          "p50": -27.092,
+          "p95": 3.73,
+          "max": 17.016,
+          "mean": -28.344
+        }
+      },
+      "F5_refraction_bennett": {
+        "mismatch_up_and_mixed": 61,
+        "diag": 35,
+        "holdout": 26,
+        "early": 7,
+        "late": 54,
+        "residual_sec": {
+          "min": -62.462,
+          "p05": -56.242,
+          "p50": -22.02,
+          "p95": 5.223,
+          "max": 15.35,
+          "mean": -23.223
+        }
+      },
+      "F5_classic_single_pass_transit": {
+        "mismatch_up_and_mixed": 66,
+        "diag": 28,
+        "holdout": 38,
+        "early": 30,
+        "late": 36,
+        "residual_sec": {
+          "min": -69.303,
+          "p05": -63.27,
+          "p50": -28.281,
+          "p95": 2.493,
+          "max": 14.357,
+          "mean": -28.51
+        }
+      },
+      "F5_decl_00utc": {
+        "mismatch_up_and_mixed": 15,
+        "diag": 9,
+        "holdout": 6,
+        "early": 12,
+        "late": 3,
+        "residual_sec": {
+          "min": -62.901,
+          "p05": -57.785,
+          "p50": -28.957,
+          "p95": -3.738,
+          "max": 1.982,
+          "mean": -29.283
+        }
+      },
+      "F5_decl_00wib": {
+        "mismatch_up_and_mixed": 52,
+        "diag": 33,
+        "holdout": 19,
+        "early": 28,
+        "late": 24,
+        "residual_sec": {
+          "min": -69.456,
+          "p05": -61.731,
+          "p50": -29.99,
+          "p95": 0.588,
+          "max": 9.493,
+          "mean": -30.145
+        }
+      },
+      "F5_decl_12utc": {
+        "mismatch_up_and_mixed": 127,
+        "diag": 64,
+        "holdout": 63,
+        "early": 57,
+        "late": 70,
+        "residual_sec": {
+          "min": -80.483,
+          "p05": -69.796,
+          "p50": -26.468,
+          "p95": 10.599,
+          "max": 24.894,
+          "mean": -27.7
+        }
+      }
+    },
+    "rounding_and_subsec": {
+      "subsec_exact": {
+        "up": {
+          "total": 339,
+          "diag": 210,
+          "holdout": 129,
+          "per_event": {
+            "imsak": {
+              "mismatch": 11,
+              "early": 0,
+              "late": 11
+            },
+            "fajr": {
+              "mismatch": 11,
+              "early": 0,
+              "late": 11
+            },
+            "sunrise": {
+              "mismatch": 235,
+              "early": 0,
+              "late": 235
+            },
+            "duha": {
+              "mismatch": 14,
+              "early": 0,
+              "late": 14
+            },
+            "dhuhr": {
+              "mismatch": 4,
+              "early": 0,
+              "late": 4
+            },
+            "asr": {
+              "mismatch": 50,
+              "early": 28,
+              "late": 22
+            },
+            "maghrib": {
+              "mismatch": 7,
+              "early": 5,
+              "late": 2
+            },
+            "isha": {
+              "mismatch": 7,
+              "early": 3,
+              "late": 4
+            }
+          }
+        },
+        "mixed": {
+          "total": 109,
+          "diag": 57,
+          "holdout": 52,
+          "per_event": {
+            "imsak": {
+              "mismatch": 11,
+              "early": 0,
+              "late": 11
+            },
+            "fajr": {
+              "mismatch": 11,
+              "early": 0,
+              "late": 11
+            },
+            "sunrise": {
+              "mismatch": 5,
+              "early": 0,
+              "late": 5
+            },
+            "duha": {
+              "mismatch": 14,
+              "early": 0,
+              "late": 14
+            },
+            "dhuhr": {
+              "mismatch": 4,
+              "early": 0,
+              "late": 4
+            },
+            "asr": {
+              "mismatch": 50,
+              "early": 28,
+              "late": 22
+            },
+            "maghrib": {
+              "mismatch": 7,
+              "early": 5,
+              "late": 2
+            },
+            "isha": {
+              "mismatch": 7,
+              "early": 3,
+              "late": 4
+            }
+          }
+        }
+      },
+      "whole_sec_trunc": {
+        "up": {
+          "total": 300,
+          "diag": 190,
+          "holdout": 110,
+          "per_event": {
+            "imsak": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "fajr": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "sunrise": {
+              "mismatch": 225,
+              "early": 0,
+              "late": 225
+            },
+            "duha": {
+              "mismatch": 4,
+              "early": 0,
+              "late": 4
+            },
+            "dhuhr": {
+              "mismatch": 4,
+              "early": 4,
+              "late": 0
+            },
+            "asr": {
+              "mismatch": 49,
+              "early": 34,
+              "late": 15
+            },
+            "maghrib": {
+              "mismatch": 10,
+              "early": 10,
+              "late": 0
+            },
+            "isha": {
+              "mismatch": 6,
+              "early": 6,
+              "late": 0
+            }
+          }
+        },
+        "mixed": {
+          "total": 80,
+          "diag": 43,
+          "holdout": 37,
+          "per_event": {
+            "imsak": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "fajr": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "sunrise": {
+              "mismatch": 5,
+              "early": 0,
+              "late": 5
+            },
+            "duha": {
+              "mismatch": 4,
+              "early": 0,
+              "late": 4
+            },
+            "dhuhr": {
+              "mismatch": 4,
+              "early": 4,
+              "late": 0
+            },
+            "asr": {
+              "mismatch": 49,
+              "early": 34,
+              "late": 15
+            },
+            "maghrib": {
+              "mismatch": 10,
+              "early": 10,
+              "late": 0
+            },
+            "isha": {
+              "mismatch": 6,
+              "early": 6,
+              "late": 0
+            }
+          }
+        }
+      }
+    },
+    "f5_residual_seconds": {
+      "imsak": {
+        "min": -58.896,
+        "p05": -54.799,
+        "p50": -27.194,
+        "p95": -1.466,
+        "max": 1.122,
+        "mean": -27.829
+      },
+      "fajr": {
+        "min": -58.896,
+        "p05": -54.799,
+        "p50": -27.194,
+        "p95": -1.466,
+        "max": 1.122,
+        "mean": -27.829
+      },
+      "sunrise": {
+        "min": -29.865,
+        "p05": -27.137,
+        "p50": 0.637,
+        "p95": 28.063,
+        "max": 30.861,
+        "mean": 1.205
+      },
+      "duha": {
+        "min": -58.945,
+        "p05": -55.13,
+        "p50": -31.296,
+        "p95": -0.963,
+        "max": 1.77,
+        "mean": -29.167
+      },
+      "dhuhr": {
+        "min": -59.771,
+        "p05": -56.269,
+        "p50": -29.143,
+        "p95": -3.712,
+        "max": 0.915,
+        "mean": -29.274
+      },
+      "asr": {
+        "min": -66.938,
+        "p05": -61.986,
+        "p50": -27.436,
+        "p95": -0.315,
+        "max": 11.159,
+        "mean": -28.777
+      },
+      "maghrib": {
+        "min": -60.513,
+        "p05": -57.183,
+        "p50": -32.076,
+        "p95": -2.439,
+        "max": 0.544,
+        "mean": -31.089
+      },
+      "isha": {
+        "min": -60.699,
+        "p05": -57.083,
+        "p50": -27.415,
+        "p95": -2.92,
+        "max": 0.803,
+        "mean": -28.885
+      }
+    },
+    "dhuha_bennett_refraction_mismatch": 329,
+    "offset_vs_round_order_diffs": 0
+  },
+  "bangsri": {
+    "days": 365,
+    "horizon_experiments": {
+      "H02_dynamic_1.76 (F5)": {
+        "angle_deg": -1.068,
+        "sunrise_up": {
+          "total": 185,
+          "diag": 185,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 3,
+          "diag": 3,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 4,
+          "diag": 4,
+          "holdout": 0,
+          "ramadan_mismatch": 1
+        },
+        "sunrise_residual_sec": {
+          "min": -30.005,
+          "p05": -26.341,
+          "p50": 0.102,
+          "p95": 26.939,
+          "max": 30.724,
+          "mean": -0.15
+        },
+        "maghrib_residual_sec": {
+          "min": -60.553,
+          "p05": -58.019,
+          "p50": -30.213,
+          "p95": -2.583,
+          "max": 0.2,
+          "mean": -30.593
+        }
+      },
+      "H01_fixed_display": {
+        "angle_deg": -1.0666666666666667,
+        "sunrise_up": {
+          "total": 185,
+          "diag": 185,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 2,
+          "diag": 2,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 5,
+          "diag": 5,
+          "holdout": 0,
+          "ramadan_mismatch": 1
+        },
+        "sunrise_residual_sec": {
+          "min": -29.679,
+          "p05": -26.018,
+          "p50": 0.43,
+          "p95": 27.261,
+          "max": 31.047,
+          "mean": 0.186
+        },
+        "maghrib_residual_sec": {
+          "min": -60.876,
+          "p05": -58.348,
+          "p50": -30.56,
+          "p95": -2.924,
+          "max": -0.129,
+          "mean": -30.93
+        }
+      },
+      "H03_zero_elev": {
+        "angle_deg": -0.8333333333333334,
+        "sunrise_up": {
+          "total": 365,
+          "diag": 365,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 362,
+          "diag": 362,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 357,
+          "diag": 357,
+          "holdout": 0,
+          "ramadan_mismatch": 30
+        },
+        "sunrise_residual_sec": {
+          "min": 27.328,
+          "p05": 32.769,
+          "p50": 59.925,
+          "p95": 86.249,
+          "max": 90.822,
+          "mean": 59.038
+        },
+        "maghrib_residual_sec": {
+          "min": -121.761,
+          "p05": -117.369,
+          "p50": -90.199,
+          "p95": -62.601,
+          "max": -57.686,
+          "mean": -89.781
+        }
+      },
+      "H04_display_low (-0.5m)": {
+        "angle_deg": -1.075,
+        "sunrise_up": {
+          "total": 174,
+          "diag": 174,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 9,
+          "diag": 9,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 11,
+          "diag": 11,
+          "holdout": 0,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -31.715,
+          "p05": -28.032,
+          "p50": -1.618,
+          "p95": 25.247,
+          "max": 29.032,
+          "mean": -1.915
+        },
+        "maghrib_residual_sec": {
+          "min": -58.857,
+          "p05": -56.288,
+          "p50": -28.388,
+          "p95": -0.793,
+          "max": 1.926,
+          "mean": -28.828
+        }
+      },
+      "H04_display_high (+0.5m)": {
+        "angle_deg": -1.0583333333333333,
+        "sunrise_up": {
+          "total": 196,
+          "diag": 196,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 15,
+          "diag": 15,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 22,
+          "diag": 22,
+          "holdout": 0,
+          "ramadan_mismatch": 3
+        },
+        "sunrise_residual_sec": {
+          "min": -27.643,
+          "p05": -23.96,
+          "p50": 2.558,
+          "p95": 29.401,
+          "max": 33.062,
+          "mean": 2.288
+        },
+        "maghrib_residual_sec": {
+          "min": -62.895,
+          "p05": -60.489,
+          "p50": -32.733,
+          "p95": -5.053,
+          "max": -2.185,
+          "mean": -33.031
+        }
+      },
+      "H05_dip_1.92": {
+        "angle_deg": -1.0893333333333333,
+        "sunrise_up": {
+          "total": 155,
+          "diag": 155,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 36,
+          "diag": 36,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 32,
+          "diag": 32,
+          "holdout": 0,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -35.217,
+          "p05": -31.8,
+          "p50": -5.27,
+          "p95": 21.667,
+          "max": 25.566,
+          "mean": -5.531
+        },
+        "maghrib_residual_sec": {
+          "min": -55.385,
+          "p05": -52.744,
+          "p50": -24.718,
+          "p95": 2.803,
+          "max": 5.462,
+          "mean": -25.212
+        }
+      },
+      "H06_base50.5_dip1.76": {
+        "angle_deg": -1.0763333333333334,
+        "sunrise_up": {
+          "total": 174,
+          "diag": 174,
+          "holdout": 0
+        },
+        "sunrise_mixed": {
+          "total": 9,
+          "diag": 9,
+          "holdout": 0
+        },
+        "maghrib_up_and_mixed": {
+          "total": 15,
+          "diag": 15,
+          "holdout": 0,
+          "ramadan_mismatch": 0
+        },
+        "sunrise_residual_sec": {
+          "min": -32.041,
+          "p05": -28.379,
+          "p50": -1.946,
+          "p95": 24.925,
+          "max": 28.709,
+          "mean": -2.252
+        },
+        "maghrib_residual_sec": {
+          "min": -58.534,
+          "p05": -55.958,
+          "p50": -28.04,
+          "p95": -0.452,
+          "max": 2.255,
+          "mean": -28.491
+        }
+      }
+    },
+    "asr_investigation": {
+      "f5_minus_f4_raw_seconds": {
+        "min": -2.238,
+        "p05": -2.01,
+        "p50": -0.597,
+        "p95": 0.547,
+        "max": 0.742,
+        "mean": -0.666
+      },
+      "F5_transit_decl": {
+        "mismatch_up_and_mixed": 31,
+        "diag": 31,
+        "holdout": 0,
+        "early": 15,
+        "late": 16,
+        "residual_sec": {
+          "min": -67.845,
+          "p05": -59.229,
+          "p50": -30.376,
+          "p95": -2.488,
+          "max": 10.098,
+          "mean": -31.103
+        }
+      },
+      "F5_topo_transit_alt": {
+        "mismatch_up_and_mixed": 31,
+        "diag": 31,
+        "holdout": 0,
+        "early": 15,
+        "late": 16,
+        "residual_sec": {
+          "min": -67.804,
+          "p05": -59.128,
+          "p50": -30.336,
+          "p95": -2.452,
+          "max": 10.106,
+          "mean": -31.034
+        }
+      },
+      "F5_iter_decl": {
+        "mismatch_up_and_mixed": 45,
+        "diag": 45,
+        "holdout": 0,
+        "early": 26,
+        "late": 19,
+        "residual_sec": {
+          "min": -72.6,
+          "p05": -62.671,
+          "p50": -30.785,
+          "p95": 2.368,
+          "max": 15.949,
+          "mean": -31.091
+        }
+      },
+      "F5_refraction_bennett": {
+        "mismatch_up_and_mixed": 34,
+        "diag": 34,
+        "holdout": 0,
+        "early": 5,
+        "late": 29,
+        "residual_sec": {
+          "min": -63.016,
+          "p05": -52.699,
+          "p50": -24.856,
+          "p95": 3.783,
+          "max": 14.317,
+          "mean": -25.439
+        }
+      },
+      "F5_classic_single_pass_transit": {
+        "mismatch_up_and_mixed": 34,
+        "diag": 34,
+        "holdout": 0,
+        "early": 17,
+        "late": 17,
+        "residual_sec": {
+          "min": -68.534,
+          "p05": -59.601,
+          "p50": -30.119,
+          "p95": -0.7,
+          "max": 14.428,
+          "mean": -30.654
+        }
+      },
+      "F5_decl_00utc": {
+        "mismatch_up_and_mixed": 9,
+        "diag": 9,
+        "holdout": 0,
+        "early": 4,
+        "late": 5,
+        "residual_sec": {
+          "min": -61.226,
+          "p05": -56.174,
+          "p50": -31.327,
+          "p95": -3.492,
+          "max": 1.678,
+          "mean": -31.066
+        }
+      },
+      "F5_decl_00wib": {
+        "mismatch_up_and_mixed": 57,
+        "diag": 57,
+        "holdout": 0,
+        "early": 30,
+        "late": 27,
+        "residual_sec": {
+          "min": -69.124,
+          "p05": -61.979,
+          "p50": -32.365,
+          "p95": 2.392,
+          "max": 12.668,
+          "mean": -31.043
+        }
+      },
+      "F5_decl_12utc": {
+        "mismatch_up_and_mixed": 71,
+        "diag": 71,
+        "holdout": 0,
+        "early": 41,
+        "late": 30,
+        "residual_sec": {
+          "min": -80.427,
+          "p05": -67.692,
+          "p50": -31.74,
+          "p95": 6.175,
+          "max": 23.793,
+          "mean": -31.016
+        }
+      }
+    },
+    "rounding_and_subsec": {
+      "subsec_exact": {
+        "up": {
+          "total": 234,
+          "diag": 234,
+          "holdout": 0,
+          "per_event": {
+            "imsak": {
+              "mismatch": 2,
+              "early": 0,
+              "late": 2
+            },
+            "fajr": {
+              "mismatch": 2,
+              "early": 0,
+              "late": 2
+            },
+            "sunrise": {
+              "mismatch": 185,
+              "early": 0,
+              "late": 185
+            },
+            "duha": {
+              "mismatch": 5,
+              "early": 0,
+              "late": 5
+            },
+            "dhuhr": {
+              "mismatch": 2,
+              "early": 1,
+              "late": 1
+            },
+            "asr": {
+              "mismatch": 31,
+              "early": 15,
+              "late": 16
+            },
+            "maghrib": {
+              "mismatch": 4,
+              "early": 3,
+              "late": 1
+            },
+            "isha": {
+              "mismatch": 3,
+              "early": 2,
+              "late": 1
+            }
+          }
+        },
+        "mixed": {
+          "total": 52,
+          "diag": 52,
+          "holdout": 0,
+          "per_event": {
+            "imsak": {
+              "mismatch": 2,
+              "early": 0,
+              "late": 2
+            },
+            "fajr": {
+              "mismatch": 2,
+              "early": 0,
+              "late": 2
+            },
+            "sunrise": {
+              "mismatch": 3,
+              "early": 1,
+              "late": 2
+            },
+            "duha": {
+              "mismatch": 5,
+              "early": 0,
+              "late": 5
+            },
+            "dhuhr": {
+              "mismatch": 2,
+              "early": 1,
+              "late": 1
+            },
+            "asr": {
+              "mismatch": 31,
+              "early": 15,
+              "late": 16
+            },
+            "maghrib": {
+              "mismatch": 4,
+              "early": 3,
+              "late": 1
+            },
+            "isha": {
+              "mismatch": 3,
+              "early": 2,
+              "late": 1
+            }
+          }
+        }
+      },
+      "whole_sec_trunc": {
+        "up": {
+          "total": 231,
+          "diag": 231,
+          "holdout": 0,
+          "per_event": {
+            "imsak": {
+              "mismatch": 0,
+              "early": 0,
+              "late": 0
+            },
+            "fajr": {
+              "mismatch": 0,
+              "early": 0,
+              "late": 0
+            },
+            "sunrise": {
+              "mismatch": 178,
+              "early": 0,
+              "late": 178
+            },
+            "duha": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "dhuhr": {
+              "mismatch": 6,
+              "early": 6,
+              "late": 0
+            },
+            "asr": {
+              "mismatch": 33,
+              "early": 19,
+              "late": 14
+            },
+            "maghrib": {
+              "mismatch": 9,
+              "early": 9,
+              "late": 0
+            },
+            "isha": {
+              "mismatch": 4,
+              "early": 4,
+              "late": 0
+            }
+          }
+        },
+        "mixed": {
+          "total": 56,
+          "diag": 56,
+          "holdout": 0,
+          "per_event": {
+            "imsak": {
+              "mismatch": 0,
+              "early": 0,
+              "late": 0
+            },
+            "fajr": {
+              "mismatch": 0,
+              "early": 0,
+              "late": 0
+            },
+            "sunrise": {
+              "mismatch": 3,
+              "early": 1,
+              "late": 2
+            },
+            "duha": {
+              "mismatch": 1,
+              "early": 0,
+              "late": 1
+            },
+            "dhuhr": {
+              "mismatch": 6,
+              "early": 6,
+              "late": 0
+            },
+            "asr": {
+              "mismatch": 33,
+              "early": 19,
+              "late": 14
+            },
+            "maghrib": {
+              "mismatch": 9,
+              "early": 9,
+              "late": 0
+            },
+            "isha": {
+              "mismatch": 4,
+              "early": 4,
+              "late": 0
+            }
+          }
+        }
+      }
+    },
+    "f5_residual_seconds": {
+      "imsak": {
+        "min": -58.705,
+        "p05": -54.407,
+        "p50": -28.097,
+        "p95": -3.071,
+        "max": 0.799,
+        "mean": -28.333
+      },
+      "fajr": {
+        "min": -58.705,
+        "p05": -54.407,
+        "p50": -28.097,
+        "p95": -3.071,
+        "max": 0.799,
+        "mean": -28.333
+      },
+      "sunrise": {
+        "min": -30.005,
+        "p05": -26.341,
+        "p50": 0.102,
+        "p95": 26.939,
+        "max": 30.724,
+        "mean": -0.15
+      },
+      "duha": {
+        "min": -58.283,
+        "p05": -55.388,
+        "p50": -26.275,
+        "p95": -3.116,
+        "max": 1.296,
+        "mean": -28.38
+      },
+      "dhuhr": {
+        "min": -60.007,
+        "p05": -56.907,
+        "p50": -30.043,
+        "p95": -2.997,
+        "max": 0.185,
+        "mean": -30.003
+      },
+      "asr": {
+        "min": -67.845,
+        "p05": -59.229,
+        "p50": -30.376,
+        "p95": -2.488,
+        "max": 10.098,
+        "mean": -31.103
+      },
+      "maghrib": {
+        "min": -60.553,
+        "p05": -58.019,
+        "p50": -30.213,
+        "p95": -2.583,
+        "max": 0.2,
+        "mean": -30.593
+      },
+      "isha": {
+        "min": -60.677,
+        "p05": -54.9,
+        "p50": -28.6,
+        "p95": -2.927,
+        "max": 0.085,
+        "mean": -28.785
+      }
+    },
+    "dhuha_bennett_refraction_mismatch": 247,
+    "offset_vs_round_order_diffs": 0
+  },
+  "jpl_f3_holdout_asr_variants": {
+    "F5_transit_decl": {
+      "samples": 32,
+      "mae_sec": 0.052,
+      "p95_sec": 0.078,
+      "max_sec": 0.081
+    },
+    "F5_topo_transit_alt": {
+      "samples": 32,
+      "mae_sec": 0.158,
+      "p95_sec": 0.388,
+      "max_sec": 0.491
+    },
+    "F5_iter_decl": {
+      "samples": 32,
+      "mae_sec": 4.873,
+      "p95_sec": 6.442,
+      "max_sec": 7.396
+    },
+    "F5_refraction_bennett": {
+      "samples": 32,
+      "mae_sec": 8.275,
+      "p95_sec": 18.282,
+      "max_sec": 19.851
+    },
+    "F5_classic_single_pass_transit": {
+      "samples": 32,
+      "mae_sec": 5.241,
+      "p95_sec": 11.991,
+      "max_sec": 12.682
+    },
+    "F5_decl_00utc": {
+      "samples": 32,
+      "mae_sec": 10.389,
+      "p95_sec": 31.886,
+      "max_sec": 32.698
+    },
+    "F5_decl_00wib": {
+      "samples": 32,
+      "mae_sec": 20.808,
+      "p95_sec": 46.922,
+      "max_sec": 49.189
+    },
+    "F5_decl_12utc": {
+      "samples": 32,
+      "mae_sec": 9.386,
+      "p95_sec": 22.635,
+      "max_sec": 25.486
+    }
+  },
+  "script_sha256": "a4c706548a672a2c4c7d874725c3c4ebe005a911f18fbdecc9ff8c9cf988d227"
+}

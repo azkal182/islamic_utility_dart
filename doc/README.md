@@ -28,6 +28,7 @@
 - `doc/19-f3-validation.md` ← F3 validation, fixtures & gates
 - `doc/20-f4-experiments.md` ← F4 solver, topocentric model & migration
 - `doc/21-f5-investigation.md` ← F5 LFNU investigation & VSOP87D candidate validation
+- `doc/22-f6-nu-parity-investigation.md` ← NU schedule parity investigation on F5 baseline (not full global F6 audit)
 - `doc/backend/README.md` ← backend API spec (anchor-first Hijri service)
 
 Urutan baca yang direkomendasikan:
